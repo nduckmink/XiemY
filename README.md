@@ -1,0 +1,43 @@
+# Fashion AI Research (tên tạm)
+
+Dự án nghiên cứu cá nhân về Fashion Intelligence: hiểu sản phẩm, phong cách và phối đồ (outfit). Ưu tiên menswear.
+
+Tầm nhìn dài hạn: [docs/vision/v02.md](docs/vision/v02.md). Repo này hiện chỉ tập trung vào **Phase 1, Fashion AI Foundation**.
+
+## Phase 1: câu hỏi nghiên cứu
+
+1. **Taxonomy:** bộ thuộc tính menswear nào là đủ dùng (category, color, pattern, material, fit, style)?
+2. **Product understanding:** model có sẵn (LLM đa phương thức, CLIP/SigLIP) trích thuộc tính tốt tới đâu so với fine-tune?
+3. **Retrieval:** embedding ảnh và text nào cho Recall@K tốt nhất trên catalog thời trang?
+4. **Outfit compatibility:** baseline nào dự đoán được hai món đồ có phối được với nhau không?
+
+Chi tiết ở [docs/research-plan.md](docs/research-plan.md).
+
+## Cấu trúc
+
+```
+docs/
+  vision/          Product vision các phiên bản
+  research-plan.md Câu hỏi, giả thuyết, thí nghiệm của Phase 1
+  datasets.md      Danh sách dataset và giấy phép sử dụng
+  experiments/     Ghi chép từng thí nghiệm (EXP-xxx.md)
+configs/           Cấu hình thí nghiệm (YAML)
+data/              Dữ liệu cục bộ, không đưa lên git
+  raw/ interim/ processed/
+notebooks/         Notebook khám phá, đánh số 01-, 02-…
+src/fashion_ai/
+  taxonomy.py      Định nghĩa taxonomy
+  data/            Load và chuẩn hóa dataset
+  models/          Wrapper cho model (embedding, classifier, LLM)
+  eval/            Metric: Macro F1, Recall@K, compatibility AUC
+scripts/           Script chạy thí nghiệm
+tests/
+```
+
+## Cài đặt
+
+```bash
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -e ".[dev]"
+pytest
+```

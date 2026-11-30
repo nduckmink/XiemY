@@ -1,0 +1,31 @@
+# Data (never commit)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/*/.gitkeep
+
+# Models and outputs
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+outputs/
+runs/
+wandb/
+mlruns/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Secrets and OS
+.env
+.DS_Store
+Thumbs.db
