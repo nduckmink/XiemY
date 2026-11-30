@@ -4,7 +4,7 @@ Lộ trình nghiên cứu của XiemY. Mỗi mốc có ô đánh dấu: `[x]` l�
 
 **Trạng thái:** ✅ xong · 🔄 đang làm · ⏳ chưa bắt đầu · ⏸️ tạm hoãn
 
-**Cập nhật lần cuối:** 2026-11-30
+**Cập nhật lần cuối:** 2026-11-30 (xong mốc 1)
 
 ---
 
@@ -13,8 +13,8 @@ Lộ trình nghiên cứu của XiemY. Mỗi mốc có ô đánh dấu: `[x]` l�
 | Giai đoạn | Mục tiêu | Trạng thái |
 |---|---|---|
 | [Bước 0](#bước-0-chuẩn-bị) | Chốt phạm vi, quy tắc, công cụ | ✅ |
-| [Mốc 1](#mốc-1-baseline-zero-shot-exp-001) | Đo model nhỏ có sẵn đoán thuộc tính tốt tới đâu | 🔄 |
-| [Mốc 2](#mốc-2-dạy-thêm-lớp-phân-loại-nhỏ-exp-002) | Dạy thêm một lớp phân loại rất nhỏ | ⏳ |
+| [Mốc 1](#mốc-1-baseline-zero-shot-exp-001) | Đo model nhỏ có sẵn đoán thuộc tính tốt tới đâu | ✅ |
+| [Mốc 2](#mốc-2-dạy-thêm-lớp-phân-loại-nhỏ-exp-002) | Dạy thêm một lớp phân loại rất nhỏ | 🔄 |
 | [Mốc 3](#mốc-3-lora-exp-003-chỉ-khi-cần) | LoRA, chỉ khi mốc 2 chưa đạt | ⏳ |
 | [Mốc 4](#mốc-4-tìm-kiếm-bằng-ảnh-và-chữ-q3) | Tìm kiếm sản phẩm bằng ảnh và chữ | ⏳ |
 | [Mốc 5](#mốc-5-phong-cách-và-phối-đồ-q4-q5) | Phong cách và phối đồ | ⏳ |
@@ -35,7 +35,9 @@ Nguyên tắc xuyên suốt (đã chốt ở [Bước 0](docs/decisions/step-0.m
 
 ## Mốc 1: Baseline zero-shot (EXP-001)
 
-🔄 Đang làm
+✅ Xong ngày 2026-11-30
+
+**Kết quả chính:** model chuyên thời trang hơn rõ model tổng quát cùng cỡ (FashionCLIP hơn CLIP: màu +0,22, phong cách +0,24). Chưa model nào đạt đích ở loại đồ (cao nhất 0,83) và màu (0,65), nên cần mốc 2. Chi tiết: [EXP-001](docs/experiments/EXP-001-attr-zeroshot.md).
 
 **Câu hỏi:** 4 model nhỏ, dùng nguyên trạng, đoán đúng loại đồ, màu, họa tiết, phong cách của ảnh đồ nam được bao nhiêu?
 
@@ -45,18 +47,21 @@ Nguyên tắc xuyên suốt (đã chốt ở [Bước 0](docs/decisions/step-0.m
 - [x] Code đọc dữ liệu Fashion Product Images và quy đổi nhãn về taxonomy
 - [x] Code chạy zero-shot cho 4 model và chấm điểm (Macro F1)
 - [x] Notebook chạy trên Kaggle
-- [ ] Minh (hoặc Claude) chạy notebook trên Kaggle, lấy bảng điểm
-- [ ] Ghi kết quả và kết luận vào EXP-001
+- [x] Chạy notebook trên Kaggle (CPU), lấy bảng điểm
+- [x] Ghi kết quả và kết luận vào EXP-001
+- [ ] Minh duyệt chỉnh taxonomy: bỏ smart-casual, gộp chinos vào trousers
 
 ## Mốc 2: Dạy thêm lớp phân loại nhỏ (EXP-002)
 
-⏳ Chưa bắt đầu
+🔄 Đang chuẩn bị
+
+**Model:** FashionCLIP (chính), Marqo-FashionSigLIP (đối chứng). **Dữ liệu:** khoảng 8.000 đến 10.000 ảnh đồ nam, 80% dạy, 20% kiểm tra.
 
 **Câu hỏi:** giữ nguyên model, chỉ gắn thêm một lớp phân loại rất nhỏ, điểm tăng được bao nhiêu?
 
 **Xong khi:** biết model nào cộng lớp phân loại đạt đích: loại đồ ≥ 0,90; màu ≥ 0,75; họa tiết và phong cách ≥ 0,65; vẫn chạy trên CPU khoảng 10 ảnh/giây trở lên.
 
-- [ ] Tái dùng phần "dấu vân tay ảnh" (embedding) đã lưu từ mốc 1
+- [ ] Tính "dấu vân tay ảnh" (embedding) cho khoảng 10.000 ảnh trên Kaggle
 - [ ] Dạy lớp phân loại cho từng thuộc tính, chấm điểm trên tập kiểm tra riêng
 - [ ] So với baseline mốc 1, ghi vào EXP-002
 - [ ] Quyết định: đủ tốt thì sang mốc 4, chưa đủ thì làm mốc 3

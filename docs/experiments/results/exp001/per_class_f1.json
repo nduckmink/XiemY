@@ -1,0 +1,190 @@
+{
+  "clip-b32/group": {
+    "bottom": 0.9976,
+    "footwear": 1.0,
+    "outerwear": 0.7602,
+    "top": 0.9496
+  },
+  "clip-b32/category": {
+    "blazer": 0.8333,
+    "boots": 0.5385,
+    "chinos": 0.2879,
+    "formal shoes": 0.7514,
+    "jacket": 0.8906,
+    "jeans": 0.7961,
+    "loafers": 0.8,
+    "polo": 0.7674,
+    "sandals": 0.9733,
+    "shirt": 0.899,
+    "shorts": 0.9618,
+    "sneakers": 0.7677,
+    "sweater": 0.7586,
+    "sweatshirt": 0.8633,
+    "t-shirt": 0.8584,
+    "trousers": 0.1644
+  },
+  "clip-b32/color": {
+    "beige": 0.4458,
+    "black": 0.5299,
+    "blue": 0.595,
+    "brown": 0.3746,
+    "grey": 0.5033,
+    "navy": 0.3158,
+    "olive": 0.2414,
+    "other": 0.4017,
+    "white": 0.4255
+  },
+  "clip-b32/pattern": {
+    "checked": 0.8214,
+    "printed": 0.6623,
+    "solid": 0.5063,
+    "striped": 0.7458
+  },
+  "clip-b32/style": {
+    "casual": 0.2153,
+    "formal": 0.4043,
+    "smart-casual": 0.0402,
+    "sporty": 0.344
+  },
+  "siglip2-base/group": {
+    "bottom": 0.9953,
+    "footwear": 1.0,
+    "outerwear": 0.8,
+    "top": 0.9578
+  },
+  "siglip2-base/category": {
+    "blazer": 0.7692,
+    "boots": 0.6154,
+    "chinos": 0.5067,
+    "formal shoes": 0.8272,
+    "jacket": 0.9219,
+    "jeans": 0.9836,
+    "loafers": 0.6667,
+    "polo": 0.8537,
+    "sandals": 0.9934,
+    "shirt": 1.0,
+    "shorts": 0.9853,
+    "sneakers": 0.8638,
+    "sweater": 0.9275,
+    "sweatshirt": 0.88,
+    "t-shirt": 0.8761,
+    "trousers": 0.6022
+  },
+  "siglip2-base/color": {
+    "beige": 0.7021,
+    "black": 0.8624,
+    "blue": 0.6589,
+    "brown": 0.7573,
+    "grey": 0.7034,
+    "navy": 0.3,
+    "olive": 0.1844,
+    "other": 0.25,
+    "white": 0.8309
+  },
+  "siglip2-base/pattern": {
+    "checked": 0.9216,
+    "printed": 0.8043,
+    "solid": 0.805,
+    "striped": 0.8344
+  },
+  "siglip2-base/style": {
+    "casual": 0.7897,
+    "formal": 0.8643,
+    "smart-casual": 0.0517,
+    "sporty": 0.6334
+  },
+  "fashion-clip/group": {
+    "bottom": 1.0,
+    "footwear": 1.0,
+    "outerwear": 0.7571,
+    "top": 0.948
+  },
+  "fashion-clip/category": {
+    "blazer": 0.8333,
+    "boots": 0.5385,
+    "chinos": 0.5429,
+    "formal shoes": 0.869,
+    "jacket": 0.9231,
+    "jeans": 0.9752,
+    "loafers": 0.6154,
+    "polo": 0.8182,
+    "sandals": 1.0,
+    "shirt": 0.9545,
+    "shorts": 0.9624,
+    "sneakers": 0.9058,
+    "sweater": 0.7801,
+    "sweatshirt": 0.7636,
+    "t-shirt": 0.8505,
+    "trousers": 0.6602
+  },
+  "fashion-clip/color": {
+    "beige": 0.6869,
+    "black": 0.8529,
+    "blue": 0.651,
+    "brown": 0.7961,
+    "grey": 0.7534,
+    "navy": 0.5423,
+    "olive": 0.275,
+    "other": 0.3933,
+    "white": 0.86
+  },
+  "fashion-clip/pattern": {
+    "checked": 0.8454,
+    "printed": 0.8448,
+    "solid": 0.7686,
+    "striped": 0.7821
+  },
+  "fashion-clip/style": {
+    "casual": 0.6574,
+    "formal": 0.7923,
+    "smart-casual": 0.0198,
+    "sporty": 0.4885
+  },
+  "marqo-fashionsiglip/group": {
+    "bottom": 0.9953,
+    "footwear": 1.0,
+    "outerwear": 0.7143,
+    "top": 0.9307
+  },
+  "marqo-fashionsiglip/category": {
+    "blazer": 0.9091,
+    "boots": 0.5333,
+    "chinos": 0.5429,
+    "formal shoes": 0.8811,
+    "jacket": 0.916,
+    "jeans": 0.9756,
+    "loafers": 0.5714,
+    "polo": 0.8623,
+    "sandals": 1.0,
+    "shirt": 0.9677,
+    "shorts": 0.9853,
+    "sneakers": 0.8858,
+    "sweater": 0.8921,
+    "sweatshirt": 0.876,
+    "t-shirt": 0.8532,
+    "trousers": 0.6598
+  },
+  "marqo-fashionsiglip/color": {
+    "beige": 0.6804,
+    "black": 0.8835,
+    "blue": 0.6801,
+    "brown": 0.7615,
+    "grey": 0.7598,
+    "navy": 0.2569,
+    "olive": 0.2857,
+    "other": 0.4817,
+    "white": 0.8696
+  },
+  "marqo-fashionsiglip/pattern": {
+    "checked": 0.8929,
+    "printed": 0.8713,
+    "solid": 0.8037,
+    "striped": 0.8193
+  },
+  "marqo-fashionsiglip/style": {
+    "casual": 0.7131,
+    "formal": 0.8759,
+    "smart-casual": 0.0265,
+    "sporty": 0.5877
+  }
+}
