@@ -119,3 +119,13 @@ def test_run_survives_broken_model(tmp_path):
     table = run(df, ["broken", "fake"], tmp_path / "o", encoder_factory=factory, cpu_speed_images=0)
     assert set(table["model"]) == {"fake"}
     assert "broken: OSError" in (tmp_path / "o" / "summary.md").read_text()
+
+
+def test_load_images_shrinks_large_photos(tmp_path):
+    from xiemy.experiments.exp001 import load_images
+
+    p = tmp_path / "big.jpg"
+    Image.new("RGB", (1800, 2400), "navy").save(p)
+    images, ok = load_images([str(p), str(tmp_path / "missing.jpg")], max_side=384)
+    assert ok == [0]
+    assert max(images[0].size) <= 384

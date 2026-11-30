@@ -109,7 +109,14 @@ def find_styles_csv(root: str | Path) -> Path:
     root = Path(root)
     if root.is_file():
         return root
-    hits = sorted(root.rglob("styles.csv"), key=lambda p: len(p.parts))
+    # Look a few levels deep first: rglob over a 44k-image dataset is slow.
+    hits = []
+    for depth in range(4):
+        hits = sorted(root.glob("/".join(["*"] * depth + ["styles.csv"])))
+        if hits:
+            break
+    if not hits:
+        hits = sorted(root.rglob("styles.csv"), key=lambda p: len(p.parts))
     if not hits:
         raise FileNotFoundError(f"styles.csv not found under {root}")
     return hits[0]
