@@ -13,7 +13,7 @@ Tầm nhìn dài hạn: [docs/vision/v02.md](docs/vision/v02.md). Repo này hi�
 3. **Retrieval:** embedding ảnh và text nào cho Recall@K tốt nhất trên catalog thời trang?
 4. **Outfit compatibility:** baseline nào dự đoán được hai món đồ có phối được với nhau không?
 
-Chi tiết ở [docs/research-plan.md](docs/research-plan.md).
+Chi tiết ở [docs/research-plan.md](docs/research-plan.md). Các quyết định nền tảng: [docs/decisions/step-0.md](docs/decisions/step-0.md).
 
 ## Cấu trúc
 
