@@ -4,7 +4,7 @@ Lộ trình nghiên cứu của XiemY. Mỗi mốc có ô đánh dấu: `[x]` l�
 
 **Trạng thái:** ✅ xong · 🔄 đang làm · ⏳ chưa bắt đầu · ⏸️ tạm hoãn
 
-**Cập nhật lần cuối:** 2026-11-30 (xong mốc 1)
+**Cập nhật lần cuối:** 2026-11-30 (xong mốc 2)
 
 ---
 
@@ -14,9 +14,9 @@ Lộ trình nghiên cứu của XiemY. Mỗi mốc có ô đánh dấu: `[x]` l�
 |---|---|---|
 | [Bước 0](#bước-0-chuẩn-bị) | Chốt phạm vi, quy tắc, công cụ | ✅ |
 | [Mốc 1](#mốc-1-baseline-zero-shot-exp-001) | Đo model nhỏ có sẵn đoán thuộc tính tốt tới đâu | ✅ |
-| [Mốc 2](#mốc-2-dạy-thêm-lớp-phân-loại-nhỏ-exp-002) | Dạy thêm một lớp phân loại rất nhỏ | 🔄 |
-| [Mốc 3](#mốc-3-lora-exp-003-chỉ-khi-cần) | LoRA, chỉ khi mốc 2 chưa đạt | ⏳ |
-| [Mốc 4](#mốc-4-tìm-kiếm-bằng-ảnh-và-chữ-q3) | Tìm kiếm sản phẩm bằng ảnh và chữ | ⏳ |
+| [Mốc 2](#mốc-2-dạy-thêm-lớp-phân-loại-nhỏ-exp-002) | Dạy thêm một lớp phân loại rất nhỏ | ✅ |
+| [Mốc 3](#mốc-3-lora-exp-003-chỉ-khi-cần) | LoRA, chỉ khi mốc 2 chưa đạt | ⏸️ |
+| [Mốc 4](#mốc-4-tìm-kiếm-bằng-ảnh-và-chữ-q3) | Tìm kiếm sản phẩm bằng ảnh và chữ | ⏳ (tiếp theo) |
 | [Mốc 5](#mốc-5-phong-cách-và-phối-đồ-q4-q5) | Phong cách và phối đồ | ⏳ |
 
 Nguyên tắc xuyên suốt (đã chốt ở [Bước 0](docs/decisions/step-0.md)): chỉ dùng model nhỏ (khoảng 400 triệu tham số trở xuống, chạy được trên CPU), không dùng LLM hay model vision lớn, chạy trên Kaggle Notebooks miễn phí, chỉ dùng dữ liệu có giấy phép nghiên cứu.
@@ -53,7 +53,9 @@ Nguyên tắc xuyên suốt (đã chốt ở [Bước 0](docs/decisions/step-0.m
 
 ## Mốc 2: Dạy thêm lớp phân loại nhỏ (EXP-002)
 
-🔄 Code xong, chờ chạy trên Kaggle
+✅ Xong ngày 2026-11-30
+
+**Kết quả chính:** FashionCLIP + lớp phân loại nhỏ đạt đích loại đồ 0,90, họa tiết 0,90, phong cách 0,87; màu gần đạt 0,74. Chọn FashionCLIP làm model chính. Chi tiết: [EXP-002](docs/experiments/EXP-002-linear-probe.md).
 
 **Model:** FashionCLIP (chính), Marqo-FashionSigLIP (đối chứng). **Dữ liệu:** khoảng 6.000 ảnh đồ nam, 80% dạy, 20% kiểm tra. Chi tiết: [EXP-002](docs/experiments/EXP-002-linear-probe.md).
 
@@ -62,14 +64,14 @@ Nguyên tắc xuyên suốt (đã chốt ở [Bước 0](docs/decisions/step-0.m
 **Xong khi:** biết model nào cộng lớp phân loại đạt đích: loại đồ ≥ 0,90; màu ≥ 0,75; họa tiết và phong cách ≥ 0,65; vẫn chạy trên CPU khoảng 10 ảnh/giây trở lên.
 
 - [x] Code và notebook Kaggle cho EXP-002
-- [ ] Chạy notebook trên Kaggle (Save & Run All, khoảng 40 đến 50 phút)
-- [ ] Dạy lớp phân loại cho từng thuộc tính, chấm điểm trên tập kiểm tra riêng
-- [ ] So với baseline mốc 1, ghi vào EXP-002
-- [ ] Quyết định: đủ tốt thì sang mốc 4, chưa đủ thì làm mốc 3
+- [x] Chạy notebook trên Kaggle
+- [x] Dạy lớp phân loại cho từng thuộc tính, chấm điểm trên tập kiểm tra riêng
+- [x] So với baseline mốc 1, ghi vào EXP-002
+- [x] Minh duyệt: coi màu 0,74 là đủ, bỏ qua mốc 3, sang mốc 4
 
 ## Mốc 3: LoRA (EXP-003, chỉ khi cần)
 
-⏳ Chưa bắt đầu
+⏸️ Tạm hoãn: mốc 2 đã gần đạt đích, chưa cần
 
 - [ ] Chọn 1 model tốt nhất từ mốc 2
 - [ ] LoRA trên GPU miễn phí của Kaggle
