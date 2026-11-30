@@ -1,4 +1,6 @@
-# Fashion AI Research (tên tạm)
+# XiemY (Xiêm Y)
+
+*Xiêm y* (衣裳): từ Hán Việt chỉ trang phục.
 
 Dự án nghiên cứu cá nhân về Fashion Intelligence: hiểu sản phẩm, phong cách và phối đồ (outfit). Ưu tiên menswear.
 
@@ -25,7 +27,7 @@ configs/           Cấu hình thí nghiệm (YAML)
 data/              Dữ liệu cục bộ, không đưa lên git
   raw/ interim/ processed/
 notebooks/         Notebook khám phá, đánh số 01-, 02-…
-src/fashion_ai/
+src/xiemy/
   taxonomy.py      Định nghĩa taxonomy
   data/            Load và chuẩn hóa dataset
   models/          Wrapper cho model (embedding, classifier, LLM)

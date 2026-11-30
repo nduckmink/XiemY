@@ -1,5 +1,5 @@
-from fashion_ai.eval.metrics import recall_at_k
-from fashion_ai.taxonomy import all_subcategories
+from xiemy.eval.metrics import recall_at_k
+from xiemy.taxonomy import all_subcategories
 
 
 def test_taxonomy_not_empty():
