@@ -3,7 +3,8 @@ from xiemy.taxonomy import all_subcategories
 
 
 def test_taxonomy_not_empty():
-    assert "chinos" in all_subcategories()
+    assert "trousers" in all_subcategories()
+    assert "chinos" not in all_subcategories()
 
 
 def test_recall_at_k():

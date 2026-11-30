@@ -46,7 +46,7 @@ Số liệu gốc: [results/exp001/](results/exp001/summary.md) (`summary.md`, `
 1. **Model chuyên thời trang có hơn model tổng quát không? Có, rõ rệt ở cỡ nhỏ.** Cùng 150 triệu tham số, FashionCLIP hơn CLIP ở mọi thuộc tính trừ nhóm: loại đồ +0,07, màu +0,22, họa tiết +0,13, phong cách +0,24. Ở cỡ lớn hơn, Marqo-FashionSigLIP (200M) ngang SigLIP 2 (375M) dù nhỏ gần một nửa.
 2. **Chưa model nào đạt đích ở loại đồ (cao nhất 0,83 so với 0,90) và màu (0,65 so với 0,75)** khi chỉ dùng zero-shot. Đây đúng là việc của mốc 2.
 3. **Tốc độ:** chỉ hai model cỡ B/32 (CLIP, FashionCLIP) đạt mức ≥ 10 ảnh/giây trên CPU. Hai model họ SigLIP chỉ khoảng 3 ảnh/giây.
-4. **Taxonomy cần chỉnh nhẹ** (đề xuất, chờ Minh duyệt): bỏ smart-casual khỏi v0 vì dữ liệu gần như không có; gộp chinos vào trousers vì nhãn chinos suy từ tên sản phẩm không đáng tin.
+4. **Taxonomy chỉnh nhẹ** (Minh duyệt 2026-11-30, đã áp dụng từ EXP-002): bỏ smart-casual khỏi v0 vì dữ liệu gần như không có; gộp chinos vào trousers vì nhãn chinos suy từ tên sản phẩm không đáng tin. Số liệu EXP-001 ở trên vẫn là theo taxonomy cũ.
 
 **Đề xuất cho EXP-002 (linear probe):**
 - Model chính: **FashionCLIP**, vì nhanh nhất, nhỏ nhất, đạt tiêu chí CPU và có điểm màu tốt nhất. Chạy kèm **Marqo-FashionSigLIP** làm đối chứng (điểm zero-shot cao nhất ở loại đồ và họa tiết).

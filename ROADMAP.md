@@ -49,19 +49,20 @@ Nguyên tắc xuyên suốt (đã chốt ở [Bước 0](docs/decisions/step-0.m
 - [x] Notebook chạy trên Kaggle
 - [x] Chạy notebook trên Kaggle (CPU), lấy bảng điểm
 - [x] Ghi kết quả và kết luận vào EXP-001
-- [ ] Minh duyệt chỉnh taxonomy: bỏ smart-casual, gộp chinos vào trousers
+- [x] Minh duyệt chỉnh taxonomy: bỏ smart-casual, gộp chinos vào trousers
 
 ## Mốc 2: Dạy thêm lớp phân loại nhỏ (EXP-002)
 
-🔄 Đang chuẩn bị
+🔄 Code xong, chờ chạy trên Kaggle
 
-**Model:** FashionCLIP (chính), Marqo-FashionSigLIP (đối chứng). **Dữ liệu:** khoảng 8.000 đến 10.000 ảnh đồ nam, 80% dạy, 20% kiểm tra.
+**Model:** FashionCLIP (chính), Marqo-FashionSigLIP (đối chứng). **Dữ liệu:** khoảng 6.000 ảnh đồ nam, 80% dạy, 20% kiểm tra. Chi tiết: [EXP-002](docs/experiments/EXP-002-linear-probe.md).
 
 **Câu hỏi:** giữ nguyên model, chỉ gắn thêm một lớp phân loại rất nhỏ, điểm tăng được bao nhiêu?
 
 **Xong khi:** biết model nào cộng lớp phân loại đạt đích: loại đồ ≥ 0,90; màu ≥ 0,75; họa tiết và phong cách ≥ 0,65; vẫn chạy trên CPU khoảng 10 ảnh/giây trở lên.
 
-- [ ] Tính "dấu vân tay ảnh" (embedding) cho khoảng 10.000 ảnh trên Kaggle
+- [x] Code và notebook Kaggle cho EXP-002
+- [ ] Chạy notebook trên Kaggle (Save & Run All, khoảng 40 đến 50 phút)
 - [ ] Dạy lớp phân loại cho từng thuộc tính, chấm điểm trên tập kiểm tra riêng
 - [ ] So với baseline mốc 1, ghi vào EXP-002
 - [ ] Quyết định: đủ tốt thì sang mốc 4, chưa đủ thì làm mốc 3

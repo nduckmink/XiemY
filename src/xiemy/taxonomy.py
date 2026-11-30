@@ -1,19 +1,21 @@
 """Menswear taxonomy v0 (agreed in docs/decisions/step-0.md).
 
 Scope: 4 garment groups, 4 attributes. Accessories, material and fit are deferred to v1.
+Revised after EXP-001 (2026-11-30): smart-casual removed (4 examples in the data) and chinos
+merged into trousers (chinos labels came from product names and were unreliable).
 """
 
 CATEGORIES: dict[str, list[str]] = {
     "top": ["t-shirt", "polo", "shirt", "sweater", "sweatshirt"],
     "outerwear": ["jacket", "blazer", "coat"],
-    "bottom": ["jeans", "chinos", "trousers", "shorts"],
+    "bottom": ["jeans", "trousers", "shorts"],
     "footwear": ["sneakers", "loafers", "boots", "formal shoes", "sandals"],
 }
 
 ATTRIBUTES: dict[str, list[str]] = {
     "color": ["black", "white", "grey", "navy", "blue", "beige", "brown", "olive", "other"],
     "pattern": ["solid", "striped", "checked", "printed"],
-    "style": ["casual", "smart-casual", "formal", "sporty"],
+    "style": ["casual", "formal", "sporty"],
 }
 
 # Attributes evaluated in EXP-001, in report order.
@@ -23,7 +25,6 @@ EVAL_ATTRIBUTES = ["group", "category", "color", "pattern", "style"]
 PROMPT_NAMES: dict[str, str] = {
     "sweatshirt": "sweatshirt or hoodie",
     "formal shoes": "formal leather shoes",
-    "smart-casual": "smart casual",
     "sporty": "sporty athletic",
     "printed": "printed graphic",
     "other": "brightly colored",
