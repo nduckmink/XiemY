@@ -1,0 +1,182 @@
+{
+  "fashion-clip/group/zero-shot": {
+    "bottom": 1.0,
+    "footwear": 0.9987,
+    "outerwear": 0.7429,
+    "top": 0.974
+  },
+  "fashion-clip/group/linear-probe": {
+    "bottom": 1.0,
+    "footwear": 0.9987,
+    "outerwear": 0.907,
+    "top": 0.9918
+  },
+  "fashion-clip/category/zero-shot": {
+    "blazer": 1.0,
+    "boots": 0.1818,
+    "formal shoes": 0.913,
+    "jacket": 0.9231,
+    "jeans": 0.9846,
+    "loafers": 0.3077,
+    "polo": 0.8619,
+    "sandals": 0.9783,
+    "shirt": 0.9702,
+    "shorts": 0.9669,
+    "sneakers": 0.9227,
+    "sweater": 0.7381,
+    "sweatshirt": 0.7711,
+    "t-shirt": 0.8833,
+    "trousers": 0.9639
+  },
+  "fashion-clip/category/linear-probe": {
+    "blazer": 1.0,
+    "boots": 0.2857,
+    "formal shoes": 0.9282,
+    "jacket": 0.961,
+    "jeans": 0.9846,
+    "loafers": 0.8,
+    "polo": 0.8793,
+    "sandals": 0.9945,
+    "shirt": 1.0,
+    "shorts": 0.9935,
+    "sneakers": 0.9616,
+    "sweater": 0.9189,
+    "sweatshirt": 0.9053,
+    "t-shirt": 0.9178,
+    "trousers": 0.9816
+  },
+  "fashion-clip/color/zero-shot": {
+    "beige": 0.6022,
+    "black": 0.8421,
+    "blue": 0.6687,
+    "brown": 0.7782,
+    "grey": 0.7232,
+    "navy": 0.4795,
+    "olive": 0.2326,
+    "other": 0.5267,
+    "white": 0.776
+  },
+  "fashion-clip/color/linear-probe": {
+    "beige": 0.65,
+    "black": 0.8741,
+    "blue": 0.7765,
+    "brown": 0.8033,
+    "grey": 0.7287,
+    "navy": 0.6602,
+    "olive": 0.4878,
+    "other": 0.8871,
+    "white": 0.8304
+  },
+  "fashion-clip/pattern/zero-shot": {
+    "checked": 0.8874,
+    "printed": 0.8477,
+    "solid": 0.6996,
+    "striped": 0.7795
+  },
+  "fashion-clip/pattern/linear-probe": {
+    "checked": 0.8944,
+    "printed": 0.942,
+    "solid": 0.875,
+    "striped": 0.8996
+  },
+  "fashion-clip/style/zero-shot": {
+    "casual": 0.7089,
+    "formal": 0.858,
+    "sporty": 0.5057
+  },
+  "fashion-clip/style/linear-probe": {
+    "casual": 0.9227,
+    "formal": 0.8822,
+    "sporty": 0.7971
+  },
+  "marqo-fashionsiglip/group/zero-shot": {
+    "bottom": 0.9978,
+    "footwear": 0.9987,
+    "outerwear": 0.6446,
+    "top": 0.9577
+  },
+  "marqo-fashionsiglip/group/linear-probe": {
+    "bottom": 1.0,
+    "footwear": 0.9987,
+    "outerwear": 0.8864,
+    "top": 0.99
+  },
+  "marqo-fashionsiglip/category/zero-shot": {
+    "blazer": 1.0,
+    "boots": 0.2353,
+    "formal shoes": 0.9111,
+    "jacket": 0.8974,
+    "jeans": 0.9041,
+    "loafers": 0.1905,
+    "polo": 0.8766,
+    "sandals": 0.9891,
+    "shirt": 0.9558,
+    "shorts": 0.9935,
+    "sneakers": 0.8932,
+    "sweater": 0.8718,
+    "sweatshirt": 0.8409,
+    "t-shirt": 0.8815,
+    "trousers": 0.9116
+  },
+  "marqo-fashionsiglip/category/linear-probe": {
+    "blazer": 1.0,
+    "boots": 0.2857,
+    "formal shoes": 0.9385,
+    "jacket": 0.9744,
+    "jeans": 0.9924,
+    "loafers": 0.5,
+    "polo": 0.887,
+    "sandals": 0.9945,
+    "shirt": 1.0,
+    "shorts": 1.0,
+    "sneakers": 0.9641,
+    "sweater": 0.9333,
+    "sweatshirt": 0.9247,
+    "t-shirt": 0.9129,
+    "trousers": 0.9938
+  },
+  "marqo-fashionsiglip/color/zero-shot": {
+    "beige": 0.5957,
+    "black": 0.8703,
+    "blue": 0.6851,
+    "brown": 0.7633,
+    "grey": 0.7528,
+    "navy": 0.1165,
+    "olive": 0.3117,
+    "other": 0.5483,
+    "white": 0.7929
+  },
+  "marqo-fashionsiglip/color/linear-probe": {
+    "beige": 0.6118,
+    "black": 0.887,
+    "blue": 0.7942,
+    "brown": 0.8033,
+    "grey": 0.7356,
+    "navy": 0.6875,
+    "olive": 0.3636,
+    "other": 0.8815,
+    "white": 0.8407
+  },
+  "marqo-fashionsiglip/pattern/zero-shot": {
+    "checked": 0.8659,
+    "printed": 0.9333,
+    "solid": 0.8038,
+    "striped": 0.8491
+  },
+  "marqo-fashionsiglip/pattern/linear-probe": {
+    "checked": 0.9193,
+    "printed": 0.9489,
+    "solid": 0.8705,
+    "striped": 0.8821
+  },
+  "marqo-fashionsiglip/style/zero-shot": {
+    "casual": 0.8286,
+    "formal": 0.8626,
+    "sporty": 0.6282
+  },
+  "marqo-fashionsiglip/style/linear-probe": {
+    "casual": 0.9272,
+    "formal": 0.8913,
+    "sporty": 0.8039
+  }
+}

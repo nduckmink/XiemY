@@ -5,7 +5,7 @@ Mục tiêu: có một bộ Fashion Intelligence Core chạy được và **đo 
 | # | Câu hỏi | Baseline | Metric | Trạng thái |
 |---|---|---|---|---|
 | Q1 | Taxonomy menswear v0 | Tự định nghĩa, đối chiếu dataset công khai | Độ phủ trên dataset mẫu | Đã chốt v0 |
-| Q2 | Trích thuộc tính | CLIP/SigLIP nhỏ: zero-shot, rồi linear probe, rồi LoRA (không dùng LLM) | Macro F1 theo thuộc tính | EXP-001 xong; EXP-002 đang chuẩn bị |
+| Q2 | Trích thuộc tính | CLIP/SigLIP nhỏ: zero-shot, rồi linear probe, rồi LoRA (không dùng LLM) | Macro F1 theo thuộc tính | Xong: FashionCLIP + linear probe (EXP-002) |
 | Q3 | Visual / text search | Embedding CLIP, FashionCLIP, FashionSigLIP | Recall@K, MRR | Chưa bắt đầu |
 | Q4 | Style classification | Zero-shot, rồi linear probe trên embedding | Macro F1 | Chưa bắt đầu |
 | Q5 | Outfit compatibility | Cosine similarity của embedding, rồi model học cặp | AUC, FITB accuracy | Chưa bắt đầu |
