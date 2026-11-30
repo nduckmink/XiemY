@@ -16,7 +16,7 @@ Lộ trình nghiên cứu của XiemY. Mỗi mốc có ô đánh dấu: `[x]` l�
 | [Mốc 1](#mốc-1-baseline-zero-shot-exp-001) | Đo model nhỏ có sẵn đoán thuộc tính tốt tới đâu | ✅ |
 | [Mốc 2](#mốc-2-dạy-thêm-lớp-phân-loại-nhỏ-exp-002) | Dạy thêm một lớp phân loại rất nhỏ | ✅ |
 | [Mốc 3](#mốc-3-lora-exp-003-chỉ-khi-cần) | LoRA, chỉ khi mốc 2 chưa đạt | ⏸️ |
-| [Mốc 4](#mốc-4-tìm-kiếm-bằng-ảnh-và-chữ-q3) | Tìm kiếm sản phẩm bằng ảnh và chữ | ⏳ |
+| [Mốc 4](#mốc-4-tìm-kiếm-bằng-ảnh-và-chữ-q3) | Tìm kiếm sản phẩm bằng ảnh và chữ | ⏳ (tiếp theo) |
 | [Mốc 5](#mốc-5-phong-cách-và-phối-đồ-q4-q5) | Phong cách và phối đồ | ⏳ |
 
 Nguyên tắc xuyên suốt (đã chốt ở [Bước 0](docs/decisions/step-0.md)): chỉ dùng model nhỏ (khoảng 400 triệu tham số trở xuống, chạy được trên CPU), không dùng LLM hay model vision lớn, chạy trên Kaggle Notebooks miễn phí, chỉ dùng dữ liệu có giấy phép nghiên cứu.
@@ -67,7 +67,7 @@ Nguyên tắc xuyên suốt (đã chốt ở [Bước 0](docs/decisions/step-0.m
 - [x] Chạy notebook trên Kaggle
 - [x] Dạy lớp phân loại cho từng thuộc tính, chấm điểm trên tập kiểm tra riêng
 - [x] So với baseline mốc 1, ghi vào EXP-002
-- [ ] Minh duyệt: coi màu 0,74 là đủ, bỏ qua mốc 3, sang mốc 4
+- [x] Minh duyệt: coi màu 0,74 là đủ, bỏ qua mốc 3, sang mốc 4
 
 ## Mốc 3: LoRA (EXP-003, chỉ khi cần)
 
