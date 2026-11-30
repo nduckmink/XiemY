@@ -9,7 +9,7 @@ Tầm nhìn dài hạn: [docs/vision/v02.md](docs/vision/v02.md). Repo này hi�
 ## Phase 1: câu hỏi nghiên cứu
 
 1. **Taxonomy:** bộ thuộc tính menswear nào là đủ dùng (category, color, pattern, material, fit, style)?
-2. **Product understanding:** model có sẵn (LLM đa phương thức, CLIP/SigLIP) trích thuộc tính tốt tới đâu so với fine-tune?
+2. **Product understanding:** model nhỏ có sẵn (CLIP/SigLIP, chạy được trên CPU) trích thuộc tính tốt tới đâu, và linear probe/LoRA cải thiện bao nhiêu?
 3. **Retrieval:** embedding ảnh và text nào cho Recall@K tốt nhất trên catalog thời trang?
 4. **Outfit compatibility:** baseline nào dự đoán được hai món đồ có phối được với nhau không?
 
