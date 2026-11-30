@@ -1,7 +1,7 @@
 # Bước 0: các quyết định cần chốt
 
 - **Ngày:** 2026-11-30
-- **Trạng thái:** Đề xuất bản 2, chờ Minh duyệt (đã cập nhật theo phản hồi của Minh: máy không có GPU NVIDIA; chỉ dùng model nhỏ gọn, không dùng LLM hay model vision lớn)
+- **Trạng thái:** Đã duyệt (2026-11-30). Bản 2, cập nhật theo phản hồi của Minh: máy không có GPU NVIDIA; chỉ dùng model nhỏ gọn, không dùng LLM hay model vision lớn.
 - **Phạm vi:** Phase 1 (nghiên cứu cá nhân, chưa xét thương mại)
 
 Mỗi mục có: đề xuất, lý do ngắn, phương án khác. Minh chỉ cần trả lời "đồng ý" hoặc chọn phương án khác cho từng mục.

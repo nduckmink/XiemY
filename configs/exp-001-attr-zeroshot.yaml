@@ -1,0 +1,13 @@
+# EXP-001: zero-shot attribute extraction (see docs/experiments/EXP-001-attr-zeroshot.md)
+data_dir: /kaggle/input   # folder containing styles.csv; searched recursively
+out: outputs/exp001
+n: 1000                   # images, sampled evenly across subcategories
+seed: 42
+models:
+  - clip-b32
+  - siglip2-base
+  - fashion-clip
+  - marqo-fashionsiglip
+device: auto              # auto uses the GPU when Kaggle provides one
+batch_size: 32
+cpu_speed_images: 64      # also time each model on CPU, for the "runs on CPU" criterion

@@ -13,10 +13,19 @@ dependencies = [
     "pillow",
     "pyyaml",
     "tqdm",
+    "tabulate",
 ]
 
 [project.optional-dependencies]
-ml = ["torch", "transformers", "open_clip_torch", "scikit-learn"]
+ml = [
+    "torch",
+    "transformers>=4.45",
+    "open_clip_torch>=2.26",
+    "timm",
+    "sentencepiece",
+    "protobuf",
+    "scikit-learn",
+]
 dev = ["pytest", "ruff", "jupyter"]
 
 [tool.setuptools.packages.find]

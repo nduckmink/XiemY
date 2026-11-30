@@ -4,7 +4,7 @@
 
 Dự án nghiên cứu cá nhân về Fashion Intelligence: hiểu sản phẩm, phong cách và phối đồ (outfit). Ưu tiên menswear.
 
-Tầm nhìn dài hạn: [docs/vision/v02.md](docs/vision/v02.md). Repo này hiện chỉ tập trung vào **Phase 1, Fashion AI Foundation**.
+Tầm nhìn dài hạn: [docs/vision/v02.md](docs/vision/v02.md). **Tiến độ: [ROADMAP.md](ROADMAP.md).** Repo này hiện chỉ tập trung vào **Phase 1, Fashion AI Foundation**.
 
 ## Phase 1: câu hỏi nghiên cứu
 
