@@ -1,21 +1,71 @@
-"""Menswear taxonomy v0. A starting point, expected to change."""
+"""Menswear taxonomy v0 (agreed in docs/decisions/step-0.md).
 
-CATEGORIES = {
-    "top": ["t-shirt", "polo", "shirt", "sweater", "hoodie"],
-    "outerwear": ["jacket", "blazer", "coat", "bomber"],
-    "bottom": ["jeans", "chinos", "trousers", "shorts", "joggers"],
-    "footwear": ["sneakers", "loafers", "boots", "derby", "sandals"],
-    "accessory": ["belt", "watch", "cap", "bag"],
+Scope: 4 garment groups, 4 attributes. Accessories, material and fit are deferred to v1.
+"""
+
+CATEGORIES: dict[str, list[str]] = {
+    "top": ["t-shirt", "polo", "shirt", "sweater", "sweatshirt"],
+    "outerwear": ["jacket", "blazer", "coat"],
+    "bottom": ["jeans", "chinos", "trousers", "shorts"],
+    "footwear": ["sneakers", "loafers", "boots", "formal shoes", "sandals"],
 }
 
-ATTRIBUTES = {
-    "color": ["black", "white", "grey", "navy", "beige", "brown", "olive", "blue", "other"],
-    "pattern": ["solid", "striped", "checked", "printed", "graphic"],
-    "material": ["cotton", "linen", "denim", "wool", "polyester", "leather", "knit"],
-    "fit": ["slim", "regular", "relaxed", "oversized"],
-    "style": ["casual", "smart-casual", "formal", "streetwear", "sporty", "minimal"],
+ATTRIBUTES: dict[str, list[str]] = {
+    "color": ["black", "white", "grey", "navy", "blue", "beige", "brown", "olive", "other"],
+    "pattern": ["solid", "striped", "checked", "printed"],
+    "style": ["casual", "smart-casual", "formal", "sporty"],
+}
+
+# Attributes evaluated in EXP-001, in report order.
+EVAL_ATTRIBUTES = ["group", "category", "color", "pattern", "style"]
+
+# Natural-language label used in prompts when it differs from the label id.
+PROMPT_NAMES: dict[str, str] = {
+    "sweatshirt": "sweatshirt or hoodie",
+    "formal shoes": "formal leather shoes",
+    "smart-casual": "smart casual",
+    "sporty": "sporty athletic",
+    "printed": "printed graphic",
+    "other": "brightly colored",
+    "top": "top such as a shirt or t-shirt",
+    "outerwear": "jacket or coat",
+    "bottom": "pair of trousers, jeans or shorts",
+    "footwear": "pair of shoes",
+}
+
+# Prompt templates per attribute. Scores are averaged over templates (prompt ensembling).
+PROMPT_TEMPLATES: dict[str, list[str]] = {
+    "group": ["a product photo of a men's {}.", "a photo of a {}."],
+    "category": ["a product photo of a men's {}.", "a photo of a {}."],
+    "color": ["a product photo of a {} men's clothing item.", "a photo of something {} in color."],
+    "pattern": ["a product photo of a {} men's clothing item.", "a photo of clothing with a {} pattern."],
+    "style": ["a product photo of a {} men's clothing item.", "a photo of {} menswear."],
 }
 
 
 def all_subcategories() -> list[str]:
     return [sub for subs in CATEGORIES.values() for sub in subs]
+
+
+def group_of(subcategory: str) -> str:
+    for group, subs in CATEGORIES.items():
+        if subcategory in subs:
+            return group
+    raise KeyError(subcategory)
+
+
+def labels_for(attribute: str) -> list[str]:
+    if attribute == "group":
+        return list(CATEGORIES)
+    if attribute == "category":
+        return all_subcategories()
+    return list(ATTRIBUTES[attribute])
+
+
+def prompts_for(attribute: str) -> dict[str, list[str]]:
+    """Map each label of an attribute to its prompt texts."""
+    templates = PROMPT_TEMPLATES[attribute]
+    return {
+        label: [t.format(PROMPT_NAMES.get(label, label)) for t in templates]
+        for label in labels_for(attribute)
+    }
