@@ -23,13 +23,21 @@ from xiemy.taxonomy import EVAL_ATTRIBUTES
 TARGETS = {"category": 0.90, "color": 0.75, "pattern": 0.65, "style": 0.65}
 
 
-def load_images(paths: list[str]) -> tuple[list[Image.Image], list[int]]:
-    """Open images as RGB; return the images and the indices that loaded."""
+def load_images(paths: list[str], max_side: int = 384) -> tuple[list[Image.Image], list[int]]:
+    """Open images as RGB, shrunk so the longest side is at most max_side.
+
+    The models only look at 224 px, and the full Kaggle dataset has ~1800x2400 photos, so
+    keeping originals for 1,000 images would need over 10 GB of RAM.
+    Returns the images and the indices that loaded.
+    """
     images, ok = [], []
     for i, p in enumerate(paths):
         try:
             with Image.open(p) as im:
-                images.append(im.convert("RGB"))
+                im.draft("RGB", (max_side, max_side))  # fast JPEG downscale while decoding
+                im = im.convert("RGB")
+                im.thumbnail((max_side, max_side))
+                images.append(im)
             ok.append(i)
         except (FileNotFoundError, OSError):
             continue
@@ -80,6 +88,7 @@ def run(
 
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
+    print(f"Loading {len(df)} images...")
     images, ok = load_images(list(df["image_path"]))
     df = df.iloc[ok].reset_index(drop=True)
     if df.empty:
