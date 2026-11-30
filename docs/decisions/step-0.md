@@ -26,6 +26,8 @@ Mỗi mục có: đề xuất, lý do ngắn, phương án khác. Minh chỉ c�
 | Phong cách (style) | casual, smart-casual, formal, sporty |
 | Nhóm và loại (category) | như bảng trên |
 
+> **Cập nhật 2026-11-30 sau EXP-001:** bỏ smart-casual (chỉ 4 ảnh trong dữ liệu), gộp chinos vào trousers (nhãn chinos không đáng tin). Xem [EXP-001](../experiments/EXP-001-attr-zeroshot.md).
+
 **Lý do:**
 - Đây là những thứ **nhìn thấy được từ ảnh** và **đã có nhãn sẵn** trong dataset công khai, nên đo được ngay mà không phải tự gán nhãn nhiều.
 - 4 nhóm này đủ để dựng một bộ outfit cơ bản (áo, khoác, quần, giày), phục vụ luôn câu hỏi phối đồ ở Q5 sau này.

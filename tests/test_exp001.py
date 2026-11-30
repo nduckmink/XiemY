@@ -51,7 +51,7 @@ def test_load_menswear(tmp_path):
     assert list(df["id"]) == [1, 2, 3, 7]
     row = df.set_index("id").loc[7]
     assert (row["category"], row["group"], row["color"], row["pattern"], row["style"]) == (
-        "chinos", "bottom", None, "checked", "sporty"
+        "trousers", "bottom", None, "checked", "sporty"
     )
     assert df.set_index("id").loc[3, "category"] == "loafers"
 

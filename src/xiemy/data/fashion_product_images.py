@@ -35,7 +35,6 @@ ARTICLE_TYPE_MAP = {
 # Name keywords that refine the subcategory: (article types it applies to, keyword, subcategory).
 NAME_REFINEMENTS = [
     ({"Tshirts"}, "polo", "polo"),
-    ({"Trousers"}, "chino", "chinos"),
     ({"Casual Shoes", "Formal Shoes"}, "loafer", "loafers"),
     ({"Casual Shoes", "Formal Shoes", "Sports Shoes"}, "boot", "boots"),
     ({"Jackets"}, "coat", "coat"),
@@ -67,7 +66,6 @@ COLOR_DROP = {"Multi", "Silver", "Gold", "Metallic", "Bronze", "Copper", "Skin",
 
 STYLE_MAP = {
     "Casual": "casual",
-    "Smart Casual": "smart-casual",
     "Formal": "formal",
     "Sports": "sporty",
 }

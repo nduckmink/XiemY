@@ -10,6 +10,7 @@ data/processed/*
 *.ckpt
 *.safetensors
 *.onnx
+*.npy
 outputs/
 runs/
 wandb/

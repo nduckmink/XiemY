@@ -1,0 +1,11 @@
+# EXP-002: linear probe vs zero-shot (see docs/experiments/EXP-002-linear-probe.md)
+data_dir: /kaggle/input   # folder containing styles.csv; searched recursively
+out: outputs/exp002
+n: 6000                   # images, sampled evenly across subcategories (all images of rare ones)
+test_frac: 0.2            # 80% to train the small head, 20% held out for scoring
+seed: 42
+models:
+  - fashion-clip          # main candidate: fastest, meets the CPU speed target (~14 img/s)
+  - marqo-fashionsiglip   # comparison: best zero-shot on category and pattern (~3.5 img/s on CPU)
+device: auto
+batch_size: 32
