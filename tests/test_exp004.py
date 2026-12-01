@@ -229,3 +229,27 @@ def test_parse_kaggle_listing_skips_warning():
             "c/polyvore,polyvore,9437184,2025-05-01,5,0,0.12\n")
     listing = mod.parse_listing(text)
     assert mod.pick_refs(listing) == ["d/polyvore-images", "b/polyvore"]
+
+
+def test_run_survives_text_failure_and_resumes(tmp_path):
+    root, meta = make_polyvore(tmp_path)
+    items = load_items(meta)
+    img_root, ext = find_image_root(root, list(items["set_id"]))
+    items["image_path"] = [str(img_root / s / f"{i}.{ext}") for s, i in zip(items["set_id"], items["index"])]
+
+    class BrokenText(FakeEncoder):
+        def encode_texts(self, texts):
+            raise ValueError("Sequence length must be less than max_position_embeddings")
+
+    heads = {"color": {"coef": np.random.default_rng(0).normal(size=(3, 4)).tolist(),
+                       "intercept": [0, 0, 0]}}
+    out = tmp_path / "out"
+    table = run(items, out, "fake", encoder_factory=lambda k, d: BrokenText(), heads=heads,
+                scorers=("cosine",))
+    assert "hybrid+text" not in set(table["variant"]) and "hybrid" in set(table["variant"])
+    assert (out / "emb_image.npy").exists() and not (out / "emb_text.npy").exists()
+    # resume from the saved image embeddings, now with a working text model
+    prev = pd.read_csv(out / "items.csv", dtype={"set_id": str})
+    t2 = run(prev, out, "fake", encoder_factory=lambda k, d: FakeEncoder(), heads=heads,
+             scorers=("cosine",), cached=(np.load(out / "emb_image.npy"), None))
+    assert "hybrid+text" in set(t2["variant"]) and (out / "emb_text.npy").exists()

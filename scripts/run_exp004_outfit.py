@@ -35,11 +35,12 @@ from xiemy.models.encoders import load_encoder
 
 
 def find_cached(root: Path):
-    """Folder with emb_image.npy + emb_text.npy + items.csv; skips big image folders."""
+    """Folder with emb_image.npy + items.csv (emb_text.npy optional); skips big image folders."""
     for dirpath, dirnames, filenames in os.walk(root):
-        if {"emb_image.npy", "emb_text.npy", "items.csv"} <= set(filenames):
+        if {"emb_image.npy", "items.csv"} <= set(filenames):
             d = Path(dirpath)
-            return d / "emb_image.npy", d / "emb_text.npy", d / "items.csv"
+            text = d / "emb_text.npy"
+            return d / "emb_image.npy", (text if text.exists() else None), d / "items.csv"
         if len(filenames) > 1000:
             dirnames[:] = []
         dirnames[:] = [d for d in dirnames if not d.isdigit() and d != "images"]
@@ -151,8 +152,13 @@ def main() -> None:
     if cached:
         prev = pd.read_csv(cached[2], dtype={"set_id": str})
         print(f"Reusing {len(prev)} embeddings from {cached[0].parent}")
-        tables = run(prev, out, cfg["model"], heads=heads, seed=seed,
-                     cached=(np.load(cached[0]), np.load(cached[1])))
+        img = np.load(cached[0])
+        if len(img) != len(prev):
+            raise SystemExit(f"{cached[0]} has {len(img)} rows but items.csv has {len(prev)}; "
+                             "delete that folder and run again")
+        text = np.load(cached[1]) if cached[1] else None
+        tables = run(prev, out, cfg["model"], encoder_factory=load_encoder, heads=heads,
+                     device=cfg.get("device", "auto"), seed=seed, cached=(img, text))
     else:
         sample = pick_dataset(cfg, seed)
         tables = run(sample, out, cfg["model"], encoder_factory=load_encoder, heads=heads,

@@ -82,7 +82,11 @@ class TransformersEncoder(Encoder):
         return _normalise(feats.float().cpu().numpy())
 
     def encode_texts(self, texts):
-        kwargs = {"padding": "max_length", "max_length": 64} if self.is_siglip else {"padding": True}
+        if self.is_siglip:
+            kwargs = {"padding": "max_length", "max_length": 64}
+        else:  # CLIP text towers take at most 77 tokens; newer tokenizers do not cap by default
+            cfg = getattr(getattr(self.model, "config", None), "text_config", None)
+            kwargs = {"padding": True, "max_length": getattr(cfg, "max_position_embeddings", 77)}
         with self._torch.no_grad():
             inputs = self.processor(
                 text=list(texts), truncation=True, return_tensors="pt", **kwargs
