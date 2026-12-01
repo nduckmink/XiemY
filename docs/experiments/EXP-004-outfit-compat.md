@@ -7,12 +7,12 @@
   - Hợp đôi: AUC ≥ 0,70 (0,5 là đoán bừa).
   - Điền món còn thiếu (FITB): chọn đúng ≥ 50% trong 4 lựa chọn cùng loại (đoán bừa 25%).
   - Cả bộ: AUC ≥ 0,70.
-- **Dữ liệu:** Maryland Polyvore (xem [datasets](../datasets.md)). Chỉ giữ áo, quần, áo khoác, giày; bộ đồ phải còn ít nhất 3 món thuộc ít nhất 2 loại. Học trên 3.000 bộ của phần train (lấy hết các bộ kiểu đồ nam, phần còn lại chọn ngẫu nhiên). Chấm điểm trên mọi bộ đủ điều kiện của phần valid + test (khoảng 2.200 bộ, khoảng 300 bộ kiểu đồ nam). Seed 42.
-- **Model / cấu hình:** `configs/exp-004-outfit-compat.yaml`, FashionCLIP (chọn ở EXP-002), lớp phân loại thuộc tính lấy nguyên từ EXP-002 (`results/exp002/heads_fashion-clip.json`). Chạy bằng `notebooks/04-exp004-outfit-kaggle.ipynb`, khoảng 1 đến 1,5 tiếng trên CPU.
+- **Dữ liệu:** Polyvore (xem [datasets](../datasets.md)). Code nhận được cả hai bản phổ biến: **Polyvore Outfits** (Vasileva 2018, bản `nondisjoint`) và **Maryland Polyvore** (Han 2017), tùy bản nào có ảnh trên Kaggle. Bản dataset Kaggle gốc định dùng (`dnepozitek/maryland-polyvore-images`) đã không còn, nên notebook gắn hai dataset cộng đồng và tự chọn bản dùng được; log ghi rõ đã dùng bản nào. Chỉ giữ áo, quần, áo khoác, giày; bộ đồ phải còn ít nhất 3 món thuộc ít nhất 2 loại. Học trên tối đa 3.000 bộ của phần train, chấm điểm trên tối đa 3.000 bộ của phần valid + test; cả hai đều lấy hết các bộ kiểu đồ nam trước, phần còn lại chọn ngẫu nhiên. Seed 42.
+- **Model / cấu hình:** `configs/exp-004-outfit-compat.yaml`, FashionCLIP (chọn ở EXP-002), lớp phân loại thuộc tính lấy nguyên từ EXP-002 (`results/exp002/heads_fashion-clip.json`). Chạy bằng `notebooks/04-exp004-outfit-kaggle.ipynb`, khoảng 20 đến 40 phút với GPU T4 (1 đến 1,5 tiếng trên CPU).
 
 ## Vì sao Polyvore
 
-Đây là bộ dữ liệu phối đồ công khai được dùng nhiều nhất trong nghiên cứu: người dùng trang Polyvore tự ghép áo, quần, giày thành bộ. Ảnh đã có sẵn trên Kaggle nên anh chỉ cần "Add Input". Điểm yếu: phần lớn là đồ nữ. Chỉ khoảng 1.600 trong 13.500 bộ đủ điều kiện là kiểu đồ nam. Vì vậy:
+Đây là bộ dữ liệu phối đồ công khai được dùng nhiều nhất trong nghiên cứu: người dùng trang Polyvore tự ghép áo, quần, giày thành bộ. Ảnh có sẵn trên Kaggle nên anh chỉ cần "Add Input". Điểm yếu: phần lớn là đồ nữ. Với bản Maryland, chỉ khoảng 1.600 trong 13.500 bộ đủ điều kiện là kiểu đồ nam. Vì vậy:
 
 - **Bộ kiểu đồ nam** (`menswear`) = bộ có ít nhất một món "Men's ...", hoặc không có món nào rõ là đồ nữ (váy, giày cao gót, trang điểm, khuyên tai...).
 - Máy học trên mọi bộ (cách phối áo với quần, giày với quần khá giống nhau giữa nam và nữ), nhưng **điểm chính đọc trên các bộ kiểu đồ nam**.

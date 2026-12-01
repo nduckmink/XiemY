@@ -284,11 +284,21 @@ def evaluate(scorer, x, items, pairs, questions, outfits) -> tuple[list[dict], d
 
 
 def embed_items(items: pd.DataFrame, encoder, batch_size: int = 32):
-    """Image and product-name embeddings; drops items whose image did not load."""
-    img, ok, ips = embed_streaming(encoder, list(items["image_path"]), batch_size)
+    """Image and product-name embeddings; drops items whose image did not load.
+
+    The same product can sit in several outfits (Polyvore Outfits), so each image file is
+    encoded once and shared."""
+    paths = items["image_path"].values
+    uniq, inverse = np.unique(paths, return_inverse=True)
+    img_u, ok, ips = embed_streaming(encoder, list(uniq), batch_size)
     if not ok:
         raise RuntimeError("No Polyvore images could be loaded. Check the image dataset input.")
-    items = items.iloc[ok].reset_index(drop=True)
+    pos = np.full(len(uniq), -1)
+    pos[np.asarray(ok)] = np.arange(len(ok))
+    row_pos = pos[inverse]
+    keep = row_pos >= 0
+    items = items[keep].reset_index(drop=True)
+    img = img_u[row_pos[keep]]
     texts = [n if n else c for n, c in zip(items["name"], items["category"])]
     t0 = time.perf_counter()
     text = np.concatenate([encoder.encode_texts(texts[k:k + 64]) for k in range(0, len(texts), 64)])
