@@ -283,8 +283,8 @@ def evaluate(scorer, x, items, pairs, questions, outfits) -> tuple[list[dict], d
 # ---------------------------------------------------------------------------------------------
 
 
-def embed_items(items: pd.DataFrame, encoder, batch_size: int = 32):
-    """Image and product-name embeddings; drops items whose image did not load.
+def embed_images(items: pd.DataFrame, encoder, batch_size: int = 32):
+    """Image embeddings; drops items whose image did not load.
 
     The same product can sit in several outfits (Polyvore Outfits), so each image file is
     encoded once and shared."""
@@ -297,12 +297,21 @@ def embed_items(items: pd.DataFrame, encoder, batch_size: int = 32):
     pos[np.asarray(ok)] = np.arange(len(ok))
     row_pos = pos[inverse]
     keep = row_pos >= 0
-    items = items[keep].reset_index(drop=True)
-    img = img_u[row_pos[keep]]
-    texts = [n if n else c for n, c in zip(items["name"], items["category"])]
-    t0 = time.perf_counter()
-    text = np.concatenate([encoder.encode_texts(texts[k:k + 64]) for k in range(0, len(texts), 64)])
-    return items, img, text, ips, time.perf_counter() - t0
+    return items[keep].reset_index(drop=True), img_u[row_pos[keep]], ips
+
+
+def embed_texts(items: pd.DataFrame, encoder) -> np.ndarray | None:
+    """Product-name embeddings. Returns None (and the run goes on without the text variant)
+    if the text model fails, so a text problem never throws away the image work."""
+    texts = [str(n) if isinstance(n, str) and n.strip() else str(c)
+             for n, c in zip(items["name"], items["category"])]
+    try:
+        return np.concatenate([encoder.encode_texts(texts[k:k + 64])
+                               for k in range(0, len(texts), 64)])
+    except Exception as e:  # noqa: BLE001
+        print(f"!! Text embedding failed, continuing without the text variant: "
+              f"{type(e).__name__}: {e}", flush=True)
+        return None
 
 
 def run(
@@ -315,33 +324,46 @@ def run(
     batch_size: int = 32,
     seed: int = 42,
     scorers=SCORERS,
-    cached: tuple[np.ndarray, np.ndarray] | None = None,
+    cached: tuple[np.ndarray, np.ndarray | None] | None = None,
 ) -> pd.DataFrame:
     """items needs columns item_id, set_id, split, group, category, name, menswear, image_path.
     Rows with split == "train" teach the pair models; all other rows are held out for scoring.
-    cached = (image_emb, text_emb) aligned with items, to skip the slow image step."""
+    cached = (image_emb, text_emb or None) aligned with items, to skip the slow image step.
+    Image embeddings and items.csv are saved as soon as they exist, so a later crash can resume."""
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     meta = {"model": model_key, "seed": seed}
     t0 = time.perf_counter()
+    enc = None
     if cached is None:
-        print(f"== Embedding {len(items)} item images + names with {model_key}", flush=True)
+        print(f"== Embedding {len(items)} item images with {model_key}", flush=True)
         enc = encoder_factory(model_key, device)
-        items, img, text, ips, text_sec = embed_items(items, enc, batch_size)
-        del enc
+        items, img, ips = embed_images(items, enc, batch_size)
         np.save(out / "emb_image.npy", img)
-        np.save(out / "emb_text.npy", text)
-        meta.update(images_per_sec=round(ips, 1), text_sec=round(text_sec, 1))
+        items.drop(columns=["image_path"], errors="ignore").to_csv(out / "items.csv", index=False)
+        meta["images_per_sec"] = round(ips, 1)
+        text = None
     else:
         img, text = cached
+    if text is None and encoder_factory is not None:
+        print(f"== Embedding {len(items)} product names", flush=True)
+        enc = enc or encoder_factory(model_key, device)
+        t1 = time.perf_counter()
+        text = embed_texts(items, enc)
+        meta["text_sec"] = round(time.perf_counter() - t1, 1)
+        if text is not None:
+            np.save(out / "emb_text.npy", text)
+    del enc
     meta["embed_sec"] = round(time.perf_counter() - t0, 1)
+    meta["text_variant"] = text is not None
     items.drop(columns=["image_path"], errors="ignore").to_csv(out / "items.csv", index=False)
 
     # keep outfits that still have enough items, remember rows for the embeddings
     items = items.assign(_row=np.arange(len(items)))
     items = drop_small_outfits(items)
     rows_kept = items.pop("_row").values
-    img, text = img[rows_kept], text[rows_kept]
+    img = img[rows_kept]
+    text = text[rows_kept] if text is not None else None
 
     is_train = (items["split"] == "train").values
     train = items[is_train].reset_index(drop=True)
