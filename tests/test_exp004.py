@@ -194,3 +194,20 @@ def test_pick_dataset_handles_both_releases(tmp_path):
     s = mod.pick_dataset(cfg, 42)
     assert s["image_path"].map(lambda p: __import__("os").path.exists(p)).all()
     assert mod.find_cached(tmp_path) is None
+
+
+def test_pick_kaggle_refs():
+    import importlib.util
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[1] / "scripts" / "fetch_polyvore_kaggle.py"
+    spec = importlib.util.spec_from_file_location("fetch_polyvore_kaggle", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    listing = pd.DataFrame({
+        "ref": ["a/polyvore-outfits-data", "b/polyvore", "c/polyvore", "d/polyvore-images"],
+        "title": ["polyvore-outfits-data", "polyvore", "polyvore", "Polyvore-Images"],
+        "size": ["40MB", "12GB", "9MB", "3GB"],
+    })
+    assert mod.pick_refs(listing) == ["d/polyvore-images", "b/polyvore"]
+    assert mod.parse_size("1.5 GB") == 1.5e9

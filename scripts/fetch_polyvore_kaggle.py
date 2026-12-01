@@ -1,0 +1,84 @@
+"""Download Polyvore datasets from Kaggle (for running EXP-004 outside Kaggle, e.g. on Colab).
+
+Needs Kaggle API credentials: ~/.kaggle/kaggle.json, or KAGGLE_USERNAME + KAGGLE_KEY, or
+KAGGLE_API_TOKEN in the environment.
+
+Example:
+    python scripts/fetch_polyvore_kaggle.py --out /content/data
+    python scripts/fetch_polyvore_kaggle.py --out /content/data --refs owner/slug owner2/slug2
+
+Without --refs it searches Kaggle for "polyvore" and takes the dataset titled "Polyvore-Images"
+plus the largest dataset titled "polyvore" (the ones the EXP-004 notebook uses on Kaggle).
+"""
+
+from __future__ import annotations
+
+import argparse
+import io
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+_UNITS = {"B": 1, "KB": 1e3, "MB": 1e6, "GB": 1e9, "TB": 1e12}
+
+
+def parse_size(s) -> float:
+    if isinstance(s, (int, float)):
+        return float(s)
+    m = re.match(r"\s*([\d.]+)\s*([KMGT]?B)", str(s).upper())
+    return float(m.group(1)) * _UNITS[m.group(2)] if m else 0.0
+
+
+def pick_refs(listing: pd.DataFrame) -> list[str]:
+    """From `kaggle datasets list -s polyvore --csv` output, pick the image datasets."""
+    size_col = next((c for c in ("size", "totalBytes", "total_bytes") if c in listing), None)
+    sizes = listing[size_col].map(parse_size) if size_col else 0.0
+    df = listing.assign(_title=listing["title"].astype(str).str.strip().str.lower(), _bytes=sizes)
+    refs = []
+    images = df[df["_title"] == "polyvore-images"].sort_values("_bytes", ascending=False)
+    if len(images):
+        refs.append(images["ref"].iloc[0])
+    plain = df[df["_title"] == "polyvore"].sort_values("_bytes", ascending=False)
+    if len(plain) and (size_col is None or plain["_bytes"].iloc[0] > 100e6):  # skip tiny copies
+        refs.append(plain["ref"].iloc[0])
+    return refs
+
+
+def kaggle(*args: str) -> str:
+    r = subprocess.run(["kaggle", *args], capture_output=True, text=True, check=False)
+    if r.returncode != 0:
+        sys.exit(f"kaggle {' '.join(args)} failed (check the Kaggle API key):\n{r.stdout}\n{r.stderr}")
+    return r.stdout
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="data/raw/polyvore")
+    ap.add_argument("--refs", nargs="*", help="Kaggle dataset refs (owner/slug); default: search")
+    args = ap.parse_args()
+
+    refs = args.refs
+    if not refs:
+        listing = pd.read_csv(io.StringIO(kaggle("datasets", "list", "-s", "polyvore", "--csv")))
+        print(listing.to_string(index=False))
+        refs = pick_refs(listing)
+    if not refs:
+        sys.exit("No Polyvore image dataset found on Kaggle; pass --refs owner/slug")
+    out = Path(args.out)
+    for ref in refs:
+        dest = out / ref.replace("/", "__")
+        if dest.exists() and any(dest.iterdir()):
+            print(f"Already downloaded: {ref} -> {dest}")
+            continue
+        dest.mkdir(parents=True, exist_ok=True)
+        print(f"Downloading {ref} -> {dest} (can take several minutes)", flush=True)
+        subprocess.run(["kaggle", "datasets", "download", "-d", ref, "-p", str(dest), "--unzip",
+                        "-q"], check=True)
+    print("Done:", ", ".join(refs))
+
+
+if __name__ == "__main__":
+    main()
