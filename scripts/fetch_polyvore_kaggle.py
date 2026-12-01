@@ -32,11 +32,24 @@ def parse_size(s) -> float:
     return float(m.group(1)) * _UNITS[m.group(2)] if m else 0.0
 
 
+def parse_listing(text: str) -> pd.DataFrame:
+    """CSV from `kaggle datasets list --csv`. Newer kaggle versions print warnings (e.g.
+    "Looks like you're using an outdated kaggle version") before the header, so skip to it."""
+    lines = text.splitlines()
+    start = next((i for i, line in enumerate(lines) if line.lower().startswith("ref,")), None)
+    if start is None:
+        raise SystemExit(f"Unexpected output from kaggle datasets list:\n{text[:2000]}")
+    df = pd.read_csv(io.StringIO("\n".join(lines[start:])))
+    df.columns = [c.strip() for c in df.columns]
+    return df
+
+
 def pick_refs(listing: pd.DataFrame) -> list[str]:
     """From `kaggle datasets list -s polyvore --csv` output, pick the image datasets."""
     size_col = next((c for c in ("size", "totalBytes", "total_bytes") if c in listing), None)
     sizes = listing[size_col].map(parse_size) if size_col else 0.0
-    df = listing.assign(_title=listing["title"].astype(str).str.strip().str.lower(), _bytes=sizes)
+    titles = listing["title"] if "title" in listing else listing["ref"].str.split("/").str[-1]
+    df = listing.assign(_title=titles.astype(str).str.strip().str.lower(), _bytes=sizes)
     refs = []
     images = df[df["_title"] == "polyvore-images"].sort_values("_bytes", ascending=False)
     if len(images):
@@ -62,7 +75,7 @@ def main() -> None:
 
     refs = args.refs
     if not refs:
-        listing = pd.read_csv(io.StringIO(kaggle("datasets", "list", "-s", "polyvore", "--csv")))
+        listing = parse_listing(kaggle("datasets", "list", "-s", "polyvore", "--csv"))
         print(listing.to_string(index=False))
         refs = pick_refs(listing)
     if not refs:
@@ -75,8 +88,8 @@ def main() -> None:
             continue
         dest.mkdir(parents=True, exist_ok=True)
         print(f"Downloading {ref} -> {dest} (can take several minutes)", flush=True)
-        subprocess.run(["kaggle", "datasets", "download", "-d", ref, "-p", str(dest), "--unzip",
-                        "-q"], check=True)
+        subprocess.run(["kaggle", "datasets", "download", ref, "-p", str(dest), "--unzip"],
+                       check=True)
     print("Done:", ", ".join(refs))
 
 
