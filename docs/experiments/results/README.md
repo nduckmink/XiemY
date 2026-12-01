@@ -13,5 +13,10 @@ Các file nhỏ, đủ để dựng lại mọi bảng và biểu đồ mà khô
 | | `per_class_f1.json` | F1 từng nhãn, khóa `model/thuộc tính/cách` |
 | | `sample_fashion-clip.csv` | 5.997 ảnh đã dùng, cột `is_test` đánh dấu ảnh kiểm tra |
 | | `heads_fashion-clip.json` | Trọng số lớp phân loại đã học của FashionCLIP |
+| `exp003/` | `summary.md` | Bảng tổng hợp Style model (chưa chạy) |
+| | `retrieval.csv`, `clustering.csv` | Phần A: món giống nhau có cùng nhãn không, gom cụm |
+| | `preference.csv` | Phần B: điểm trung bình theo loại dấu vân tay × cách học × số lượt thích/chê |
+| | `preference_runs.csv` | Phần B: từng lần chạy, từng người dùng giả lập (để vẽ biểu đồ) |
+| | `personas.json` | Gu của các người dùng giả lập |
 
 Lưu ý: EXP-001 dùng taxonomy cũ (còn smart-casual, chinos); EXP-002 dùng taxonomy đã chỉnh.
