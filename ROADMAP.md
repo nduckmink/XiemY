@@ -4,20 +4,32 @@ Lộ trình nghiên cứu của XiemY. Mỗi mốc có ô đánh dấu: `[x]` l�
 
 **Trạng thái:** ✅ xong · 🔄 đang làm · ⏳ chưa bắt đầu · ⏸️ tạm hoãn
 
-**Cập nhật lần cuối:** 2026-11-30 (xong mốc 2)
+**Cập nhật lần cuối:** 2026-12-01 (Vision model xong, bắt đầu Style model)
 
 ---
 
-## Tổng quan
+## 4 trụ cột của sản phẩm
 
-| Giai đoạn | Mục tiêu | Trạng thái |
+| Trụ cột | Làm gì | Trạng thái |
 |---|---|---|
-| [Bước 0](#bước-0-chuẩn-bị) | Chốt phạm vi, quy tắc, công cụ | ✅ |
-| [Mốc 1](#mốc-1-baseline-zero-shot-exp-001) | Đo model nhỏ có sẵn đoán thuộc tính tốt tới đâu | ✅ |
-| [Mốc 2](#mốc-2-dạy-thêm-lớp-phân-loại-nhỏ-exp-002) | Dạy thêm một lớp phân loại rất nhỏ | ✅ |
-| [Mốc 3](#mốc-3-lora-exp-003-chỉ-khi-cần) | LoRA, chỉ khi mốc 2 chưa đạt | ⏸️ |
-| [Mốc 4](#mốc-4-tìm-kiếm-bằng-ảnh-và-chữ-q3) | Tìm kiếm sản phẩm bằng ảnh và chữ | ⏳ (tiếp theo) |
-| [Mốc 5](#mốc-5-phong-cách-và-phối-đồ-q4-q5) | Phong cách và phối đồ | ⏳ |
+| **Vision model** | Nhận diện quần áo, thuộc tính, màu sắc | ✅ (mốc 1, 2) |
+| **Style model** | Dấu vân tay (embedding), phân loại phong cách, sở thích | 🔄 (mốc 4, 5) |
+| **Context engine** | Thời tiết, lịch trình, địa điểm, dịp | ⏳ |
+| **Outfit engine** | Chấm điểm, lọc, phối trang phục | ⏳ |
+
+Thứ tự làm: Vision model là nền cho Style model. Outfit engine cần dấu vân tay và hồ sơ sở thích của Style model để chọn đồ trong tủ, và cần Context engine để biết hôm nay mặc cho dịp gì.
+
+## Tổng quan các mốc
+
+| Giai đoạn | Trụ cột | Mục tiêu | Trạng thái |
+|---|---|---|---|
+| [Bước 0](#bước-0-chuẩn-bị) | | Chốt phạm vi, quy tắc, công cụ | ✅ |
+| [Mốc 1](#mốc-1-baseline-zero-shot-exp-001) | Vision | Đo model nhỏ có sẵn đoán thuộc tính tốt tới đâu | ✅ |
+| [Mốc 2](#mốc-2-dạy-thêm-lớp-phân-loại-nhỏ-exp-002) | Vision | Dạy thêm một lớp phân loại rất nhỏ | ✅ |
+| [Mốc 3](#mốc-3-lora-chỉ-khi-cần) | Vision | LoRA, chỉ khi mốc 2 chưa đạt | ⏸️ |
+| [Mốc 4](#mốc-4-dấu-vân-tay-phong-cách-và-học-sở-thích-exp-003) | Style | Dấu vân tay có gom đúng phong cách không, học sở thích từ vài lượt thích/chê | 🔄 |
+| [Mốc 5](#mốc-5-context-engine) | Context | Gắn thời tiết, dịp với thuộc tính đồ | ⏳ |
+| [Mốc 6](#mốc-6-outfit-engine) | Outfit | Chấm điểm và phối đồ | ⏳ |
 
 Nguyên tắc xuyên suốt (đã chốt ở [Bước 0](docs/decisions/step-0.md)): chỉ dùng model nhỏ (khoảng 400 triệu tham số trở xuống, chạy được trên CPU), không dùng LLM hay model vision lớn, chạy trên Kaggle Notebooks miễn phí, chỉ dùng dữ liệu có giấy phép nghiên cứu.
 
@@ -34,6 +46,8 @@ Nguyên tắc xuyên suốt (đã chốt ở [Bước 0](docs/decisions/step-0.m
 - [ ] Minh tạo token Hugging Face (nên có, không bắt buộc)
 
 ## Mốc 1: Baseline zero-shot (EXP-001)
+
+Trụ cột: Vision model.
 
 ✅ Xong ngày 2026-11-30
 
@@ -53,6 +67,8 @@ Nguyên tắc xuyên suốt (đã chốt ở [Bước 0](docs/decisions/step-0.m
 
 ## Mốc 2: Dạy thêm lớp phân loại nhỏ (EXP-002)
 
+Trụ cột: Vision model.
+
 ✅ Xong ngày 2026-11-30
 
 **Kết quả chính:** FashionCLIP + lớp phân loại nhỏ đạt đích loại đồ 0,90, họa tiết 0,90, phong cách 0,87; màu gần đạt 0,74. Chọn FashionCLIP làm model chính. Chi tiết: [EXP-002](docs/experiments/EXP-002-linear-probe.md).
@@ -67,29 +83,44 @@ Nguyên tắc xuyên suốt (đã chốt ở [Bước 0](docs/decisions/step-0.m
 - [x] Chạy notebook trên Kaggle
 - [x] Dạy lớp phân loại cho từng thuộc tính, chấm điểm trên tập kiểm tra riêng
 - [x] So với baseline mốc 1, ghi vào EXP-002
-- [x] Minh duyệt: coi màu 0,74 là đủ, bỏ qua mốc 3, sang mốc 4
+- [x] Minh duyệt: coi màu 0,74 là đủ, bỏ qua mốc 3, sang Style model
 
-## Mốc 3: LoRA (EXP-003, chỉ khi cần)
+## Mốc 3: LoRA (chỉ khi cần)
 
-⏸️ Tạm hoãn: mốc 2 đã gần đạt đích, chưa cần
+Trụ cột: Vision model. ⏸️ Tạm hoãn: mốc 2 đã gần đạt đích, chưa cần
 
 - [ ] Chọn 1 model tốt nhất từ mốc 2
 - [ ] LoRA trên GPU miễn phí của Kaggle
 - [ ] So điểm và tốc độ với mốc 2
 
-## Mốc 4: Tìm kiếm bằng ảnh và chữ (Q3)
+## Mốc 4: Dấu vân tay phong cách và học sở thích (EXP-003)
 
-⏳ Chưa bắt đầu
+Trụ cột: Style model. 🔄 Đang làm
 
-- [ ] Tìm sản phẩm giống ảnh, tìm sản phẩm bằng câu mô tả
-- [ ] Chấm điểm Recall@K (trong K kết quả đầu có món đúng không)
+**Câu hỏi:** (A) dấu vân tay ảnh của FashionCLIP có đặt các món cùng phong cách, cùng loại, cùng màu gần nhau không? (B) chỉ từ vài lượt thích/chê, máy có đoán được gu của một người không? Chi tiết: [EXP-003](docs/experiments/EXP-003-style-model.md).
 
-## Mốc 5: Phong cách và phối đồ (Q4, Q5)
+**Xong khi:** (A) trong 10 món giống nhất, ít nhất 8 món cùng phong cách; (B) với 5 thích + 5 chê, ít nhất 5 trong 10 món gợi ý đúng gu (người dùng giả lập). Nếu chưa đạt thì biết vì sao và cách sửa.
 
-⏳ Chưa bắt đầu
+Phân loại phong cách (casual, formal, sporty) đã có từ mốc 2 (0,87), nên mốc này tập trung vào dấu vân tay và sở thích.
 
-- [ ] Phân loại phong cách tổng thể
-- [ ] Dự đoán hai món đồ có phối được với nhau không
+- [x] Code và notebook Kaggle cho EXP-003
+- [ ] Chạy notebook trên Kaggle
+- [ ] Ghi kết quả và kết luận vào EXP-003
+- [ ] Chọn loại dấu vân tay và cách học sở thích dùng cho Outfit engine
+
+## Mốc 5: Context engine
+
+Trụ cột: Context engine. ⏳ Chưa bắt đầu
+
+- [ ] Quy tắc nối thời tiết (nhiệt độ, mưa) và dịp (đi làm, dự tiệc, thể thao) với thuộc tính đồ
+- [ ] Nguồn dữ liệu thời tiết miễn phí, lịch trình và địa điểm giả lập
+
+## Mốc 6: Outfit engine
+
+Trụ cột: Outfit engine. ⏳ Chưa bắt đầu
+
+- [ ] Dự đoán hai món đồ có phối được với nhau không (Q5)
+- [ ] Chấm điểm bộ đồ = hợp nhau + hợp gu + hợp hoàn cảnh, lọc và chọn từ tủ đồ
 
 ## Tạm hoãn
 

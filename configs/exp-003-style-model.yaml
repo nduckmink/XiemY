@@ -1,0 +1,11 @@
+# EXP-003: Style model, embedding quality + preference learning (see docs/experiments/EXP-003-style-model.md)
+data_dir: /kaggle/input   # folder containing styles.csv; searched recursively
+out: outputs/exp003
+n: 5000                   # images, sampled evenly across subcategories
+test_frac: 0.3            # 70% train (attribute heads, user feedback), 30% test (scoring)
+seed: 42
+model: fashion-clip       # chosen in EXP-002
+n_random_users: 40        # simulated users with random tastes, on top of 5 named personas
+reps: 5                   # repeats per user and feedback size (different likes/dislikes each time)
+device: auto
+batch_size: 32

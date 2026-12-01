@@ -123,7 +123,8 @@ def find_styles_csv(root: str | Path) -> Path:
 def load_menswear(root: str | Path) -> pd.DataFrame:
     """Return men's items mapped to taxonomy v0.
 
-    Columns: id, image_path, name, group, category, color, pattern, style.
+    Columns: id, image_path, name, group, category, color, pattern, style, season.
+    season is not part of the taxonomy; EXP-003 uses it as a label no model was trained on.
     Missing labels are None and are skipped when scoring that attribute.
     """
     csv_path = find_styles_csv(root)
@@ -137,11 +138,12 @@ def load_menswear(root: str | Path) -> pd.DataFrame:
     df["color"] = df["baseColour"].map(map_color)
     df["pattern"] = names.map(map_pattern)
     df["style"] = df["usage"].map(STYLE_MAP)
+    df["season"] = df["season"].str.lower() if "season" in df else None
 
     image_dir = csv_path.parent / "images"
     df["image_path"] = [str(image_dir / f"{i}.jpg") for i in df["id"]]
     df["name"] = names
-    cols = ["id", "image_path", "name", "group", "category", "color", "pattern", "style"]
+    cols = ["id", "image_path", "name", "group", "category", "color", "pattern", "style", "season"]
     out = df[cols].reset_index(drop=True)
     return out.astype(object).where(out.notna(), None)
 
