@@ -1,0 +1,9 @@
+{
+ "model": "fashion-clip",
+ "n_items": 5997,
+ "n_train": 4198,
+ "n_test": 1799,
+ "embed_sec": 0.0,
+ "part_a_sec": 5.3,
+ "part_b_sec": 93.9
+}

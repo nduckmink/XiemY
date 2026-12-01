@@ -1,0 +1,674 @@
+[
+ {
+  "name": "thanh-lich",
+  "description": "Thanh lịch: đồ formal, màu trầm, sơ mi, quần âu, giày tây",
+  "weights": {
+   "style": {
+    "formal": 2,
+    "sporty": -2
+   },
+   "color": {
+    "navy": 1,
+    "black": 1,
+    "grey": 1,
+    "other": -1
+   },
+   "category": {
+    "shirt": 1,
+    "trousers": 1,
+    "blazer": 1,
+    "formal shoes": 1
+   }
+  }
+ },
+ {
+  "name": "nang-dong",
+  "description": "Năng động: đồ thể thao, áo thun, quần short, giày sneaker",
+  "weights": {
+   "style": {
+    "sporty": 2,
+    "formal": -2
+   },
+   "category": {
+    "t-shirt": 1,
+    "shorts": 1,
+    "sneakers": 1,
+    "sweatshirt": 1
+   }
+  }
+ },
+ {
+  "name": "toi-gian",
+  "description": "Tối giản: đen, trắng, xám, navy, trơn; ghét màu sặc sỡ và hình in",
+  "weights": {
+   "color": {
+    "black": 1.5,
+    "white": 1.5,
+    "grey": 1.5,
+    "navy": 1,
+    "other": -2
+   },
+   "pattern": {
+    "solid": 1,
+    "printed": -1.5,
+    "checked": -1
+   }
+  }
+ },
+ {
+  "name": "duong-pho",
+  "description": "Đường phố: casual, jeans, sneaker, áo nỉ, hình in",
+  "weights": {
+   "style": {
+    "casual": 1,
+    "formal": -1.5
+   },
+   "category": {
+    "jeans": 1,
+    "sneakers": 1,
+    "sweatshirt": 1,
+    "t-shirt": 1
+   },
+   "pattern": {
+    "printed": 1
+   }
+  }
+ },
+ {
+  "name": "tong-dat",
+  "description": "Tông đất: be, nâu, olive",
+  "weights": {
+   "color": {
+    "beige": 2,
+    "brown": 2,
+    "olive": 2,
+    "other": -1
+   },
+   "style": {
+    "casual": 0.5
+   }
+  }
+ },
+ {
+  "name": "random-00",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "color": {
+    "white": 1.0941773478876495
+   },
+   "style": {
+    "sporty": 1.761139701990353
+   },
+   "category": {
+    "loafers": 1.7860643052769538,
+    "sandals": 1.4503859378955672
+   }
+  }
+ },
+ {
+  "name": "random-01",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "color": {
+    "beige": -1.4434141988273312,
+    "olive": -1.0638172561041754,
+    "black": 1.8276311719925822
+   },
+   "category": {
+    "blazer": 1.2272387217847769
+   }
+  }
+ },
+ {
+  "name": "random-02",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "category": {
+    "shirt": 1.8931211213221977,
+    "jacket": 1.4667210037270342
+   },
+   "color": {
+    "brown": 1.1946387078519676,
+    "black": -1.154289492067548
+   }
+  }
+ },
+ {
+  "name": "random-03",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "style": {
+    "formal": -1.3704597060348689
+   },
+   "category": {
+    "sweatshirt": -1.469555811275808,
+    "polo": 1.1299215053354716,
+    "loafers": -1.4757049262259336
+   }
+  }
+ },
+ {
+  "name": "random-04",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "category": {
+    "formal shoes": 1.7002651020022492,
+    "polo": 1.288328103930244
+   },
+   "color": {
+    "grey": -1.832259801395201,
+    "blue": -1.804764357496802
+   }
+  }
+ },
+ {
+  "name": "random-05",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "color": {
+    "blue": 1.7869243775021384,
+    "olive": 1.45891577553834
+   },
+   "category": {
+    "trousers": -1.6648508565920321,
+    "loafers": -1.780729031021968
+   }
+  }
+ },
+ {
+  "name": "random-06",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "category": {
+    "formal shoes": 1.4710962061431325,
+    "blazer": 1.5592071607454137
+   },
+   "style": {
+    "casual": 1.7649988574160256
+   },
+   "color": {
+    "beige": 1.6347183200005908
+   }
+  }
+ },
+ {
+  "name": "random-07",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "color": {
+    "grey": 1.4085286437246363
+   },
+   "category": {
+    "jeans": -1.8534030732681661,
+    "sandals": -1.058302741689066,
+    "boots": -1.2813838920219967
+   }
+  }
+ },
+ {
+  "name": "random-08",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "category": {
+    "loafers": 1.6643135403273877,
+    "sneakers": -1.0900478607756416
+   },
+   "color": {
+    "white": -1.8140203846660348,
+    "grey": -1.166972919907704
+   }
+  }
+ },
+ {
+  "name": "random-09",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "category": {
+    "trousers": 1.1523121027131684,
+    "polo": -1.3810212260964825,
+    "sandals": -1.3015120891478764
+   },
+   "style": {
+    "casual": 1.696320375077736
+   }
+  }
+ },
+ {
+  "name": "random-10",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "category": {
+    "jacket": -1.9618976645495145,
+    "t-shirt": -1.6997071338107497,
+    "jeans": 1.2658699614595195
+   },
+   "color": {
+    "olive": 1.7787509039657947
+   }
+  }
+ },
+ {
+  "name": "random-11",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "category": {
+    "shorts": -1.9026023965438417,
+    "sweater": -1.455776289833611,
+    "polo": 1.3059566241506526
+   },
+   "color": {
+    "brown": -1.579219568941896
+   }
+  }
+ },
+ {
+  "name": "random-12",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "color": {
+    "black": 1.4320930397751037
+   },
+   "category": {
+    "sweater": -1.5840979689127357,
+    "blazer": 1.6498466015548199,
+    "boots": 1.4158074021706097
+   }
+  }
+ },
+ {
+  "name": "random-13",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "color": {
+    "black": 1.1034029677225516
+   },
+   "style": {
+    "formal": -1.587644572177712,
+    "sporty": 1.9251201183767972
+   },
+   "category": {
+    "sandals": -1.5810611397003949
+   }
+  }
+ },
+ {
+  "name": "random-14",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "category": {
+    "trousers": 1.4823034369429002,
+    "jacket": -1.0827299999224387
+   },
+   "color": {
+    "other": 1.4866583308381602,
+    "navy": 1.9378264549749828
+   }
+  }
+ },
+ {
+  "name": "random-15",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "category": {
+    "trousers": 1.5206724024715377,
+    "formal shoes": -1.8262919241943578
+   },
+   "color": {
+    "white": -1.4389114603050466,
+    "black": -1.8961607718397668
+   }
+  }
+ },
+ {
+  "name": "random-16",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "color": {
+    "grey": 1.2812337838390082,
+    "beige": -1.916011845137608
+   },
+   "category": {
+    "formal shoes": -1.7269946142868826,
+    "boots": 1.768647491917657
+   }
+  }
+ },
+ {
+  "name": "random-17",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "color": {
+    "blue": 1.8297897431324133,
+    "brown": 1.9528993950697449
+   },
+   "category": {
+    "sweatshirt": -1.8082514720643017
+   },
+   "style": {
+    "sporty": -1.2909178381401185
+   }
+  }
+ },
+ {
+  "name": "random-18",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "category": {
+    "blazer": -1.044910619392329,
+    "formal shoes": -1.9923755640558372,
+    "sweater": -1.891677266254914
+   },
+   "color": {
+    "brown": -1.8907924908785247
+   }
+  }
+ },
+ {
+  "name": "random-19",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "color": {
+    "beige": -1.661661263167761,
+    "blue": 1.746789611349026
+   },
+   "category": {
+    "loafers": 1.37365772887371,
+    "sweater": -1.2624605159228648
+   }
+  }
+ },
+ {
+  "name": "random-20",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "category": {
+    "sweater": 1.153284316624494,
+    "sweatshirt": 1.5993827915208434
+   },
+   "color": {
+    "brown": -1.8745620408374646
+   },
+   "style": {
+    "casual": -1.3103236729000947
+   }
+  }
+ },
+ {
+  "name": "random-21",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "color": {
+    "black": -1.0139362877082014,
+    "navy": -1.1218325046285311
+   },
+   "category": {
+    "shirt": -1.2296560299988553,
+    "sweatshirt": -1.6776586736128576
+   }
+  }
+ },
+ {
+  "name": "random-22",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "category": {
+    "sweatshirt": -1.8041245261822627,
+    "blazer": 1.1310577515573133,
+    "polo": -1.9275625510065075
+   },
+   "color": {
+    "grey": -1.7389840039155418
+   }
+  }
+ },
+ {
+  "name": "random-23",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "category": {
+    "trousers": 1.95562325704697,
+    "sweatshirt": 1.5551980423268246
+   },
+   "color": {
+    "other": 1.2864462268820551
+   },
+   "style": {
+    "sporty": 1.0248594913862563
+   }
+  }
+ },
+ {
+  "name": "random-24",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "style": {
+    "sporty": -1.9662319121431817
+   },
+   "category": {
+    "jacket": -1.9330232216002112,
+    "shorts": -1.7847634492521873
+   },
+   "color": {
+    "beige": 1.8043609156129707
+   }
+  }
+ },
+ {
+  "name": "random-25",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "style": {
+    "casual": -1.2326407419664336
+   },
+   "category": {
+    "shorts": 1.5307695905990535,
+    "loafers": 1.8677389537760112
+   },
+   "color": {
+    "white": 1.6031071573387257
+   }
+  }
+ },
+ {
+  "name": "random-26",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "color": {
+    "beige": 1.8674906317523248,
+    "brown": -1.2478395629513581,
+    "other": -1.2366623629975813
+   },
+   "category": {
+    "trousers": 1.8165687634239105
+   }
+  }
+ },
+ {
+  "name": "random-27",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "category": {
+    "trousers": -1.8246641904563412,
+    "sweater": 1.9209704724874501,
+    "loafers": -1.1655317227352782
+   },
+   "style": {
+    "sporty": -1.3103346739240744
+   }
+  }
+ },
+ {
+  "name": "random-28",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "category": {
+    "jacket": -1.0553954091642601
+   },
+   "color": {
+    "black": -1.0533819326271754,
+    "beige": -1.5911438161109712,
+    "grey": 1.3936304568320281
+   }
+  }
+ },
+ {
+  "name": "random-29",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "category": {
+    "jeans": 1.043475062012792,
+    "shirt": 1.1814984095965242,
+    "trousers": 1.2493875758322117
+   },
+   "color": {
+    "navy": -1.5712326517427728
+   }
+  }
+ },
+ {
+  "name": "random-30",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "style": {
+    "formal": 1.1016719029037159
+   },
+   "color": {
+    "grey": -1.0519618664651043,
+    "other": 1.9248418690180622
+   },
+   "category": {
+    "sneakers": 1.8435749515977529
+   }
+  }
+ },
+ {
+  "name": "random-31",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "category": {
+    "sweater": 1.6424832759955477,
+    "shirt": 1.7789963545781289
+   },
+   "style": {
+    "sporty": 1.5360680359476373
+   },
+   "color": {
+    "brown": -1.5142228701904146
+   }
+  }
+ },
+ {
+  "name": "random-32",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "category": {
+    "sweater": 1.266463317500846,
+    "t-shirt": -1.4778772740237458,
+    "shorts": -1.4168893685948851,
+    "blazer": 1.367511810115128
+   }
+  }
+ },
+ {
+  "name": "random-33",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "color": {
+    "olive": -1.2968764745712853,
+    "blue": 1.9488579267153403
+   },
+   "category": {
+    "sandals": 1.4809104283000787,
+    "blazer": 1.328361205004689
+   }
+  }
+ },
+ {
+  "name": "random-34",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "category": {
+    "sweatshirt": 1.5327222760657402,
+    "sneakers": 1.7348931623102908,
+    "boots": -1.6947981288184981
+   },
+   "color": {
+    "white": 1.2881556141824617
+   }
+  }
+ },
+ {
+  "name": "random-35",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "category": {
+    "sweatshirt": 1.725715628271427,
+    "blazer": -1.0844932188235203,
+    "sneakers": 1.1374079300378022
+   },
+   "color": {
+    "black": 1.9588802459090804
+   }
+  }
+ },
+ {
+  "name": "random-36",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "color": {
+    "black": 1.9460270628173304,
+    "other": -1.0950491975644012
+   },
+   "category": {
+    "jeans": -1.5900758953583092,
+    "shirt": 1.1712913040927888
+   }
+  }
+ },
+ {
+  "name": "random-37",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "style": {
+    "casual": 1.763923390006588
+   },
+   "category": {
+    "formal shoes": 1.7992447165120666,
+    "t-shirt": -1.9312362356901018
+   },
+   "color": {
+    "beige": 1.5995934415226123
+   }
+  }
+ },
+ {
+  "name": "random-38",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "style": {
+    "sporty": 1.4186083007903796
+   },
+   "color": {
+    "beige": 1.6712314133085926
+   },
+   "category": {
+    "shirt": 1.3336377583282382,
+    "t-shirt": 1.7625321470706523
+   }
+  }
+ },
+ {
+  "name": "random-39",
+  "description": "Sở thích ngẫu nhiên",
+  "weights": {
+   "color": {
+    "grey": -1.1477833725421918
+   },
+   "category": {
+    "shorts": -1.936127463375744,
+    "trousers": 1.38331982277741,
+    "jacket": -1.729685708677378
+   }
+  }
+ }
+]
