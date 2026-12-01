@@ -20,3 +20,16 @@ Các file nhỏ, đủ để dựng lại mọi bảng và biểu đồ mà khô
 | | `personas.json` | Gu của các người dùng giả lập |
 
 Lưu ý: EXP-001 dùng taxonomy cũ (còn smart-casual, chinos); EXP-002 dùng taxonomy đã chỉnh.
+
+## EXP-004 (Outfit engine)
+
+| Thư mục | File | Nội dung |
+|---|---|---|
+| `exp004/` | `summary.md` | Bảng tổng hợp |
+| | `results.csv` | Điểm hợp đôi (AUC), điền món (FITB), cả bộ (AUC) theo dấu vân tay × cách chấm × nhóm (`all`, `menswear`) |
+| | `fitb_runs.csv` | Từng câu hỏi điền món: món đúng, 4 lựa chọn, đúng (1) / sai (0) theo từng cách |
+| | `fitb_by_group.csv` | Tỉ lệ đúng theo loại món bị giấu (áo, quần, áo khoác, giày) |
+| | `items.csv` | Các món đã dùng: mã, bộ đồ, phần train/valid/test, loại, tên, cờ kiểu đồ nam |
+| | `meta.json` | Số bộ, số món, thời gian chạy |
+
+File `emb_image.npy`, `emb_text.npy` không đưa lên git.

@@ -15,7 +15,7 @@ Lộ trình nghiên cứu của XiemY. Mỗi mốc có ô đánh dấu: `[x]` l�
 | **Vision model** | Nhận diện quần áo, thuộc tính, màu sắc | ✅ (mốc 1, 2) |
 | **Style model** | Dấu vân tay (embedding), phân loại phong cách, sở thích | 🔄 (mốc 4, 5) |
 | **Context engine** | Thời tiết, lịch trình, địa điểm, dịp | ⏳ |
-| **Outfit engine** | Chấm điểm, lọc, phối trang phục | ⏳ |
+| **Outfit engine** | Chấm điểm, lọc, phối trang phục | 🔄 (mốc 6) |
 
 Thứ tự làm: Vision model là nền cho Style model. Outfit engine cần dấu vân tay và hồ sơ sở thích của Style model để chọn đồ trong tủ, và cần Context engine để biết hôm nay mặc cho dịp gì.
 
@@ -29,7 +29,7 @@ Thứ tự làm: Vision model là nền cho Style model. Outfit engine cần d�
 | [Mốc 3](#mốc-3-lora-chỉ-khi-cần) | Vision | LoRA, chỉ khi mốc 2 chưa đạt | ⏸️ |
 | [Mốc 4](#mốc-4-dấu-vân-tay-phong-cách-và-học-sở-thích-exp-003) | Style | Dấu vân tay có gom đúng phong cách không, học sở thích từ vài lượt thích/chê | 🔄 |
 | [Mốc 5](#mốc-5-context-engine) | Context | Gắn thời tiết, dịp với thuộc tính đồ | ⏳ |
-| [Mốc 6](#mốc-6-outfit-engine) | Outfit | Chấm điểm và phối đồ | ⏳ |
+| [Mốc 6](#mốc-6-outfit-engine) | Outfit | Chấm điểm và phối đồ | 🔄 |
 
 Nguyên tắc xuyên suốt (đã chốt ở [Bước 0](docs/decisions/step-0.md)): chỉ dùng model nhỏ (khoảng 400 triệu tham số trở xuống, chạy được trên CPU), không dùng LLM hay model vision lớn, chạy trên Kaggle Notebooks miễn phí, chỉ dùng dữ liệu có giấy phép nghiên cứu.
 
@@ -117,9 +117,16 @@ Trụ cột: Context engine. ⏳ Chưa bắt đầu
 
 ## Mốc 6: Outfit engine
 
-Trụ cột: Outfit engine. ⏳ Chưa bắt đầu
+Trụ cột: Outfit engine. 🔄 Đang làm (bước 1: EXP-004)
 
-- [ ] Dự đoán hai món đồ có phối được với nhau không (Q5)
+**Câu hỏi bước 1:** chỉ dùng FashionCLIP và vài lớp rất nhỏ, máy có đoán được hai món đồ có phối được với nhau không? Học từ khoảng 2 vạn bộ đồ người dùng Polyvore tự phối. Chi tiết: [EXP-004](docs/experiments/EXP-004-outfit-compat.md).
+
+**Xong bước 1 khi:** trên các bộ kiểu đồ nam, phân biệt cặp đồ thật với cặp ghép bừa đạt AUC ≥ 0,70; giấu một món và cho 4 lựa chọn cùng loại thì chọn đúng ≥ 50% (đoán bừa 25%).
+
+- [x] Chọn dữ liệu phối đồ công khai, ghi giấy phép ([datasets](docs/datasets.md))
+- [x] Code và notebook Kaggle cho EXP-004
+- [ ] Chạy notebook trên Kaggle
+- [ ] Ghi kết quả và kết luận vào EXP-004, chọn cách chấm "hợp nhau"
 - [ ] Chấm điểm bộ đồ = hợp nhau + hợp gu + hợp hoàn cảnh, lọc và chọn từ tủ đồ
 
 ## Tạm hoãn
