@@ -130,3 +130,67 @@ def test_run_end_to_end(tmp_path):
     t2 = run(prev, tmp_path / "out2", "fake", heads=heads, scorers=("cosine",),
              cached=(np.load(out / "emb_image.npy"), np.load(out / "emb_text.npy")))
     assert len(t2) == 8
+
+
+def make_polyvore_outfits(tmp_path, n_per_split=(24, 6, 10)):
+    """Polyvore Outfits layout: metadata json, categories.csv, nondisjoint splits, flat images."""
+    root = tmp_path / "input" / "polyvore"
+    imgs = root / "images"
+    (root / "nondisjoint").mkdir(parents=True)
+    imgs.mkdir()
+    (root / "categories.csv").write_text(
+        "11,Tops,tops\n27,Jeans,bottoms\n25,Jackets,outerwear\n49,Sneakers,shoes\n64,Earrings,jewellery\n"
+        "272,Men's Shirts,tops\n279,Men's Pants,bottoms\n297,Men's Sneakers,shoes\n")
+    meta, item_id, sid = {}, 500000, 9000
+    for split, n in zip(("train", "valid", "test"), n_per_split):
+        outfits = []
+        for k in range(n):
+            sid += 1
+            cats = [272, 279, 297, 25] if k % 3 == 0 else [11, 27, 49, 64]
+            colour = COLOURS[sid % len(COLOURS)]
+            items = []
+            for idx, c in enumerate(cats, start=1):
+                item_id += 1
+                meta[str(item_id)] = {"title": f"{colour} thing", "category_id": str(c)}
+                Image.new("RGB", (8, 8), colour).save(imgs / f"{item_id}.jpg")
+                items.append({"item_id": str(item_id), "index": idx})
+            outfits.append({"set_id": str(sid), "items": items})
+        (root / "nondisjoint" / f"{split}.json").write_text(json.dumps(outfits))
+    (root / "polyvore_item_metadata.json").write_text(json.dumps(meta))
+    return tmp_path / "input"
+
+
+def _load_script():
+    import importlib.util
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[1] / "scripts" / "run_exp004_outfit.py"
+    spec = importlib.util.spec_from_file_location("run_exp004_outfit", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_polyvore_outfits_layout(tmp_path):
+    from xiemy.data.polyvore import find_flat_image_dir, find_outfits_metadata, load_outfits_items
+
+    root = make_polyvore_outfits(tmp_path)
+    meta = find_outfits_metadata(root)
+    items = load_outfits_items(meta)
+    assert set(items["group"]) == {"top", "bottom", "outerwear", "shoes"}
+    assert items.drop_duplicates("set_id")["menswear"].sum() > 0
+    found = find_flat_image_dir(root, list(items["image_key"]))
+    assert found is not None and found[1] == "jpg"
+
+
+def test_pick_dataset_handles_both_releases(tmp_path):
+    mod = _load_script()
+    cfg = {"data_dir": str(make_polyvore_outfits(tmp_path / "a")), "max_train_outfits": 10,
+           "max_test_outfits": 5}
+    s = mod.pick_dataset(cfg, 42)
+    assert s["image_path"].map(lambda p: __import__("os").path.exists(p)).all()
+    root, _ = make_polyvore(tmp_path / "b")
+    cfg = {"data_dir": str(root), "max_train_outfits": 10, "max_test_outfits": None}
+    s = mod.pick_dataset(cfg, 42)
+    assert s["image_path"].map(lambda p: __import__("os").path.exists(p)).all()
+    assert mod.find_cached(tmp_path) is None

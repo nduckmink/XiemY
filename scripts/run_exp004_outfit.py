@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import tempfile
 from pathlib import Path
 
@@ -21,9 +22,12 @@ import yaml
 
 from xiemy.data.polyvore import (
     download_metadata,
+    find_flat_image_dir,
     find_image_root,
     find_metadata,
+    find_outfits_metadata,
     load_items,
+    load_outfits_items,
     sample_outfits,
 )
 from xiemy.experiments.exp004 import run
@@ -31,11 +35,88 @@ from xiemy.models.encoders import load_encoder
 
 
 def find_cached(root: Path):
-    for emb in sorted(root.rglob("emb_image.npy")):
-        text, items = emb.with_name("emb_text.npy"), emb.with_name("items.csv")
-        if text.exists() and items.exists():
-            return emb, text, items
+    """Folder with emb_image.npy + emb_text.npy + items.csv; skips big image folders."""
+    for dirpath, dirnames, filenames in os.walk(root):
+        if {"emb_image.npy", "emb_text.npy", "items.csv"} <= set(filenames):
+            d = Path(dirpath)
+            return d / "emb_image.npy", d / "emb_text.npy", d / "items.csv"
+        if len(filenames) > 1000:
+            dirnames[:] = []
+        dirnames[:] = [d for d in dirnames if not d.isdigit() and d != "images"]
     return None
+
+
+def show_inputs(root: str, depth: int = 2) -> None:
+    """Print the top of the input folder so a wrong dataset is easy to spot in the log."""
+    base = Path(root)
+    if not base.exists():
+        return
+    print(f"Contents of {root}:")
+    for p in sorted(base.iterdir()):
+        print(f"  {p.name}/" if p.is_dir() else f"  {p.name}")
+        if p.is_dir() and depth > 1:
+            kids = sorted(p.iterdir())
+            for k in kids[:8]:
+                print(f"    {k.name}{'/' if k.is_dir() else ''}")
+            if len(kids) > 8:
+                print(f"    ... ({len(kids)} entries)")
+
+
+def _split_sample(items, cfg, seed):
+    train = sample_outfits(items, "train", cfg.get("max_train_outfits"), seed)
+    test = sample_outfits(items, ("valid", "test"), cfg.get("max_test_outfits"), seed)
+    print(f"Sampled {train['set_id'].nunique()} train + {test['set_id'].nunique()} held-out "
+          f"outfits, {len(train) + len(test)} items")
+    return pd.concat([train, test], ignore_index=True)
+
+
+def _summary(items, label):
+    print(f"{label}: {len(items)} eligible items (tops, bottoms, outerwear, shoes) in "
+          f"{items['set_id'].nunique()} outfits; menswear-friendly outfits: "
+          f"{items.loc[items['menswear'], 'set_id'].nunique()}")
+
+
+def pick_dataset(cfg, seed) -> pd.DataFrame:
+    """Use whichever Polyvore release is attached on Kaggle.
+
+    1. Polyvore Outfits (polyvore_item_metadata.json + images/<item_id>.jpg).
+    2. Maryland Polyvore (images/<set_id>/<index>.jpg or <set_id>_<index>.jpg); outfit
+       metadata is read from the input or downloaded from GitHub.
+    """
+    data_dir = cfg["data_dir"]
+    show_inputs(data_dir)
+    om = find_outfits_metadata(data_dir, cfg.get("outfits_version", "nondisjoint"))
+    if om is not None:
+        items = load_outfits_items(om, cfg.get("outfits_version", "nondisjoint"))
+        _summary(items, f"Polyvore Outfits metadata at {om}")
+        sample = _split_sample(items, cfg, seed)
+        found = find_flat_image_dir(data_dir, list(sample["image_key"][:400]))
+        if found:
+            root, ext = found
+            print(f"Images: {root} (<item_id>.{ext})")
+            return sample.assign(image_path=[str(root / f"{k}.{ext}") for k in sample["image_key"]])
+        print("Polyvore Outfits metadata found but no matching images; trying Maryland Polyvore")
+
+    meta_dir = Path(cfg["meta_dir"]) if cfg.get("meta_dir") else find_metadata(data_dir)
+    if meta_dir is None:
+        meta_dir = download_metadata(Path(tempfile.gettempdir()) / "polyvore_meta")
+    items = load_items(meta_dir)
+    _summary(items, f"Maryland Polyvore metadata at {meta_dir}")
+    sample = _split_sample(items, cfg, seed)
+    found = find_image_root(data_dir, list(sample["set_id"].drop_duplicates()[:200]))
+    if found:
+        root, ext = found
+        print(f"Images: {root} (<set_id>/<index>.{ext})")
+        return sample.assign(image_path=[str(root / s / f"{i}.{ext}")
+                                         for s, i in zip(sample["set_id"], sample["index"])])
+    found = find_flat_image_dir(data_dir, list(sample["item_id"][:400]))
+    if found:
+        root, ext = found
+        print(f"Images: {root} (<set_id>_<index>.{ext})")
+        return sample.assign(image_path=[str(root / f"{k}.{ext}") for k in sample["item_id"]])
+    raise SystemExit(
+        f"Could not find Polyvore images under {data_dir}. On Kaggle, Add Input a Polyvore "
+        "dataset that contains images (see notebooks/04-exp004-outfit-kaggle.ipynb).")
 
 
 def main() -> None:
@@ -59,15 +140,6 @@ def main() -> None:
     seed = int(cfg.get("seed", 42))
     out = Path(cfg["out"])
 
-    meta_dir = Path(cfg["meta_dir"]) if cfg.get("meta_dir") else find_metadata(cfg["data_dir"])
-    if meta_dir is None:
-        meta_dir = download_metadata(Path(tempfile.gettempdir()) / "polyvore_meta")
-    print(f"Polyvore metadata: {meta_dir}")
-    items = load_items(meta_dir)
-    print(f"Eligible items (tops, bottoms, outerwear, shoes): {len(items)} in "
-          f"{items['set_id'].nunique()} outfits; menswear-friendly outfits: "
-          f"{items.loc[items['menswear'], 'set_id'].nunique()}")
-
     heads = None
     if cfg.get("heads") and Path(cfg["heads"]).exists():
         heads = json.loads(Path(cfg["heads"]).read_text())
@@ -82,21 +154,7 @@ def main() -> None:
         tables = run(prev, out, cfg["model"], heads=heads, seed=seed,
                      cached=(np.load(cached[0]), np.load(cached[1])))
     else:
-        train = sample_outfits(items, "train", cfg.get("max_train_outfits"), seed)
-        test = sample_outfits(items, ("valid", "test"), cfg.get("max_test_outfits"), seed)
-        sample = pd.concat([train, test], ignore_index=True)
-        probe = list(sample["set_id"].drop_duplicates()[:200])
-        found = find_image_root(cfg["data_dir"], probe)
-        if found is None:
-            raise SystemExit(
-                f"Could not find Polyvore images under {cfg['data_dir']}. On Kaggle, add the "
-                "dataset 'maryland-polyvore-images' (dnepozitek) with Add Input.")
-        root, ext = found
-        print(f"Images: {root} (*.{ext})")
-        sample["image_path"] = [str(root / s / f"{i}.{ext}") for s, i in
-                                zip(sample["set_id"], sample["index"])]
-        print(f"Sampled {sample['set_id'].nunique()} outfits, {len(sample)} items "
-              f"(train {len(train)}, held out {len(test)})")
+        sample = pick_dataset(cfg, seed)
         tables = run(sample, out, cfg["model"], encoder_factory=load_encoder, heads=heads,
                      device=cfg.get("device", "auto"), batch_size=int(cfg.get("batch_size", 32)),
                      seed=seed)

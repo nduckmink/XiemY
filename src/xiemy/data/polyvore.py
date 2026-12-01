@@ -177,3 +177,96 @@ def sample_outfits(items: pd.DataFrame, split: str | tuple, max_outfits: int | N
         rest = rest.sample(max_outfits - len(men), random_state=seed)
         outfits = pd.concat([men, rest])
     return sub[sub["set_id"].isin(set(outfits["set_id"]))].reset_index(drop=True)
+
+
+# ---------------------------------------------------------------------------------------------
+# Polyvore Outfits (Vasileva et al., ECCV 2018): the other common Polyvore release.
+# Layout: polyvore_item_metadata.json, categories.csv, {nondisjoint,disjoint}/{train,valid,test}.json
+# and images/<item_id>.jpg. Outfits: [{"set_id": ..., "items": [{"item_id": ..., "index": 1}]}].
+# ---------------------------------------------------------------------------------------------
+
+_SEMANTIC_GROUP = {"tops": "top", "bottoms": "bottom", "outerwear": "outerwear", "shoes": "shoes",
+                   "all-body": "full"}
+
+
+def find_outfits_metadata(root: str | Path, version: str = "nondisjoint") -> Path | None:
+    """Folder holding polyvore_item_metadata.json and <version>/train.json (or train.json)."""
+    root = Path(root)
+    if not root.exists():
+        return None
+    for dirpath, dirnames, filenames in os.walk(root):
+        if "polyvore_item_metadata.json" in filenames:
+            d = Path(dirpath)
+            if (d / version / "train.json").exists() or (d / "train.json").exists():
+                return d
+        dirnames[:] = [d for d in dirnames if d != "images" and not d.startswith(".")]
+        if len(Path(dirpath).relative_to(root).parts) >= 4:
+            dirnames[:] = []
+    return None
+
+
+def _read_outfits_categories(meta_dir: Path) -> dict[str, tuple[str, str]]:
+    import csv
+
+    out = {}
+    path = meta_dir / "categories.csv"
+    if path.exists():
+        with open(path, encoding="utf-8") as f:
+            for row in csv.reader(f):
+                if len(row) >= 2 and row[0].strip().isdigit():
+                    out[row[0].strip()] = (row[1].strip(), row[2].strip() if len(row) > 2 else "")
+    return out
+
+
+def load_outfits_items(meta_dir: str | Path, version: str = "nondisjoint",
+                       splits=("train", "valid", "test"), groups=CORE_GROUPS,
+                       min_items: int = 3, min_groups: int = 2) -> pd.DataFrame:
+    """Same columns as load_items, plus image_key (the item_id used for the image file name)."""
+    meta_dir = Path(meta_dir)
+    meta = json.loads((meta_dir / "polyvore_item_metadata.json").read_text(encoding="utf-8"))
+    cats = _read_outfits_categories(meta_dir)
+    split_dir = meta_dir / version if (meta_dir / version).exists() else meta_dir
+    rows = []
+    for split in splits:
+        path = split_dir / f"{split}.json"
+        if not path.exists():
+            continue
+        for o in json.loads(path.read_text(encoding="utf-8")):
+            sid = str(o["set_id"])
+            info = []
+            for it in o["items"]:
+                m = meta.get(str(it["item_id"]), {})
+                cname, semantic = cats.get(str(m.get("category_id", "")), ("", ""))
+                semantic = m.get("semantic_category") or semantic
+                info.append((it, m, cname, semantic))
+            has_mens = any(c.startswith("Men's") for _, _, c, _ in info)
+            has_womens = any(is_womenswear_category(c) for _, _, c, _ in info)
+            kept = []
+            for it, m, cname, semantic in info:
+                g = category_group(cname) if cname else None
+                g = g or _SEMANTIC_GROUP.get(semantic)
+                if g in groups:
+                    kept.append({"item_id": f"{sid}_{it['index']}", "set_id": sid,
+                                 "index": int(it["index"]), "split": split, "group": g,
+                                 "category": cname or semantic,
+                                 "name": str(m.get("title") or m.get("url_name") or "").strip(),
+                                 "image_key": str(it["item_id"])})
+            if len(kept) >= min_items and len({k["group"] for k in kept}) >= min_groups:
+                for k in kept:
+                    k.update(has_mens=has_mens, has_womens=has_womens,
+                             menswear=has_mens or not has_womens)
+                rows += kept
+    return pd.DataFrame(rows)
+
+
+def find_flat_image_dir(root: str | Path, probe_keys: list[str]) -> tuple[Path, str] | None:
+    """Folder holding <item_id>.<ext> files for the given item ids."""
+    probes = list(dict.fromkeys(probe_keys))[:50]
+    for dirpath, dirnames, filenames in os.walk(root):
+        if len(filenames) > 100:
+            names = set(filenames)
+            for ext in ("jpg", "jpeg", "png", "webp"):
+                if sum(f"{p}.{ext}" in names for p in probes) >= max(1, len(probes) // 5):
+                    return Path(dirpath), ext
+        dirnames[:] = [d for d in dirnames if not d.isdigit() and not d.startswith(".")]
+    return None

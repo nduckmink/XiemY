@@ -1,11 +1,12 @@
 # EXP-004: Outfit engine, pair compatibility + fill-in-the-blank (see docs/experiments/EXP-004-outfit-compat.md)
-data_dir: /kaggle/input   # searched for the Polyvore images (dnepozitek/maryland-polyvore-images)
+data_dir: /kaggle/input   # searched for a Polyvore release with images (Polyvore Outfits or Maryland)
 meta_dir: null            # folder with train_no_dup.json etc.; null = look in data_dir, else download from GitHub
 out: outputs/exp004
 model: fashion-clip       # chosen in EXP-002
 heads: docs/experiments/results/exp002/heads_fashion-clip.json  # attribute heads from EXP-002
 max_train_outfits: 3000   # all menswear-friendly train outfits + random others up to this number
-max_test_outfits: null    # null = every eligible outfit in the test + valid splits (~2,200)
+max_test_outfits: 3000    # held-out outfits (test + valid): all menswear-friendly + random others
+outfits_version: nondisjoint  # only used with the Polyvore Outfits release
 seed: 42
 device: auto
 batch_size: 32
