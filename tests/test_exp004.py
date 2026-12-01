@@ -211,3 +211,21 @@ def test_pick_kaggle_refs():
     })
     assert mod.pick_refs(listing) == ["d/polyvore-images", "b/polyvore"]
     assert mod.parse_size("1.5 GB") == 1.5e9
+
+
+def test_parse_kaggle_listing_skips_warning():
+    import importlib.util
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[1] / "scripts" / "fetch_polyvore_kaggle.py"
+    spec = importlib.util.spec_from_file_location("fetch_polyvore_kaggle", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    text = ("Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), "
+            "please consider upgrading to the latest version (2.2.5)\n"
+            "ref,title,size,lastUpdated,downloadCount,voteCount,usabilityRating\n"
+            "d/polyvore-images,Polyvore-Images,3221225472,2025-02-01,10,0,0.25\n"
+            "b/polyvore,polyvore,12884901888,2025-05-01,5,0,0.17\n"
+            "c/polyvore,polyvore,9437184,2025-05-01,5,0,0.12\n")
+    listing = mod.parse_listing(text)
+    assert mod.pick_refs(listing) == ["d/polyvore-images", "b/polyvore"]
