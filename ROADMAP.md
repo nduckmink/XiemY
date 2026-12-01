@@ -4,7 +4,7 @@ Lộ trình nghiên cứu của XiemY. Mỗi mốc có ô đánh dấu: `[x]` l�
 
 **Trạng thái:** ✅ xong · 🔄 đang làm · ⏳ chưa bắt đầu · ⏸️ tạm hoãn
 
-**Cập nhật lần cuối:** 2026-12-01 (Vision model xong, bắt đầu Style model)
+**Cập nhật lần cuối:** 2026-12-01 (Style model xong mốc 4)
 
 ---
 
@@ -13,7 +13,7 @@ Lộ trình nghiên cứu của XiemY. Mỗi mốc có ô đánh dấu: `[x]` l�
 | Trụ cột | Làm gì | Trạng thái |
 |---|---|---|
 | **Vision model** | Nhận diện quần áo, thuộc tính, màu sắc | ✅ (mốc 1, 2) |
-| **Style model** | Dấu vân tay (embedding), phân loại phong cách, sở thích | 🔄 (mốc 4, 5) |
+| **Style model** | Dấu vân tay (embedding), phân loại phong cách, sở thích | ✅ (mốc 2, 4) |
 | **Context engine** | Thời tiết, lịch trình, địa điểm, dịp | ⏳ |
 | **Outfit engine** | Chấm điểm, lọc, phối trang phục | ⏳ |
 
@@ -27,7 +27,7 @@ Thứ tự làm: Vision model là nền cho Style model. Outfit engine cần d�
 | [Mốc 1](#mốc-1-baseline-zero-shot-exp-001) | Vision | Đo model nhỏ có sẵn đoán thuộc tính tốt tới đâu | ✅ |
 | [Mốc 2](#mốc-2-dạy-thêm-lớp-phân-loại-nhỏ-exp-002) | Vision | Dạy thêm một lớp phân loại rất nhỏ | ✅ |
 | [Mốc 3](#mốc-3-lora-chỉ-khi-cần) | Vision | LoRA, chỉ khi mốc 2 chưa đạt | ⏸️ |
-| [Mốc 4](#mốc-4-dấu-vân-tay-phong-cách-và-học-sở-thích-exp-003) | Style | Dấu vân tay có gom đúng phong cách không, học sở thích từ vài lượt thích/chê | 🔄 |
+| [Mốc 4](#mốc-4-dấu-vân-tay-phong-cách-và-học-sở-thích-exp-003) | Style | Dấu vân tay có gom đúng phong cách không, học sở thích từ vài lượt thích/chê | ✅ |
 | [Mốc 5](#mốc-5-context-engine) | Context | Gắn thời tiết, dịp với thuộc tính đồ | ⏳ |
 | [Mốc 6](#mốc-6-outfit-engine) | Outfit | Chấm điểm và phối đồ | ⏳ |
 
@@ -95,7 +95,9 @@ Trụ cột: Vision model. ⏸️ Tạm hoãn: mốc 2 đã gần đạt đích,
 
 ## Mốc 4: Dấu vân tay phong cách và học sở thích (EXP-003)
 
-Trụ cột: Style model. 🔄 Đang làm
+Trụ cột: Style model. ✅ Xong ngày 2026-12-01
+
+**Kết quả chính:** đạt cả hai đích. 8,7/10 món giống nhất cùng phong cách; với 5 thích + 5 chê, 6 đến 8 món trong 10 món gợi ý đúng gu (chọn bừa 1,5). Chọn dấu vân tay `hybrid` và "vector gu" (`centroid`). Điểm yếu: màu. Chi tiết: [EXP-003](docs/experiments/EXP-003-style-model.md).
 
 **Câu hỏi:** (A) dấu vân tay ảnh của FashionCLIP có đặt các món cùng phong cách, cùng loại, cùng màu gần nhau không? (B) chỉ từ vài lượt thích/chê, máy có đoán được gu của một người không? Chi tiết: [EXP-003](docs/experiments/EXP-003-style-model.md).
 
@@ -104,9 +106,9 @@ Trụ cột: Style model. 🔄 Đang làm
 Phân loại phong cách (casual, formal, sporty) đã có từ mốc 2 (0,87), nên mốc này tập trung vào dấu vân tay và sở thích.
 
 - [x] Code và notebook Kaggle cho EXP-003
-- [ ] Chạy notebook trên Kaggle
-- [ ] Ghi kết quả và kết luận vào EXP-003
-- [ ] Chọn loại dấu vân tay và cách học sở thích dùng cho Outfit engine
+- [x] Chạy notebook trên Kaggle
+- [x] Ghi kết quả và kết luận vào EXP-003
+- [x] Chọn loại dấu vân tay và cách học sở thích dùng cho Outfit engine: `hybrid` + `centroid`
 
 ## Mốc 5: Context engine
 

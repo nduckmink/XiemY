@@ -1,0 +1,4 @@
+label,n_items,n_clusters,base_nmi,base_silhouette,attr_nmi,attr_silhouette,hybrid_nmi,hybrid_silhouette
+style,1794,3,0.0451,0.071,0.5585,0.2115,0.1008,0.1624
+category,1799,15,0.8023,0.1412,0.7438,0.3779,0.8286,0.3082
+color,1793,9,0.1513,-0.0367,0.1498,0.0931,0.1717,0.0505
