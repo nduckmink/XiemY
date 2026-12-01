@@ -253,3 +253,16 @@ def test_run_survives_text_failure_and_resumes(tmp_path):
     t2 = run(prev, out, "fake", encoder_factory=lambda k, d: FakeEncoder(), heads=heads,
              scorers=("cosine",), cached=(np.load(out / "emb_image.npy"), None))
     assert "hybrid+text" in set(t2["variant"]) and (out / "emb_text.npy").exists()
+
+
+def test_gender_flags():
+    from xiemy.data.polyvore import is_mens_item, is_womens_item, outfit_flags
+
+    assert is_mens_item("Men's Shirts") and is_mens_item("male jeans")
+    assert is_mens_item("tshirt", "Slim Fit Men's T-Shirt")
+    assert not is_mens_item("heels", "burberry westford rose pink womens")
+    assert is_womens_item("heels") and is_womens_item("booties") and is_womens_item("skirt")
+    assert not is_womens_item("male shoes") and not is_womens_item("jeans", "Levi's 501")
+    f = outfit_flags([("jeans", "x"), ("sandals", "y"), ("tshirt", "z")])
+    assert f["menswear"] and not f["has_mens"]
+    assert not outfit_flags([("jeans", ""), ("heels", "")])["menswear"]

@@ -119,7 +119,9 @@ Trụ cột: Context engine. ⏳ Chưa bắt đầu
 
 ## Mốc 6: Outfit engine
 
-Trụ cột: Outfit engine. 🔄 Đang làm (bước 1: EXP-004)
+Trụ cột: Outfit engine. 🔄 Đang làm (bước 1: EXP-004 xong, đạt đích)
+
+**Kết quả bước 1:** trên 727 bộ kiểu đồ nam, giấu một món và cho 4 lựa chọn cùng loại thì chọn đúng 57% (đoán bừa 25%); hợp đôi AUC 0,70; cả bộ AUC 0,83. Chọn dấu vân tay `hybrid` + hồi quy logistic theo cặp (`pair-lr`). Nhãn màu và tên sản phẩm chưa giúp rõ. Chi tiết: [EXP-004](docs/experiments/EXP-004-outfit-compat.md).
 
 **Câu hỏi bước 1:** chỉ dùng FashionCLIP và vài lớp rất nhỏ, máy có đoán được hai món đồ có phối được với nhau không? Học từ khoảng 2 vạn bộ đồ người dùng Polyvore tự phối. Chi tiết: [EXP-004](docs/experiments/EXP-004-outfit-compat.md).
 
@@ -127,8 +129,8 @@ Trụ cột: Outfit engine. 🔄 Đang làm (bước 1: EXP-004)
 
 - [x] Chọn dữ liệu phối đồ công khai, ghi giấy phép ([datasets](docs/datasets.md))
 - [x] Code và notebook Kaggle cho EXP-004
-- [ ] Chạy notebook trên Kaggle
-- [ ] Ghi kết quả và kết luận vào EXP-004, chọn cách chấm "hợp nhau"
+- [x] Chạy notebook (Google Colab GPU)
+- [x] Ghi kết quả và kết luận vào EXP-004, chọn cách chấm "hợp nhau": `hybrid` + `pair-lr`
 - [ ] Chấm điểm bộ đồ = hợp nhau + hợp gu + hợp hoàn cảnh, lọc và chọn từ tủ đồ
 
 ## Tạm hoãn

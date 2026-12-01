@@ -1,6 +1,6 @@
 # EXP-004: Outfit engine, món nào hợp với món nào
 
-- **Ngày:** 2026-12-01 (chuẩn bị xong, chờ chạy trên Kaggle)
+- **Ngày:** 2026-12-01 (đã chạy trên Google Colab GPU, đạt đích)
 - **Trụ cột:** Outfit engine (xem [ROADMAP](../../ROADMAP.md), mốc 6). Trả lời câu hỏi Q5 trong [research-plan](../research-plan.md): hai món đồ có phối được với nhau không.
 - **Câu hỏi:** chỉ dùng FashionCLIP và vài lớp rất nhỏ, máy có học được "gu phối đồ" từ các bộ đồ người thật đã phối không? Thông tin màu (từ Vision model) có giúp không?
 - **Giả thuyết (đích, trên các bộ kiểu đồ nam):**
@@ -65,8 +65,41 @@ Trong `results/exp004/`: `summary.md` (bảng tổng hợp), `results.csv` (mọ
 
 ## Kết quả
 
-Chưa chạy.
+Chạy ngày 2026-12-01 trên Google Colab (GPU T4, đọc ảnh khoảng 200 ảnh/giây, cả lần chạy vài phút). Dữ liệu: bản sao Polyvore Outfits trên Kaggle (định dạng `polyvore_item_metadata.json` + `images/<item_id>.jpg`), tên loại đồ trong bản này đã được đặt lại (ví dụ `jeans`, `heels`, `male jeans`). Học trên 3.000 bộ, chấm trên 3.000 bộ chưa thấy, trong đó **727 bộ kiểu đồ nam** (không có món nào rõ là đồ nữ; chỉ 82 bộ có món ghi rõ "male").
+
+**Sửa lỗi trước khi đọc kết quả:** bản chạy trên Colab đếm nhầm 1.143 bộ kiểu đồ nam, vì cách nhận diện cũ chỉ biết tên loại kiểu "Men's ..." và bỏ sót `heels`, `booties`... của bản Kaggle này. Đã sửa cách nhận diện và chấm lại toàn bộ từ chính dấu vân tay đã tính trên Colab (không cần chạy lại). Số liệu dưới đây là bản đã sửa; chênh lệch so với bản cũ chỉ khoảng 1 điểm phần trăm.
+
+**Bộ kiểu đồ nam (727 bộ), đích: hợp đôi ≥ 0,70, điền món ≥ 0,50, cả bộ ≥ 0,70**
+
+| Dấu vân tay / cách chấm | Hợp đôi (AUC) | Điền món (FITB) | Cả bộ (AUC) |
+|---|---|---|---|
+| `image` / `cosine` (không học) | 0,62 | 0,50 | 0,72 |
+| `image` / `pair-lr` | 0,70 | 0,56 | 0,82 |
+| `attr` / `pair-lr` | 0,61 | 0,42 | 0,69 |
+| **`hybrid` / `pair-lr`** | **0,70** | **0,57** | **0,83** |
+| `hybrid` / `pair-mlp` | 0,69 | 0,54 | 0,81 |
+| `hybrid+text` / `pair-lr` | 0,71 | 0,58 | 0,83 |
+
+Đoán bừa: 0,50 / 0,25 / 0,50. Toàn bộ 3.000 bộ cho kết quả gần như giống hệt (ví dụ `hybrid` / `pair-lr`: 0,70 / 0,56 / 0,81). Bảng đủ 12 cách trong [results/exp004/summary.md](results/exp004/summary.md).
+
+**Độ chắc chắn (điền món, bộ kiểu đồ nam, khoảng tin cậy 95% bằng bootstrap):**
+- `hybrid` / `pair-lr`: 0,57 (0,53 đến 0,61), chắc chắn trên đích 0,50.
+- Có học (`pair-lr`) hơn không học (`cosine`): +6,5 điểm (+2 đến +10), **có thật**.
+- Thêm nhãn màu/thuộc tính vào ảnh (`hybrid` so với `image`): +0,6 điểm (−1,8 đến +2,6), **không rõ**.
+- Thêm tên sản phẩm (`hybrid+text` so với `hybrid`): +1 điểm (−2 đến +4), **không rõ**.
+- Mạng nơ-ron nhỏ (`pair-mlp`) so với hồi quy logistic (`pair-lr`): kém hơn 2,8 điểm (−0,7 đến +6,1), không hơn.
+- 82 bộ có món ghi rõ "male": điền món 0,70 (`hybrid` / `pair-lr`), nhưng mẫu quá nhỏ để kết luận riêng.
+
+Theo loại món bị giấu: đoán giày dễ nhất (0,57 đến 0,59), quần khó nhất (0,53).
 
 ## Kết luận và bước tiếp theo
 
-Chưa có.
+1. **Đạt cả ba đích.** Model nhỏ (FashionCLIP + một lớp hồi quy logistic, huấn luyện vài giây) đoán được món nào hợp nhau tốt hơn hẳn đoán bừa: giấu một món, chọn đúng 57% trong 4 món cùng loại (đoán bừa 25%); phân biệt bộ thật với bộ ghép bừa đạt AUC 0,83. Riêng "hợp đôi" vừa chạm đích (0,70), là chỗ yếu nhất.
+2. **"Giống nhau" không phải "hợp nhau".** Chỉ so độ giống (`cosine`) kém hơn rõ so với cách có học. Outfit engine cần một model học cặp, không dùng thẳng dấu vân tay tìm đồ giống.
+3. **Nhãn màu và tên sản phẩm chưa giúp rõ ràng** ở bước này. Nhãn thuộc tính đứng riêng (`attr`) kém nhất; FashionCLIP đã tự chứa phần lớn thông tin cần cho phối đồ. Không cần thêm bước phân tích màu riêng cho phần "hợp nhau".
+4. **Chọn cho Outfit engine:** dấu vân tay `hybrid` (giống Style model, một loại dấu vân tay dùng chung cho cả hai trụ cột) + cách chấm `pair-lr` (nhỏ, nhanh, dễ giải thích, không kém mạng nơ-ron).
+5. **Hạn chế:** bộ kiểu đồ nam phần lớn là bộ "trung tính" (jeans, áo thun, giày) chứ không phải đồ nam thật; chỉ 82 bộ ghi rõ đồ nam. Gu Polyvore là gu cộng đồng mạng khoảng 2010 đến 2017.
+
+**Bước tiếp theo đề xuất:**
+- Học trên nhiều bộ hơn (bản Kaggle có hàng chục nghìn bộ; với GPU, đọc ảnh chỉ mất vài phút) để kéo "hợp đôi" lên rõ trên 0,70.
+- Ghép thành bộ chấm điểm đầy đủ: điểm bộ đồ = hợp nhau (EXP-004) + hợp gu ("vector gu" của EXP-003) + hợp hoàn cảnh (quy tắc thời tiết/dịp, mốc 5), rồi thử chọn bộ đồ từ một tủ đồ nam mẫu (ảnh Fashion Product Images).

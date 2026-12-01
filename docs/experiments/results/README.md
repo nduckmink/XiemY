@@ -33,4 +33,4 @@ Lưu ý: EXP-001 dùng taxonomy cũ (còn smart-casual, chinos); EXP-002 dùng t
 | | `items.csv` | Các món đã dùng: mã, bộ đồ, phần train/valid/test, loại, tên, cờ kiểu đồ nam |
 | | `meta.json` | Số bộ, số món, thời gian chạy |
 
-File `emb_image.npy`, `emb_text.npy` không đưa lên git.
+File `emb_image.npy`, `emb_text.npy` không đưa lên git. Điểm trong `exp004/` đã được chấm lại sau khi sửa cách nhận diện bộ kiểu đồ nam (xem `meta.json`).

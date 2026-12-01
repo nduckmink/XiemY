@@ -28,6 +28,7 @@ from xiemy.data.polyvore import (
     find_outfits_metadata,
     load_items,
     load_outfits_items,
+    relabel_menswear,
     sample_outfits,
 )
 from xiemy.experiments.exp004 import run
@@ -150,7 +151,7 @@ def main() -> None:
 
     cached = find_cached(Path(args.reuse_dir)) if args.reuse_dir else None
     if cached:
-        prev = pd.read_csv(cached[2], dtype={"set_id": str})
+        prev = relabel_menswear(pd.read_csv(cached[2], dtype={"set_id": str}))
         print(f"Reusing {len(prev)} embeddings from {cached[0].parent}")
         img = np.load(cached[0])
         if len(img) != len(prev):
