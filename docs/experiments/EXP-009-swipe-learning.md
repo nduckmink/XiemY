@@ -73,3 +73,26 @@ So với dự đoán ghi trước:
 **Sửa (EXP-009b), chốt trước khi chạy lại:** phần quẹt = hướng từ món không thích sang món thích (phần chung triệt tiêu, chuẩn hóa về độ dài 1). Trọng số tăng theo số lượt: n / (n + 5), tức câu mô tả có giá trị bằng 5 lượt quẹt. Không chỉnh gì khác. Cùng dự đoán và quy tắc quyết định như trên.
 
 Phụ: ở đi tập và tiệc tối, sau lớp lọc mỗi tủ chỉ còn 11 đến 14 bộ, nên dù học tốt cũng ít chỗ để xếp lại. Đó là tín hiệu "tủ thiếu đồ cho dịp này" (cơ hội gợi ý mua).
+
+## Kết quả EXP-009b (công thức đã sửa)
+
+Chi tiết: `docs/experiments/results/exp009b/`. Cùng tủ đồ, cùng người giả lập, chỉ đổi công thức.
+
+| Cách | Điểm gu ẩn | Đi tập: Sports | Tiệc tối: Formal | Hợp nhau |
+|---|---|---|---|---|
+| Chỉ lọc | 0,48 | 26% | 57% | 0,83 |
+| Lọc + 0 lượt | 0,52 | 30% | 58% | 0,76 |
+| Lọc + 5 lượt | 0,53 | 32% | 57% | 0,72 |
+| Lọc + 10 lượt | 0,52 | 30% | 56% | 0,73 |
+| Lọc + 20 lượt | 0,55 | 32% | 57% | 0,74 |
+| Không lọc + 20 lượt | (không so được) | 21%, lọt 7% Formal | 50% | 0,88 |
+
+Sai số chuẩn của mỗi dòng khoảng 0,008 (350 lần chạy, độ lệch 0,16).
+
+- Giờ lượt quẹt có đổi 3 bộ đầu (xem lookbook), nhưng điểm chỉ hơn lần 1 rất ít: 20 lượt 0,553 so với 0,546. So với 0 lượt, 20 lượt hơn 0,03; 10 lượt lại thấp hơn 0 lượt.
+- Theo quy tắc ghi trước: 20 lượt hơn "chỉ lọc" 0,073 (≥ 0,05) và đạt mốc Sports / Formal, nhưng phần lớn là nhờ câu mô tả. Học từ quẹt chạy được nhưng còn yếu và nhiễu.
+- Lớp lọc vẫn cần: không lọc thì đi tập lọt 7% đồ Formal, tiệc tối Formal giảm còn 50%.
+- Dịp có nhiều bộ sau lớp lọc được lợi nhiều hơn (đi làm 0,49 → 0,60, cuối tuần 0,51 → 0,64). Đi tập và tiệc tối chỉ còn 11 đến 14 bộ mỗi tủ, nên gần như không đổi.
+- Giới hạn có thể nằm ở chính mô phỏng: người giả lập thích cả bộ, nên tín hiệu cho từng món bị pha loãng; mùa (thu, đông) khó thấy qua ảnh. Không chỉnh thêm trên mô phỏng này để tránh overfit.
+
+**Kết luận:** chốt thiết kế "lớp lọc EXP-007 + câu mô tả dịp + học từ lượt quẹt + lưu lượt quẹt". Muốn biết lượt quẹt có giá trị thật không thì cần lượt quẹt của người thật trên tủ đồ thật.
