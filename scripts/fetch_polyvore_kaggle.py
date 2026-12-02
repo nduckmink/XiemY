@@ -71,11 +71,33 @@ TITLE_FILES = ("polyvore_outfit_titles.json", "polyvore_outfits/polyvore_outfit_
                "polyvore-outfits/polyvore_outfit_titles.json")
 
 
+# Public mirror of the Polyvore Outfits release (Vasileva et al. 2018) that keeps the titles file.
+TITLES_URL = ("https://huggingface.co/datasets/Stylique/Polyvore/resolve/main/"
+              "polyvore_outfit_titles.json")
+
+
+def fetch_titles_url(out: Path, url: str = TITLES_URL) -> Path | None:
+    import urllib.request
+
+    out.mkdir(parents=True, exist_ok=True)
+    dest = out / "polyvore_outfit_titles.json"
+    try:
+        urllib.request.urlretrieve(url, dest)
+    except OSError as e:
+        print(f"Could not download {url}: {e}")
+        return None
+    print(f"Outfit titles: {dest} (from {url})")
+    return dest
+
+
 def fetch_titles(refs: list[str], out: Path) -> Path | None:
     """Download only the outfit titles file (a few MB) instead of the whole dataset."""
     import zipfile
 
     out.mkdir(parents=True, exist_ok=True)
+    hit = fetch_titles_url(out)
+    if hit is not None:
+        return hit
     for ref in refs:
         for name in TITLE_FILES:
             r = subprocess.run(["kaggle", "datasets", "download", ref, "-f", name, "-p", str(out),
@@ -103,6 +125,8 @@ def main() -> None:
     args = ap.parse_args()
 
     refs = args.refs
+    if args.titles_only and not refs and fetch_titles_url(Path(args.out)) is not None:
+        return
     if not refs:
         listing = parse_listing(kaggle("datasets", "list", "-s", "polyvore", "--csv"))
         print(listing.to_string(index=False))
