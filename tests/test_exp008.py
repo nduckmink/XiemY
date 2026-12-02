@@ -49,8 +49,9 @@ def test_exp008_end_to_end(tmp_path, monkeypatch):
                      encoder_factory=lambda k, d: FakeEncoder(), titles_path=tfile.parent,
                      avoid_ids=["1"], n_wardrobes=2, pool_size=12, n_tune=40, n_random_users=1)
     assert "learned" in res["methods"]
+    assert "lookbook_needs.png" in res["files"] and "none" in res["needs"].index
     for f in ["summary.md", "runs.csv", "by_occasion.csv", "missing.csv", "polyvore_auc.csv",
-              "meta.json", *res["files"]]:
+              "needs.csv", "meta.json", *res["files"]]:
         assert (out / f).exists(), f
     res2 = exp008.run(e4, fpi, heads, tmp_path / "zs",
                       encoder_factory=lambda k, d: FakeEncoder(), titles_path=None,

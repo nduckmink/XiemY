@@ -20,6 +20,22 @@
 
 **"Tủ thiếu đồ cho dịp này"** cũng do điểm quyết định. Một món "hợp dịp" nếu nằm trong nhóm 30% điểm cao nhất của danh mục tham chiếu (khoảng 2.000 món riêng; ngưỡng chốt trước). Nhóm đồ cần cho dịp mà không có món nào hợp thì báo thiếu. Gợi ý mua là loại đồ có điểm hợp dịp cao nhất trong danh mục, do dữ liệu quyết định, không có danh sách viết tay.
 
+## Thêm chiều "Nhu cầu" (góp ý nhà đầu tư, Minh duyệt 2026-12-02)
+
+Công thức nhà đầu tư đề xuất: **Đối tượng × Bối cảnh × Nhu cầu**. Lần này thêm **Nhu cầu**, chấm zero-shot giống hợp dịp: mỗi nhu cầu một câu mô tả, điểm cộng thêm vào bộ đồ với trọng số 1.
+
+| Nhu cầu | Câu mô tả | Dự đoán ghi trước (đo thô bằng nhãn shop) |
+|---|---|---|
+| Muốn ra dáng sếp | a sharp, authoritative men's outfit of a boss | nhiều đồ Formal hơn |
+| Muốn trông trẻ trung | a youthful, trendy men's outfit | ít đồ Formal hơn |
+| Muốn thoải mái | a relaxed, comfortable men's outfit | ít Formal, nhiều Casual/Sports hơn |
+| Muốn gây ấn tượng, lịch lãm | an elegant, impressive men's outfit | nhiều đồ Formal hơn |
+| Muốn đơn giản, kín đáo | a simple, understated men's outfit | nhiều màu trung tính hơn |
+
+Đo: cùng tủ, cùng dịp, thêm nhu cầu thì 3 bộ đầu đổi bao nhiêu, tỷ lệ đồ Formal/Casual/Sports và màu trung tính đi theo dự đoán không, hợp gu và hợp nhau giảm bao nhiêu. Ảnh `lookbook_needs.png` đặt cạnh nhau, ví dụ "Tiệc tối + ra dáng sếp" và "Tiệc tối + trẻ trung". Không có nhãn thật cho "trẻ trung" hay "ra dáng sếp", nên số liệu chỉ là gợi ý; phần chính là Minh xem ảnh.
+
+**Đối tượng** (tuổi, nghề, thu nhập, đi lại bằng gì) để sau, hỏi trong onboarding.
+
 ## So sánh và chấm
 
 - Cùng 20 tủ đồ mới, cùng nhóm tham chiếu như EXP-007. Ba cách: **quy tắc EXP-007** (bảng v1 + ngưỡng nghi ngờ), **zero-shot**, **học từ dữ liệu**.

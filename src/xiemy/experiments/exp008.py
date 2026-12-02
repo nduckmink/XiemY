@@ -88,6 +88,31 @@ OCCASIONS = [
 OCCASION_BY_KEY = {o.key: o for o in OCCASIONS}
 
 
+@dataclass(frozen=True)
+class Need:
+    """What the user wants to achieve, on top of the occasion (investor's "Nhu cau")."""
+
+    key: str
+    label: str
+    prompt: str
+    expect: str  # written before any run: which shop label share should rise (proxy check)
+
+
+NEEDS = [
+    Need("boss", "muốn ra dáng sếp", "a photo of a sharp, authoritative men's outfit of a boss",
+         "formal share up"),
+    Need("youthful", "muốn trông trẻ trung", "a photo of a youthful, trendy men's outfit",
+         "formal share down"),
+    Need("comfortable", "muốn thoải mái", "a photo of a relaxed, comfortable men's outfit",
+         "formal share down, casual or sports share up"),
+    Need("impressive", "muốn gây ấn tượng, lịch lãm",
+         "a photo of an elegant, impressive men's outfit", "formal share up"),
+    Need("simple", "muốn đơn giản, kín đáo", "a photo of a simple, understated men's outfit",
+         "neutral colour share up"),
+]
+NEUTRAL = {"black", "white", "grey", "navy", "beige"}
+
+
 def safety_scenario(o: Occasion) -> Scenario:
     """Weather safety only: no item rules, just whether outerwear is needed."""
     return Scenario(o.key, o.label, outerwear=o.outerwear)
@@ -279,6 +304,84 @@ def evaluate(sub, x, pred, probs, wardrobes, cards, scorer, personas, threshold,
     return pd.DataFrame(rows)
 
 
+def evaluate_needs(sub, x, pred, wardrobes, cards, scorer, occ_scores, need_scores,
+                   seed: int = 42) -> pd.DataFrame:
+    """Occasion x need for the named users: how the top 3 move when a need is added."""
+    rng = np.random.default_rng(seed)
+    g_all = pred["group"].values
+    rows = []
+    for persona in PERSONAS:
+        u = true_utility(sub, persona, 0.0, rng)
+        tv, _ = onboarding(cards, u, x, rng)
+        for w, idx in enumerate(wardrobes):
+            g, a = g_all[idx], pred.iloc[idx].reset_index(drop=True)
+            pm = pair_matrix(scorer, x[idx], g)
+            truth = sub.iloc[idx].reset_index(drop=True)
+            for k, o in enumerate(OCCASIONS):
+                base = None
+                for j, nd in enumerate([None, *NEEDS]):
+                    r = rank_outfits(x[idx], g, a, scorer, taste=tv, pm=pm,
+                                     scenario=safety_scenario(o), occasion=occ_scores[idx, k],
+                                     need=None if nd is None else need_scores[idx, j - 1])
+                    if r.empty:
+                        continue
+                    div = diverse_top(r, SHOW)
+                    sets = [tuple(v) for v in div[SLOTS].values]
+                    if nd is None:
+                        base = set(sets)
+                    items_top = [i for oo in div[SLOTS].values for i in oo if i >= 0]
+                    styles = truth["style"].values[items_top]
+                    colours = truth["color"].values[items_top]
+                    top = np.arange(min(TOP_K, len(r)))
+                    rows.append({
+                        "persona": persona.name, "wardrobe": w, "occasion": o.key,
+                        "need": "none" if nd is None else nd.key,
+                        "shop_formal_share": float(np.mean(styles == "formal")),
+                        "shop_casual_share": float(np.mean(styles == "casual")),
+                        "shop_sports_share": float(np.mean(styles == "sporty")),
+                        "neutral_colour_share": float(np.mean([c in NEUTRAL for c in colours])),
+                        "top3_changed": float(np.mean([s not in (base or set()) for s in sets])),
+                        "taste_pct": round(_percentile(outfit_mean(r[SLOTS].values, u[idx]),
+                                                       top), 4),
+                        "compat_pct": round(_percentile(r["compat"].values, top), 4),
+                    })
+    return pd.DataFrame(rows)
+
+
+NEED_EXAMPLES = [("formal-dinner", "boss"), ("formal-dinner", "youthful"),
+                 ("cool-weekend", "comfortable"), ("cool-weekend", "impressive"),
+                 ("hot-office", "boss"), ("hot-office", "simple")]
+
+
+def need_lookbook(sub, x, pred, wardrobe, cards, scorer, occ_scores, need_scores, out: Path,
+                  seed: int = 42) -> str:
+    """One user, the same wardrobe, the same occasion with different needs side by side."""
+    rng = np.random.default_rng(seed)
+    paths = sub["image_path"].values
+    g = pred["group"].values[wardrobe]
+    a = pred.iloc[wardrobe].reset_index(drop=True)
+    pm = pair_matrix(scorer, x[wardrobe], g)
+    persona = PERSONAS[0]
+    u = true_utility(sub, persona, 0.0, rng)
+    tv, _ = onboarding(cards, u, x, rng)
+    need_idx = {n.key: j for j, n in enumerate(NEEDS)}
+    blocks = []
+    for occ_key, need_key in NEED_EXAMPLES:
+        k = OCCASIONS.index(OCCASION_BY_KEY[occ_key])
+        j = need_idx[need_key]
+        r = rank_outfits(x[wardrobe], g, a, scorer, taste=tv, pm=pm,
+                         scenario=safety_scenario(OCCASIONS[k]), occasion=occ_scores[wardrobe, k],
+                         need=need_scores[wardrobe, j])
+        div = diverse_top(r, SHOW)
+        outs = [[wardrobe[int(row[c])] for c in ("outerwear", "top", "bottom", "shoes")
+                 if row[c] >= 0] for _, row in div.iterrows()]
+        blocks.append((f"{OCCASIONS[k].label} + {NEEDS[j].label}",
+                       [list(paths[oo]) for oo in outs]))
+    lookbook_image(blocks, out / "lookbook_needs.png",
+                   f"Cùng tủ đồ, cùng dịp, khác nhu cầu (gu: {persona.description})")
+    return "lookbook_needs.png"
+
+
 def make_lookbooks(sub, x, pred, wardrobe, cards, scorer, scores, ref_pct, ref_pred, pct,
                    out: Path, seed: int = 42) -> list[str]:
     from xiemy.experiments.exp006 import wardrobe_image
@@ -332,6 +435,8 @@ def run(exp004_dir, fpi_root, heads: dict, out_dir, encoder_factory, titles_path
     print("== Occasion sentences (zero-shot)", flush=True)
     text_emb = np.asarray(encoder.encode_texts([o.prompt for o in OCCASIONS]), np.float32)
     zs = zero_shot_scores(img, text_emb)
+    need_emb = np.asarray(encoder.encode_texts([n.prompt for n in NEEDS]), np.float32)
+    zs_need = zero_shot_scores(img, need_emb)
 
     print("== Learned occasion models from Polyvore outfit titles", flush=True)
     tpath = find_outfit_titles(titles_path)
@@ -393,6 +498,19 @@ def run(exp004_dir, fpi_root, heads: dict, out_dir, encoder_factory, titles_path
     files = make_lookbooks(sub, x, pred, wardrobes[0], cards, scorer, main_scores, ref_pct,
                            ref_pred, pct, out, seed)
 
+    print("== Needs (occasion x need, zero-shot)", flush=True)
+    nv = evaluate_needs(sub, x, pred, wardrobes, cards, scorer, main_scores, zs_need, seed)
+    need_cols = ["shop_formal_share", "shop_casual_share", "shop_sports_share",
+                 "neutral_colour_share", "top3_changed", "taste_pct", "compat_pct"]
+    by_need = nv.groupby("need", sort=False)[need_cols].mean().round(3) if len(nv) else nv
+    if len(nv):
+        by_need["expected"] = ["(baseline)" if k == "none" else
+                               next(n.expect for n in NEEDS if n.key == k) for k in by_need.index]
+        nv.to_csv(out / "needs_runs.csv", index=False)
+        by_need.to_csv(out / "needs.csv")
+    files.append(need_lookbook(sub, x, pred, wardrobes[0], cards, scorer, main_scores, zs_need,
+                               out, seed))
+
     ev.to_csv(out / "runs.csv", index=False)
     by.to_csv(out / "by_occasion.csv")
     miss.to_csv(out / "missing_runs.csv", index=False)
@@ -403,16 +521,19 @@ def run(exp004_dir, fpi_root, heads: dict, out_dir, encoder_factory, titles_path
     meta = {"threshold_exp007": threshold, "fit_pct": FIT_PCT, "titles": str(tpath),
             "learned_occasions": sorted(models), "main_method": main_name,
             "prompts": {o.key: o.prompt for o in OCCASIONS},
+            "need_prompts": {n.key: n.prompt for n in NEEDS},
             "n_wardrobes": len(wardrobes), "tuning_items": len(tune),
             "n_personas": len(personas), "lookbooks": files, "seed": seed,
             "seconds": round(time.perf_counter() - t0, 1)}
     (out / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False, default=str))
-    (out / "summary.md").write_text(summary_markdown(meta, by, miss_sum, pv_auc, title_info))
+    (out / "summary.md").write_text(summary_markdown(meta, by, miss_sum, pv_auc, title_info,
+                                                     by_need))
     return {"by_occasion": by, "missing": miss_sum, "polyvore_auc": pv_auc, "files": files,
+            "needs": by_need,
             "methods": list(methods)}
 
 
-def summary_markdown(meta, by, miss_sum, pv_auc, title_info) -> str:
+def summary_markdown(meta, by, miss_sum, pv_auc, title_info, by_need=None) -> str:
     lines = ["# EXP-008 results: occasion scored by a model, compared with the EXP-007 rules", "",
              (f"Main method: **{meta['main_method']}**. Learned occasions: "
               f"{', '.join(meta['learned_occasions']) or 'none (no outfit titles)'}."), "",
@@ -424,6 +545,13 @@ def summary_markdown(meta, by, miss_sum, pv_auc, title_info) -> str:
               "favours it)."), "",
              "## Wardrobes lacking something for the occasion (main method)", "",
              miss_sum.to_markdown(), ""]
+    if by_need is not None and len(by_need):
+        lines += ["## Needs: same occasion, different need (named users, zero-shot)", "",
+                  by_need.to_markdown(), "",
+                  ("Shares are over items in the varied top 3, averaged over occasions. "
+                   "`top3_changed`: share of top-3 outfits that differ from the no-need top 3. "
+                   "`expected`: direction written down before the run (shop labels are a rough "
+                   "proxy: there is no label for 'youthful' or 'boss')."), ""]
     if len(pv_auc):
         lines += ["## Polyvore held-out outfits: occasion from the title", "",
                   pv_auc.to_markdown(), "", title_info.to_markdown(), ""]
