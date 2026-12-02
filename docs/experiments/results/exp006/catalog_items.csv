@@ -1,0 +1,599 @@
+id,image_path,name,group,category,color,pattern,style,season,pred_category,pred_group,pred_color,pred_style,wardrobe
+27154,/content/fpi/images/27154.jpg,Mark Taylor Men Striped Grey Shirt,top,shirt,grey,striped,formal,summer,shirt,top,grey,formal,0
+23137,/content/fpi/images/23137.jpg,Quechua Men Warm Fleece Beige Sweatshirt,top,sweatshirt,beige,,casual,fall,sweater,top,grey,casual,0
+12337,/content/fpi/images/12337.jpg,Spykar Men Navy Blue Polo T-Shirts,top,polo,navy,,casual,fall,polo,top,navy,casual,0
+6791,/content/fpi/images/6791.jpg,Timberland Men's Rugby Stripe Pique Juniper Green T-shirt,top,t-shirt,other,striped,casual,summer,polo,top,other,casual,0
+15555,/content/fpi/images/15555.jpg,Spykar Men Stripes Grey Sweaters,top,sweater,grey,striped,casual,fall,sweater,top,grey,casual,0
+9954,/content/fpi/images/9954.jpg,Nike Men White Polo Tshirts,top,polo,white,,sporty,fall,polo,top,white,sporty,0
+2285,/content/fpi/images/2285.jpg,Nike Men Lavender T-shirt,top,t-shirt,other,,sporty,fall,t-shirt,top,other,casual,0
+17913,/content/fpi/images/17913.jpg,Nike Men Casual Grey Sweatshirt,top,sweatshirt,grey,,casual,fall,sweatshirt,top,grey,casual,0
+9161,/content/fpi/images/9161.jpg,Locomotive Men Cairo Blue Jeans,bottom,jeans,blue,,casual,fall,jeans,bottom,blue,casual,0
+40274,/content/fpi/images/40274.jpg,Scullers Men Beige Trousers,bottom,trousers,beige,,casual,summer,trousers,bottom,beige,casual,0
+31458,/content/fpi/images/31458.jpg,Nike Men Running Grey Shorts,bottom,shorts,grey,,sporty,summer,shorts,bottom,grey,sporty,0
+13303,/content/fpi/images/13303.jpg,Gini and Jony Kids Boys Solid Beige Shorts,bottom,shorts,beige,solid,casual,fall,shorts,bottom,beige,casual,0
+15109,/content/fpi/images/15109.jpg,Arrow Men Autoflex Black Trousers,bottom,trousers,black,,formal,fall,trousers,bottom,black,formal,0
+38654,/content/fpi/images/38654.jpg,Nike Men Ballista White Sports Shoes,shoes,sneakers,white,,sporty,fall,sneakers,shoes,white,sporty,0
+12516,/content/fpi/images/12516.jpg,Red Tape Men Formal Black Formal Shoes,shoes,formal shoes,black,,formal,winter,formal shoes,shoes,black,formal,0
+11940,/content/fpi/images/11940.jpg,Ganuchi Men Casual Black Sandals,shoes,sandals,black,,casual,summer,sandals,shoes,black,casual,0
+34523,/content/fpi/images/34523.jpg,Red Tape Men Black Sandals,shoes,sandals,black,,casual,summer,sandals,shoes,black,sporty,0
+9217,/content/fpi/images/9217.jpg,Puma Men D Force Mid SF White Casual Shoes,shoes,sneakers,white,,casual,fall,sneakers,shoes,white,sporty,0
+31733,/content/fpi/images/31733.jpg,Reid & Taylor Men Charcoal Grey Blazer,outerwear,blazer,black,,formal,summer,blazer,outerwear,navy,formal,0
+59132,/content/fpi/images/59132.jpg,Just Natural Men Black Reversible Jacket,outerwear,jacket,black,,casual,summer,jacket,outerwear,grey,casual,0
+16915,/content/fpi/images/16915.jpg,Spykar Men Black Sweater,top,sweater,black,,casual,fall,jacket,outerwear,black,sporty,1
+51411,/content/fpi/images/51411.jpg,Myntra Men Turquoise Blue Striped Shirt,top,shirt,blue,striped,casual,summer,shirt,top,other,casual,1
+1875,/content/fpi/images/1875.jpg,FIFA Mens 1990 World Cup Edition T-shirt,top,t-shirt,other,,casual,winter,t-shirt,top,other,casual,1
+11745,/content/fpi/images/11745.jpg,Lee Men Red Polo Tshirts,top,polo,other,,casual,summer,polo,top,other,casual,1
+19324,/content/fpi/images/19324.jpg,Myntra Men Solid Maroon Sweatshirt,top,sweatshirt,other,solid,casual,fall,sweatshirt,top,other,casual,1
+11056,/content/fpi/images/11056.jpg,Scullers Men Check Blue Shirts,top,shirt,blue,checked,casual,fall,shirt,top,blue,casual,1
+15329,/content/fpi/images/15329.jpg,Nike Men Solid White Sweaters,top,sweater,white,solid,sporty,fall,sweater,top,white,sporty,1
+20197,/content/fpi/images/20197.jpg,Wrangler Men Printed Grey Sweatshirt,top,sweatshirt,grey,printed,casual,fall,sweatshirt,top,grey,casual,1
+49958,/content/fpi/images/49958.jpg,Hanes Men Black Athletic 3/4th Pants,bottom,shorts,black,,casual,summer,trousers,bottom,black,casual,1
+44579,/content/fpi/images/44579.jpg,Lee Men Blue Pent Jeans,bottom,jeans,blue,,casual,spring,jeans,bottom,blue,casual,1
+26819,/content/fpi/images/26819.jpg,Arrow Men Striped Navy Blue Trousers,bottom,trousers,navy,striped,formal,summer,trousers,bottom,navy,formal,1
+43420,/content/fpi/images/43420.jpg,Spykar Men Blue Jeans,bottom,jeans,blue,,casual,summer,jeans,bottom,blue,casual,1
+27216,/content/fpi/images/27216.jpg,Doodle Kids Boy  Navy Blue Shorts,bottom,shorts,navy,,casual,summer,shorts,bottom,other,casual,1
+35053,/content/fpi/images/35053.jpg,Windsor Men Black Formal Shoes,shoes,sneakers,black,,formal,summer,formal shoes,shoes,black,formal,1
+13131,/content/fpi/images/13131.jpg,Provogue Men Brown Formal Shoes,shoes,formal shoes,brown,,formal,fall,formal shoes,shoes,brown,formal,1
+36694,/content/fpi/images/36694.jpg,Spalding Men Navy Blue Sandals,shoes,sandals,navy,,casual,summer,sandals,shoes,navy,casual,1
+7218,/content/fpi/images/7218.jpg,Rockport Men's Carnforth Soft Brown Shoe,shoes,formal shoes,brown,,formal,fall,formal shoes,shoes,brown,formal,1
+6824,/content/fpi/images/6824.jpg,Timberland Men Granite Trailway Brown Floater,shoes,sandals,brown,,casual,fall,sandals,shoes,brown,casual,1
+4461,/content/fpi/images/4461.jpg,Nike Men Manu Show Time Black Jacket,outerwear,jacket,black,,sporty,summer,jacket,outerwear,grey,sporty,1
+24845,/content/fpi/images/24845.jpg,Wildcraft Men Wind Cheaters Beige Jacket,outerwear,jacket,beige,,casual,summer,jacket,outerwear,beige,casual,1
+19831,/content/fpi/images/19831.jpg,U.S. Polo Assn. Men Check Black Shirt,top,shirt,black,checked,casual,fall,shirt,top,white,casual,2
+40055,/content/fpi/images/40055.jpg,ADIDAS Men Blue Basketball Jersey,top,t-shirt,blue,,sporty,summer,t-shirt,top,blue,sporty,2
+4093,/content/fpi/images/4093.jpg,Classic Polo Men's Navy With Orange White Stripes T-shirt,top,polo,navy,striped,casual,summer,polo,top,navy,casual,2
+15320,/content/fpi/images/15320.jpg,Nike Men Solid Navy Blue Sweatshirts,top,sweatshirt,navy,solid,casual,fall,sweatshirt,top,navy,sporty,2
+14994,/content/fpi/images/14994.jpg,ADIDAS Men Check Black Sweaters,top,sweater,black,checked,casual,fall,sweater,top,black,casual,2
+5196,/content/fpi/images/5196.jpg,Pink Floyd Men's Dark Side Of The Moon Royal Blue T-shirt,top,t-shirt,blue,,casual,summer,t-shirt,top,blue,casual,2
+29542,/content/fpi/images/29542.jpg,Classic Polo Men Red T-shirt,top,polo,other,,casual,summer,polo,top,other,casual,2
+23539,/content/fpi/images/23539.jpg,Classic Polo Men White Sweatshirt,top,sweatshirt,white,,casual,fall,sweatshirt,top,blue,casual,2
+14118,/content/fpi/images/14118.jpg,Flying Machine Men Blue Jeans,bottom,jeans,blue,,casual,fall,jeans,bottom,blue,casual,2
+2187,/content/fpi/images/2187.jpg,ADIDAS Men Stripe Navy Short,bottom,shorts,navy,striped,sporty,fall,shorts,bottom,navy,sporty,2
+15677,/content/fpi/images/15677.jpg,Highlander Men Classic Chinos Beige Trousers,bottom,trousers,beige,,casual,fall,trousers,bottom,beige,casual,2
+13781,/content/fpi/images/13781.jpg,Belmonte Men Solid Grey Trousers,bottom,trousers,grey,solid,formal,fall,trousers,bottom,grey,formal,2
+9099,/content/fpi/images/9099.jpg,ADIDAS Men Cfc H Sho Blue Shorts,bottom,shorts,blue,,sporty,fall,shorts,bottom,blue,sporty,2
+44547,/content/fpi/images/44547.jpg,Coolers Men Brown Sandals,shoes,sandals,brown,,casual,summer,sandals,shoes,brown,casual,2
+2385,/content/fpi/images/2385.jpg,Red Tape Semi Casual Men's Brown Shoe,shoes,sneakers,brown,,casual,winter,formal shoes,shoes,brown,formal,2
+12486,/content/fpi/images/12486.jpg,Clarks Men Leather Black Formal Shoes,shoes,formal shoes,black,,formal,spring,formal shoes,shoes,grey,formal,2
+16164,/content/fpi/images/16164.jpg,Enroute Men Leather Brown Sandals,shoes,sandals,brown,,casual,summer,sandals,shoes,brown,casual,2
+13199,/content/fpi/images/13199.jpg,ASICS Men Gel Resolution Running White Sports Shoes,shoes,sneakers,white,,sporty,fall,sneakers,shoes,white,sporty,2
+51333,/content/fpi/images/51333.jpg,Wildcraft Men Beige Wind Cheater Jackets,outerwear,jacket,beige,,casual,summer,jacket,outerwear,beige,casual,2
+59133,/content/fpi/images/59133.jpg,Just Natural Men Brown Reversible Jacket,outerwear,jacket,brown,,casual,summer,jacket,outerwear,brown,casual,2
+33063,/content/fpi/images/33063.jpg,U.S. Polo Assn. Denim Co. Men Checked Khaki Shirts,top,shirt,beige,checked,casual,summer,shirt,top,blue,casual,3
+18499,/content/fpi/images/18499.jpg,Puma Men Striped Navy Blue Sweater,top,sweater,navy,striped,casual,fall,sweater,top,navy,casual,3
+9857,/content/fpi/images/9857.jpg,Status Quo Men Green Polo Tshirts,top,polo,other,,casual,fall,polo,top,other,casual,3
+15602,/content/fpi/images/15602.jpg,Nike Men Casual Black Sweatshirts,top,sweatshirt,black,,casual,summer,sweatshirt,top,black,sporty,3
+2841,/content/fpi/images/2841.jpg,Mr.Men Men's Its Gonna Get Messy Grey T-shirt,top,t-shirt,grey,,casual,summer,t-shirt,top,grey,casual,3
+19548,/content/fpi/images/19548.jpg,United Colors of Benetton Men Solid Purple Sweatshirt,top,sweatshirt,other,solid,casual,fall,sweatshirt,top,other,casual,3
+16043,/content/fpi/images/16043.jpg,Highlander Men Check Blue Shirt,top,shirt,blue,checked,casual,fall,shirt,top,blue,casual,3
+14995,/content/fpi/images/14995.jpg,ADIDAS Men Solid Grey Sweaters,top,sweater,grey,solid,casual,fall,sweater,top,black,sporty,3
+10720,/content/fpi/images/10720.jpg,Nike Men Ftbll/Socc shorts White Shorts,bottom,shorts,white,,sporty,summer,shorts,bottom,white,sporty,3
+48378,/content/fpi/images/48378.jpg,French Connection Men Blue paint Stained Regular Fit Jeans,bottom,jeans,blue,,casual,summer,jeans,bottom,blue,casual,3
+23041,/content/fpi/images/23041.jpg,Arrow Men Navy Grey Trousers,bottom,trousers,grey,,formal,fall,trousers,bottom,grey,formal,3
+23450,/content/fpi/images/23450.jpg,Deni Yo Men Black Slim Fit Jeans,bottom,jeans,black,,casual,fall,trousers,bottom,black,casual,3
+16614,/content/fpi/images/16614.jpg,Genesis Men Stripes Brown Trouser,bottom,trousers,brown,striped,formal,fall,trousers,bottom,grey,formal,3
+16163,/content/fpi/images/16163.jpg,Enroute Men Leather Tan Formal Shoes,shoes,formal shoes,brown,,formal,fall,formal shoes,shoes,brown,formal,3
+5726,/content/fpi/images/5726.jpg,Reebok Men's Zigfuel Black Yellow Shoe,shoes,sneakers,black,,sporty,summer,sneakers,shoes,black,sporty,3
+22700,/content/fpi/images/22700.jpg,Nike Men Grey Quest Sandal,shoes,sandals,grey,,casual,fall,sandals,shoes,black,casual,3
+7230,/content/fpi/images/7230.jpg,Rockport Men's Myrics Mid Brown Shoe,shoes,formal shoes,brown,,formal,fall,formal shoes,shoes,brown,formal,3
+24254,/content/fpi/images/24254.jpg,Numero Uno Men White Casual Shoes,shoes,sneakers,white,,casual,summer,sneakers,shoes,white,sporty,3
+7769,/content/fpi/images/7769.jpg,Nike Men FFF N98 Red Jacket,outerwear,jacket,other,,sporty,summer,jacket,outerwear,other,sporty,3
+15965,/content/fpi/images/15965.jpg,Turtle Solid Men Black Jacket,outerwear,jacket,black,solid,casual,fall,jacket,outerwear,black,casual,3
+18627,/content/fpi/images/18627.jpg,Puma Men Striped Full Zip Red Sweaters,top,sweater,other,striped,casual,fall,sweater,top,other,casual,4
+56752,/content/fpi/images/56752.jpg,Horsefly Men Charcoal T-shirt,top,t-shirt,grey,,casual,summer,t-shirt,top,grey,sporty,4
+15599,/content/fpi/images/15599.jpg,Nike Men Casual Black Sweatshirts,top,sweatshirt,black,,casual,fall,sweatshirt,top,black,sporty,4
+27165,/content/fpi/images/27165.jpg,Mark Taylor Men Striped Blue Shirt,top,shirt,blue,striped,formal,summer,shirt,top,blue,formal,4
+6794,/content/fpi/images/6794.jpg,Timberland Men's Rugby Stripe Pique Polo Pink T-shirt,top,polo,other,striped,casual,summer,polo,top,other,casual,4
+20215,/content/fpi/images/20215.jpg,Wrangler Men Flag Blue Sweater,top,sweater,blue,,casual,fall,sweater,top,navy,casual,4
+10490,/content/fpi/images/10490.jpg,Flying Machine Men HS Blue Shirts,top,shirt,navy,,casual,fall,shirt,top,black,casual,4
+9867,/content/fpi/images/9867.jpg,Status Quo Men Stripes Black Tshirts,top,t-shirt,black,striped,casual,fall,polo,top,other,casual,4
+56828,/content/fpi/images/56828.jpg,John Players Men Blue Slim Fit Jeans,bottom,jeans,blue,,casual,fall,jeans,bottom,blue,casual,4
+48380,/content/fpi/images/48380.jpg,French Connection Men Charcoal Trousers,bottom,trousers,black,,casual,summer,trousers,bottom,black,casual,4
+13242,/content/fpi/images/13242.jpg,Palm Tree Kids Boys Solid Beige Shorts,bottom,shorts,beige,solid,casual,fall,shorts,bottom,beige,casual,4
+19688,/content/fpi/images/19688.jpg,United Colors of Benetton Men Navy Blue Check Shorts,bottom,shorts,navy,checked,casual,fall,shorts,bottom,blue,casual,4
+11294,/content/fpi/images/11294.jpg,Wrangler Men Blue Floyd Jeans,bottom,jeans,blue,,casual,spring,jeans,bottom,blue,casual,4
+11904,/content/fpi/images/11904.jpg,Franco Leone Men Formal Black Formal Shoes,shoes,formal shoes,black,,formal,summer,formal shoes,shoes,black,formal,4
+9101,/content/fpi/images/9101.jpg,Buckaroo Men Luz Black Sandals,shoes,sandals,black,,casual,winter,sandals,shoes,black,casual,4
+12923,/content/fpi/images/12923.jpg,iD Men Casual Black Shoes,shoes,sneakers,black,,casual,fall,sneakers,shoes,grey,casual,4
+15363,/content/fpi/images/15363.jpg,Red Tape Men Casual Brown Sandals,shoes,sandals,brown,,casual,summer,sandals,shoes,brown,casual,4
+24218,/content/fpi/images/24218.jpg,Nike Men Zoom Vomero Black Sports Shoes,shoes,sneakers,black,,sporty,summer,sneakers,shoes,black,sporty,4
+23962,/content/fpi/images/23962.jpg,Provogue Men Grey Sleeveless Jacket,outerwear,jacket,grey,,casual,fall,jacket,outerwear,grey,casual,4
+15013,/content/fpi/images/15013.jpg,ADIDAS Men Solid Black Jackets,outerwear,jacket,black,solid,sporty,fall,jacket,outerwear,black,casual,4
+1612,/content/fpi/images/1612.jpg,Reebok Orange & White Striped Polo T-shirt,top,polo,white,striped,casual,fall,polo,top,white,casual,5
+13761,/content/fpi/images/13761.jpg,Belmonte Men Check Navy Blue Shirts,top,shirt,navy,checked,casual,fall,shirt,top,white,casual,5
+19535,/content/fpi/images/19535.jpg,United Colors of Benetton Men Solid Green Sweater,top,sweater,other,solid,casual,summer,sweatshirt,top,black,sporty,5
+34331,/content/fpi/images/34331.jpg,Myntra Men Lost Valley Purple T-shirt,top,t-shirt,other,,casual,summer,t-shirt,top,other,casual,5
+13089,/content/fpi/images/13089.jpg,ADIDAS Men Lfc Auth Hood Grey Sweatshirts,top,sweatshirt,grey,,sporty,fall,sweatshirt,top,grey,casual,5
+52071,/content/fpi/images/52071.jpg,Myntra Men Blue T-shirt,top,t-shirt,blue,,casual,summer,t-shirt,top,navy,casual,5
+14997,/content/fpi/images/14997.jpg,ADIDAS Men Solid Navy Blue Sweaters,top,sweater,navy,solid,casual,fall,sweatshirt,top,navy,sporty,5
+7996,/content/fpi/images/7996.jpg,Fila Men's Striper Pique Polo Purple Navy T-shirt,top,polo,other,,sporty,fall,polo,top,other,casual,5
+14321,/content/fpi/images/14321.jpg,ADIDAS Men Solid Navy Blue Shorts,bottom,shorts,navy,solid,sporty,fall,shorts,bottom,navy,sporty,5
+16615,/content/fpi/images/16615.jpg,Genesis Men Solid Charcoal Trouser,bottom,trousers,grey,solid,formal,fall,trousers,bottom,black,formal,5
+30102,/content/fpi/images/30102.jpg,Flying Machine Men Blue Jeans,bottom,jeans,blue,,casual,summer,jeans,bottom,blue,casual,5
+16504,/content/fpi/images/16504.jpg,Locomotive Men Washed Blue Jeans,bottom,jeans,blue,,casual,fall,jeans,bottom,blue,casual,5
+27602,/content/fpi/images/27602.jpg,Scullers Men Black Trousers,bottom,trousers,black,,casual,summer,trousers,bottom,grey,casual,5
+13922,/content/fpi/images/13922.jpg,Nike Men Free Xilla TR Grey Sports Shoes,shoes,sneakers,grey,,sporty,fall,sneakers,shoes,grey,sporty,5
+39292,/content/fpi/images/39292.jpg,Red Chief Men Black Sandals,shoes,sandals,black,,casual,winter,sandals,shoes,black,casual,5
+19372,/content/fpi/images/19372.jpg,Redtape Men Brown Formal Shoes,shoes,formal shoes,brown,,formal,winter,formal shoes,shoes,brown,formal,5
+49485,/content/fpi/images/49485.jpg,Vans Men Grey Casual Shoes,shoes,sneakers,grey,,casual,summer,sneakers,shoes,grey,casual,5
+35229,/content/fpi/images/35229.jpg,Fortune Men Black Formal Shoes,shoes,formal shoes,black,,formal,summer,formal shoes,shoes,black,formal,5
+38156,/content/fpi/images/38156.jpg,Wildcraft Men Green Fleece Sleeveless Jacket,outerwear,jacket,other,,casual,summer,jacket,outerwear,other,casual,5
+17153,/content/fpi/images/17153.jpg,U.S. Polo Assn. Men Solid Lt.khaki Jacket,outerwear,jacket,beige,solid,casual,fall,jacket,outerwear,beige,casual,5
+44926,/content/fpi/images/44926.jpg,Jack & Jones Men Blue & Green Shirt,top,shirt,blue,,casual,summer,shirt,top,other,casual,6
+8207,/content/fpi/images/8207.jpg,Locomotive Men Solid Langworth Red T-Shirts,top,t-shirt,other,solid,casual,summer,t-shirt,top,other,casual,6
+15183,/content/fpi/images/15183.jpg,Arrow Sport Men Check Blue Sweaters,top,sweater,blue,checked,casual,fall,sweater,top,blue,casual,6
+16281,/content/fpi/images/16281.jpg,Batman Men Batman Grey Sweatshirts,top,sweatshirt,grey,,casual,fall,sweatshirt,top,grey,casual,6
+39399,/content/fpi/images/39399.jpg,Peter England Men Polo Neck Black T-shirt,top,polo,black,,casual,summer,polo,top,black,casual,6
+21124,/content/fpi/images/21124.jpg,s.Oliver Men Solid Black Sweater,top,sweater,black,solid,casual,fall,shirt,top,black,casual,6
+44904,/content/fpi/images/44904.jpg,Puma Men Navy Blue & White Graphic T-shirt,top,t-shirt,navy,printed,casual,summer,t-shirt,top,navy,casual,6
+16664,/content/fpi/images/16664.jpg,Fila Men Squid Black Sweater,top,sweatshirt,black,,casual,fall,sweatshirt,top,black,sporty,6
+5450,/content/fpi/images/5450.jpg,Nike Men's Blue Short,bottom,shorts,blue,,sporty,summer,shorts,bottom,blue,sporty,6
+26383,/content/fpi/images/26383.jpg,Turtle Men Check Black Trousers,bottom,trousers,black,checked,formal,summer,trousers,bottom,grey,formal,6
+9901,/content/fpi/images/9901.jpg,Spykar Men Actif Low Waist Narrow Fit Blue Jeans,bottom,jeans,blue,,casual,fall,jeans,bottom,blue,casual,6
+29677,/content/fpi/images/29677.jpg,Indigo Nation Men Olive Trousers,bottom,trousers,olive,,casual,summer,trousers,bottom,brown,casual,6
+10485,/content/fpi/images/10485.jpg,Flying Machine Men Midrise Blue Jeans,bottom,jeans,blue,,casual,fall,jeans,bottom,blue,casual,6
+17046,/content/fpi/images/17046.jpg,Gas Men Eldorado Sandal,shoes,sandals,brown,,casual,spring,sandals,shoes,brown,casual,6
+35409,/content/fpi/images/35409.jpg,Enroute Men Black Formal Shoes,shoes,formal shoes,black,,formal,summer,formal shoes,shoes,black,formal,6
+43353,/content/fpi/images/43353.jpg,Reebok Men Black Fuel Extreme Sports Shoes,shoes,sneakers,black,,sporty,summer,sneakers,shoes,black,sporty,6
+22881,/content/fpi/images/22881.jpg,Woodland Men Khaki Sports Sandals,shoes,sandals,beige,,casual,winter,sandals,shoes,olive,casual,6
+19366,/content/fpi/images/19366.jpg,Redtape Men Pontoise Black Formal Shoes,shoes,formal shoes,black,,formal,winter,formal shoes,shoes,black,formal,6
+15964,/content/fpi/images/15964.jpg,Turtle Solid Men Khaki Jacket,outerwear,jacket,beige,solid,casual,fall,jacket,outerwear,beige,casual,6
+15603,/content/fpi/images/15603.jpg,Nike Men Football Soccer Black Jackets,outerwear,jacket,black,,sporty,fall,jacket,outerwear,black,sporty,6
+20198,/content/fpi/images/20198.jpg,Wrangler Men North Carolina Blue Sweatshirt,top,sweatshirt,blue,,casual,fall,sweatshirt,top,blue,casual,7
+20025,/content/fpi/images/20025.jpg,United Colors of Benetton Men Solid White Shirt,top,shirt,white,solid,casual,fall,shirt,top,white,casual,7
+2762,/content/fpi/images/2762.jpg,Classic Polo Men's Plane Black T-shirt,top,polo,black,,casual,summer,polo,top,black,casual,7
+15557,/content/fpi/images/15557.jpg,Spykar Men Stripes Blue Sweaters,top,sweater,blue,striped,casual,fall,sweater,top,white,sporty,7
+2944,/content/fpi/images/2944.jpg,DUSG Men's Gorilla Organic Natural T-shirt,top,t-shirt,white,,casual,fall,t-shirt,top,white,casual,7
+7943,/content/fpi/images/7943.jpg,Puma Men's Foundation Polo Black T-shirt,top,polo,black,,sporty,fall,polo,top,black,sporty,7
+29371,/content/fpi/images/29371.jpg,Genesis Men Striped Blue Shirt,top,shirt,blue,striped,formal,summer,shirt,top,grey,formal,7
+19322,/content/fpi/images/19322.jpg,Myntra Men Solid Blue Sweatshirt,top,sweatshirt,blue,solid,casual,fall,sweatshirt,top,blue,sporty,7
+10488,/content/fpi/images/10488.jpg,Flying Machine Blue Jeans,bottom,jeans,blue,,casual,fall,jeans,bottom,blue,casual,7
+26818,/content/fpi/images/26818.jpg,Arrow Men Check Grey Trousers,bottom,trousers,grey,checked,formal,summer,trousers,bottom,grey,formal,7
+13223,/content/fpi/images/13223.jpg,Palm Tree Kids Boys Washed Blue Shorts,bottom,shorts,blue,,casual,fall,shorts,bottom,blue,casual,7
+26133,/content/fpi/images/26133.jpg,John Miller Men Striped Grey Trousers,bottom,trousers,grey,striped,formal,summer,trousers,bottom,grey,formal,7
+9179,/content/fpi/images/9179.jpg,Locomotive Men Euro Blue Jeans,bottom,jeans,blue,,casual,fall,jeans,bottom,blue,casual,7
+31953,/content/fpi/images/31953.jpg,Nike Men T-lite White Sports Shoes,shoes,sneakers,white,,sporty,summer,sneakers,shoes,white,sporty,7
+5316,/content/fpi/images/5316.jpg,Red Tape Men's Brown Formal Shoe,shoes,formal shoes,brown,,formal,winter,formal shoes,shoes,brown,formal,7
+50755,/content/fpi/images/50755.jpg,Red Chief Men Black Sandals,shoes,sandals,black,,casual,winter,sandals,shoes,black,casual,7
+9028,/content/fpi/images/9028.jpg,Buckaroo Men Mairin Brown Casual Shoes,shoes,sneakers,brown,,casual,winter,formal shoes,shoes,brown,formal,7
+7217,/content/fpi/images/7217.jpg,Rockport Men Carnforth Soft Black Shoe,shoes,formal shoes,black,,formal,fall,t-shirt,top,other,sporty,7
+19855,/content/fpi/images/19855.jpg,U.S. Polo Assn. Men Solid Navy Blue Jackets,outerwear,jacket,navy,solid,casual,winter,jacket,outerwear,black,sporty,7
+15009,/content/fpi/images/15009.jpg,ADIDAS Men Blue Jacket,outerwear,jacket,blue,,sporty,fall,jacket,outerwear,blue,sporty,7
+16442,/content/fpi/images/16442.jpg,Levis Men Printed Black Sweatshirts,top,sweatshirt,black,printed,casual,fall,sweatshirt,top,black,casual,8
+20381,/content/fpi/images/20381.jpg,Urban Yoga Men Printed Purple Tshirt,top,t-shirt,other,printed,sporty,fall,t-shirt,top,other,casual,8
+11989,/content/fpi/images/11989.jpg,Classic Polo Men Solid Blue Tshirts,top,polo,blue,solid,casual,fall,polo,top,blue,sporty,8
+14660,/content/fpi/images/14660.jpg,Basics Men White Slim Fit Checked Shirt,top,shirt,white,checked,casual,fall,shirt,top,white,casual,8
+23068,/content/fpi/images/23068.jpg,Arrow Men Blue Check Sweater,top,sweater,blue,checked,casual,fall,sweater,top,blue,casual,8
+12806,/content/fpi/images/12806.jpg,Nike Men Zip Grey Sweatshirts,top,sweatshirt,grey,,sporty,fall,sweatshirt,top,grey,sporty,8
+1757,/content/fpi/images/1757.jpg,Lotto Men Polo Slate Black Rugby T-shirt,top,polo,black,,sporty,fall,polo,top,black,sporty,8
+19809,/content/fpi/images/19809.jpg,U.S. Polo Assn. Men Striped Grey Sweaters,top,sweater,grey,striped,casual,fall,sweatshirt,top,grey,casual,8
+8948,/content/fpi/images/8948.jpg,Indigo Nation Men ID Printed Navy Blue Trousers,bottom,trousers,navy,printed,formal,fall,trousers,bottom,grey,formal,8
+22784,/content/fpi/images/22784.jpg,Deniyo Men Washed Blue Jeans,bottom,jeans,blue,,casual,fall,jeans,bottom,blue,casual,8
+14938,/content/fpi/images/14938.jpg,Status Quo Men Solid Beige Shorts,bottom,shorts,beige,solid,casual,fall,shorts,bottom,beige,casual,8
+41700,/content/fpi/images/41700.jpg,DC Comics Men Black Printed Shorts,bottom,shorts,black,printed,casual,summer,shorts,bottom,black,sporty,8
+30410,/content/fpi/images/30410.jpg,Deni Yo Men Slim Fit Washed Blue Jeans,bottom,jeans,blue,,casual,summer,jeans,bottom,blue,casual,8
+9784,/content/fpi/images/9784.jpg,Red Tape Men formal Brown Formal Shoes,shoes,formal shoes,brown,,formal,winter,formal shoes,shoes,brown,formal,8
+5608,/content/fpi/images/5608.jpg,ADIDAS Men Kendall Black Navy Floater,shoes,sandals,black,,casual,summer,sandals,shoes,black,casual,8
+8968,/content/fpi/images/8968.jpg,Puma Men Drift Cat III SF NM White Sports Shoes,shoes,sneakers,white,,sporty,fall,sneakers,shoes,white,casual,8
+20831,/content/fpi/images/20831.jpg,ADIDAS Men Theodore White Sports Shoes,shoes,sneakers,white,,sporty,spring,sneakers,shoes,white,sporty,8
+28320,/content/fpi/images/28320.jpg,Red Tape Men Casual Brown Sandals,shoes,sandals,brown,,casual,winter,sandals,shoes,brown,casual,8
+7686,/content/fpi/images/7686.jpg,Puma Men Alonso Track Red Ferrari Jacket,outerwear,jacket,other,,sporty,fall,sweatshirt,top,other,sporty,8
+27525,/content/fpi/images/27525.jpg,Scullers Men Olive Jacket,outerwear,jacket,olive,,casual,summer,jacket,outerwear,olive,casual,8
+1876,/content/fpi/images/1876.jpg,FIFA Mens Mexican Wave White T-shirt,top,t-shirt,white,,casual,winter,t-shirt,top,white,casual,9
+19955,/content/fpi/images/19955.jpg,United Colors Of Benetton Men Purple Sweater,top,sweater,other,,casual,fall,sweatshirt,top,other,casual,9
+46401,/content/fpi/images/46401.jpg,ADIDAS Men Grey Reversible Sweatshirt,top,sweatshirt,grey,,casual,summer,sweatshirt,top,grey,casual,9
+34238,/content/fpi/images/34238.jpg,Proline Men Grey Polo T-Shirt,top,polo,grey,,casual,summer,polo,top,grey,casual,9
+2130,/content/fpi/images/2130.jpg,Basics Men Green & White Slim Fit Shirt,top,shirt,other,,casual,spring,shirt,top,blue,casual,9
+21110,/content/fpi/images/21110.jpg,s.Oliver Men Solid Charcoal Sweater,top,sweater,grey,solid,casual,fall,sweater,top,grey,sporty,9
+3712,/content/fpi/images/3712.jpg,Lee Men's Navy Blue Polo T-shirt,top,polo,navy,,casual,summer,polo,top,navy,sporty,9
+6988,/content/fpi/images/6988.jpg,s.Oliver Men's Qsm White T-shirt,top,t-shirt,white,,casual,summer,t-shirt,top,white,sporty,9
+11295,/content/fpi/images/11295.jpg,Wrangler Men Blue Texas Jeans,bottom,jeans,blue,,casual,fall,jeans,bottom,blue,casual,9
+20921,/content/fpi/images/20921.jpg,Deni Yo Men Solid Olive Short,bottom,shorts,olive,solid,casual,fall,shorts,bottom,grey,casual,9
+12677,/content/fpi/images/12677.jpg,Probase Men Check Grey Trousers,bottom,trousers,grey,checked,casual,fall,trousers,bottom,grey,casual,9
+44578,/content/fpi/images/44578.jpg,Lee Men Blue Party Jeans,bottom,jeans,blue,,casual,summer,jeans,bottom,blue,casual,9
+26310,/content/fpi/images/26310.jpg,Proline Black Sports Shorts,bottom,shorts,black,,sporty,summer,shorts,bottom,black,sporty,9
+34535,/content/fpi/images/34535.jpg,Red Tape Men Brown Formal Shoes,shoes,formal shoes,brown,,formal,winter,formal shoes,shoes,brown,formal,9
+7713,/content/fpi/images/7713.jpg,Fila Men's Roller Black Silver Shoe,shoes,sneakers,black,,casual,summer,sneakers,shoes,black,sporty,9
+9719,/content/fpi/images/9719.jpg,Hush Puppies Men Walsh Black Sandals,shoes,sandals,black,,casual,fall,sandals,shoes,black,casual,9
+9024,/content/fpi/images/9024.jpg,Buckaroo Men Lucia Tan Casual Sandal,shoes,sandals,brown,,,winter,sandals,shoes,brown,casual,9
+39677,/content/fpi/images/39677.jpg,Lotto Men White Shoes,shoes,sneakers,white,,casual,summer,sneakers,shoes,white,sporty,9
+59121,/content/fpi/images/59121.jpg,Just Natural Men Black Jacket,outerwear,jacket,black,,casual,summer,jacket,outerwear,black,casual,9
+19334,/content/fpi/images/19334.jpg,United Colors of Benetton Men Check Maroon Jacket,outerwear,jacket,other,checked,casual,fall,shirt,top,other,casual,9
+19817,/content/fpi/images/19817.jpg,U.S. Polo Assn. Men Solid Blue Sweatshirt,top,sweatshirt,blue,solid,casual,winter,sweatshirt,top,blue,casual,10
+8605,/content/fpi/images/8605.jpg,Scullers Men Green Polo T-Shirts,top,polo,other,,casual,fall,polo,top,other,casual,10
+51417,/content/fpi/images/51417.jpg,Myntra Men Blue Shirt,top,shirt,blue,,casual,summer,shirt,top,blue,formal,10
+10005,/content/fpi/images/10005.jpg,Nike Men As Ss Trainin Blue T-Shirts,top,t-shirt,blue,,sporty,fall,t-shirt,top,blue,sporty,10
+20383,/content/fpi/images/20383.jpg,Spykar Men Solid White Sweater,top,sweater,white,solid,casual,fall,shirt,top,white,casual,10
+4868,/content/fpi/images/4868.jpg,Levis Kids Boy's Darby Orange Polo Tshirt,top,polo,other,,casual,summer,polo,top,other,casual,10
+24756,/content/fpi/images/24756.jpg,Spykar Men Green Sweaters,top,sweater,other,,casual,fall,sweater,top,other,casual,10
+16443,/content/fpi/images/16443.jpg,Levis Men Printed Black Sweatshirts,top,sweatshirt,black,printed,casual,fall,sweatshirt,top,black,casual,10
+28497,/content/fpi/images/28497.jpg,Urban Yoga Men Grey Shorts,bottom,shorts,grey,,sporty,summer,shorts,bottom,grey,sporty,10
+18196,/content/fpi/images/18196.jpg,Highlander Men Solid Brown Trouser,bottom,trousers,brown,solid,casual,fall,trousers,bottom,brown,casual,10
+27378,/content/fpi/images/27378.jpg,Spykar Men Washed Blue Jeans,bottom,jeans,blue,,casual,summer,jeans,bottom,blue,casual,10
+1591,/content/fpi/images/1591.jpg,Kipsta Men Red Shorts,bottom,shorts,other,,sporty,fall,shorts,bottom,other,sporty,10
+14121,/content/fpi/images/14121.jpg,Flying Machine Washed Blue Jeans,bottom,jeans,blue,,casual,winter,jeans,bottom,blue,casual,10
+39633,/content/fpi/images/39633.jpg,Nike Men Black Air Affect Shoes,shoes,sneakers,black,,casual,summer,sneakers,shoes,black,sporty,10
+6511,/content/fpi/images/6511.jpg,Red Tape Men Tan Brown Floater,shoes,sandals,brown,,casual,winter,sandals,shoes,brown,casual,10
+7858,/content/fpi/images/7858.jpg,Provogue Men's Formal Black Shoe,shoes,formal shoes,black,,formal,summer,formal shoes,shoes,black,formal,10
+12869,/content/fpi/images/12869.jpg,Lee Cooper Men Casual Black Sandals,shoes,sandals,black,,casual,fall,sandals,shoes,black,casual,10
+15737,/content/fpi/images/15737.jpg,Nike Men Air  Quick Handle Black Sports Shoes,shoes,sneakers,black,,sporty,spring,sneakers,shoes,black,sporty,10
+19246,/content/fpi/images/19246.jpg,Puma Men Foundation Padded Blue Jacket,outerwear,jacket,blue,,casual,fall,jacket,outerwear,blue,casual,10
+13240,/content/fpi/images/13240.jpg,Palm Tree Kids Boys Solid White Jackets,outerwear,jacket,white,solid,casual,fall,jacket,outerwear,white,casual,10
+8392,/content/fpi/images/8392.jpg,ADIDAS Men White Polo T-shirt,top,polo,white,,casual,fall,polo,top,white,sporty,11
+37792,/content/fpi/images/37792.jpg,John Players Men Gingham Blue Shirt,top,shirt,blue,,formal,summer,shirt,top,blue,formal,11
+11408,/content/fpi/images/11408.jpg,United Colors of Benetton Men Light Winter Black Sweatshirts,top,sweatshirt,black,,casual,fall,sweatshirt,top,black,sporty,11
+5659,/content/fpi/images/5659.jpg,Tantra Men's Instant Blue T-shirt,top,t-shirt,blue,,casual,summer,t-shirt,top,navy,casual,11
+19530,/content/fpi/images/19530.jpg,United Colors of Benetton Men Stripes Navy Blue Sweater,top,sweater,navy,striped,casual,fall,sweater,top,navy,casual,11
+9841,/content/fpi/images/9841.jpg,Spykar Men White Polo T-Shirts,top,polo,white,,casual,fall,polo,top,white,sporty,11
+26816,/content/fpi/images/26816.jpg,Arrow Men Blue Check Shirt,top,shirt,blue,checked,formal,summer,shirt,top,other,formal,11
+21151,/content/fpi/images/21151.jpg,S.Oliver Men Blue Sweater,top,sweater,blue,,casual,fall,sweatshirt,top,blue,casual,11
+4785,/content/fpi/images/4785.jpg,ADIDAS Men's Ess 3s Chelse Grey Black Short,bottom,shorts,grey,,sporty,summer,shorts,bottom,grey,sporty,11
+16062,/content/fpi/images/16062.jpg,Highlander Men Solid Navy Blue Trouser,bottom,trousers,navy,solid,casual,fall,jeans,bottom,navy,casual,11
+56845,/content/fpi/images/56845.jpg,John Players Men Blue Regular Fit Jeans,bottom,jeans,blue,,casual,fall,jeans,bottom,navy,casual,11
+56850,/content/fpi/images/56850.jpg,John Players Men Blue Jeans,bottom,jeans,blue,,casual,summer,jeans,bottom,navy,casual,11
+33300,/content/fpi/images/33300.jpg,Arrow Sport Men White Trousers,bottom,trousers,white,,casual,summer,trousers,bottom,white,casual,11
+58226,/content/fpi/images/58226.jpg,Lotto Men Black Sandals,shoes,sandals,black,,casual,summer,sandals,shoes,black,casual,11
+24702,/content/fpi/images/24702.jpg,Puma Men Mid Spill Green Casual Shoes,shoes,sneakers,other,,casual,summer,sneakers,shoes,other,casual,11
+7237,/content/fpi/images/7237.jpg,Rockport Men's Slate Taupe Fabric Shoe,shoes,formal shoes,beige,,formal,fall,sneakers,shoes,beige,formal,11
+15416,/content/fpi/images/15416.jpg,Fila Men New Percorso Tech Grey Casual Shoes,shoes,sneakers,grey,,casual,summer,sneakers,shoes,grey,sporty,11
+15253,/content/fpi/images/15253.jpg,ADIDAS Originals Men Adi Sun M White Slippers,shoes,sandals,white,,casual,fall,sandals,shoes,white,casual,11
+15012,/content/fpi/images/15012.jpg,ADIDAS Men Solid Blue Jackets,outerwear,jacket,blue,solid,sporty,fall,jacket,outerwear,navy,casual,11
+13994,/content/fpi/images/13994.jpg,Nike Men Solid Black Jackets,outerwear,jacket,black,solid,sporty,fall,jacket,outerwear,grey,sporty,11
+10610,/content/fpi/images/10610.jpg,Flying Machine Men Green Polo Tshirts,top,polo,blue,,casual,fall,polo,top,blue,sporty,12
+8011,/content/fpi/images/8011.jpg,Fila Men's Round Neck Yellow T-shirt,top,t-shirt,other,,sporty,fall,t-shirt,top,other,casual,12
+12049,/content/fpi/images/12049.jpg,Spykar Men Solid Grey Sweatshirts,top,sweatshirt,grey,solid,casual,fall,sweatshirt,top,grey,sporty,12
+15986,/content/fpi/images/15986.jpg,Turtle Check Men Yellow Shirt,top,shirt,other,checked,casual,fall,shirt,top,other,casual,12
+11171,/content/fpi/images/11171.jpg,Scullers Men Stripes Grey Sweaters,top,sweater,grey,striped,casual,fall,sweater,top,grey,sporty,12
+9630,/content/fpi/images/9630.jpg,Indigo Nation Men Stripes Shirt Purple Shirts,top,shirt,other,striped,casual,fall,shirt,top,other,casual,12
+2141,/content/fpi/images/2141.jpg,Basics Men Green T-shirt,top,t-shirt,other,,casual,spring,polo,top,other,casual,12
+16229,/content/fpi/images/16229.jpg,Puma Men Logo Crew  Black SweatShirt,top,sweatshirt,black,,casual,fall,sweatshirt,top,black,casual,12
+14697,/content/fpi/images/14697.jpg,Basics Men Beige Trousers,bottom,trousers,beige,,casual,fall,trousers,bottom,beige,casual,12
+13490,/content/fpi/images/13490.jpg,ADIDAS Men Solid Blue Shorts,bottom,shorts,blue,solid,casual,fall,shorts,bottom,blue,casual,12
+24692,/content/fpi/images/24692.jpg,Locomotive Men Black Jeans,bottom,jeans,black,,casual,fall,jeans,bottom,black,casual,12
+26380,/content/fpi/images/26380.jpg,Turtle Men Striped Black Trousers,bottom,trousers,black,striped,casual,summer,trousers,bottom,navy,casual,12
+1997,/content/fpi/images/1997.jpg,Puma Men's Grey Sports Shorts,bottom,shorts,grey,,sporty,fall,shorts,bottom,grey,sporty,12
+39249,/content/fpi/images/39249.jpg,Red Chief Men Brown Shoes,shoes,sneakers,brown,,casual,winter,sneakers,shoes,brown,casual,12
+33344,/content/fpi/images/33344.jpg,Homme Men Black & Brown Semi Formal Shoes,shoes,formal shoes,black,,formal,summer,formal shoes,shoes,brown,formal,12
+19142,/content/fpi/images/19142.jpg,Lotto Men Rapid Black Sandals,shoes,sandals,black,,casual,fall,sandals,shoes,black,casual,12
+59311,/content/fpi/images/59311.jpg,Gliders Men Black Sandals,shoes,sandals,black,,casual,fall,sandals,shoes,black,casual,12
+59167,/content/fpi/images/59167.jpg,Fortune Men Brown Formal Shoes,shoes,formal shoes,brown,,formal,fall,formal shoes,shoes,brown,formal,12
+17154,/content/fpi/images/17154.jpg,U.S. Polo Assn. Men Solid Navy Blue Jacket,outerwear,jacket,navy,solid,casual,winter,jacket,outerwear,blue,casual,12
+18978,/content/fpi/images/18978.jpg,ADIDAS Originals Men CR WB PS White Jacket,outerwear,jacket,white,,casual,summer,jacket,outerwear,blue,sporty,12
+11076,/content/fpi/images/11076.jpg,Scullers Men Stripes Black Sweaters,top,sweater,black,striped,casual,fall,sweater,top,black,casual,13
+30111,/content/fpi/images/30111.jpg,Flying Machine Men Check Green & Brown Shirt,top,shirt,other,checked,casual,summer,shirt,top,grey,casual,13
+11992,/content/fpi/images/11992.jpg,Classic Polo Men Stripes Green Tshirts,top,polo,other,striped,casual,fall,polo,top,other,casual,13
+15317,/content/fpi/images/15317.jpg,Nike Men Solid Navy Blue Sweatshirts,top,sweatshirt,navy,solid,casual,fall,sweatshirt,top,black,sporty,13
+29037,/content/fpi/images/29037.jpg,ADIDAS Men Printed White T-shirt,top,t-shirt,white,printed,casual,summer,t-shirt,top,white,casual,13
+17194,/content/fpi/images/17194.jpg,U.S. Polo Assn. Men Stripes Black Sweater,top,sweater,black,striped,casual,fall,sweater,top,grey,casual,13
+33073,/content/fpi/images/33073.jpg,U.S.Polo Assn. Men Green Polo T-shirt,top,polo,other,,casual,summer,polo,top,other,casual,13
+3993,/content/fpi/images/3993.jpg,Mr.Men Men's Funny Coral Pink T-shirt,top,t-shirt,other,,casual,summer,t-shirt,top,other,casual,13
+10445,/content/fpi/images/10445.jpg,Flying Machine Men Midrise Blue Jeans,bottom,jeans,blue,,casual,fall,jeans,bottom,blue,casual,13
+8949,/content/fpi/images/8949.jpg,Indigo Nation Men ID Printed Grey Trousers,bottom,trousers,grey,printed,formal,fall,trousers,bottom,grey,formal,13
+32447,/content/fpi/images/32447.jpg,ADIDAS Men Black 3/4 Length Pants,bottom,shorts,black,,sporty,winter,shorts,bottom,black,sporty,13
+24311,/content/fpi/images/24311.jpg,ADIDAS Men Black Shorts,bottom,shorts,black,,casual,fall,shorts,bottom,black,sporty,13
+11311,/content/fpi/images/11311.jpg,Wrangler Men Blue Texas Jeans,bottom,jeans,blue,,casual,summer,jeans,bottom,blue,casual,13
+39298,/content/fpi/images/39298.jpg,Red Chief Men Brown Sandals,shoes,sandals,brown,,casual,winter,sandals,shoes,beige,casual,13
+15506,/content/fpi/images/15506.jpg,Rockport Men OC Plaintoe Black Formal Shoes,shoes,formal shoes,black,,formal,fall,formal shoes,shoes,grey,formal,13
+22874,/content/fpi/images/22874.jpg,Woodland Men Black Casual Shoes,shoes,sneakers,black,,casual,summer,sneakers,shoes,black,sporty,13
+33844,/content/fpi/images/33844.jpg,Puma Men Future Cat Grey Shoes,shoes,sneakers,grey,,casual,summer,sneakers,shoes,black,casual,13
+22143,/content/fpi/images/22143.jpg,Provogue Men Black Formal Shoes,shoes,formal shoes,black,,formal,fall,formal shoes,shoes,black,formal,13
+6477,/content/fpi/images/6477.jpg,ADIDAS Men Top White Jacket,outerwear,jacket,white,,casual,summer,jacket,outerwear,white,sporty,13
+59116,/content/fpi/images/59116.jpg,Just Natural Men Olive Jacket,outerwear,jacket,olive,,casual,summer,jacket,outerwear,olive,casual,13
+16903,/content/fpi/images/16903.jpg,Status Quo Men Solid Dark Grey Sweatshirt,top,sweatshirt,grey,solid,casual,fall,sweatshirt,top,grey,sporty,14
+3273,/content/fpi/images/3273.jpg,Guerrilla Men's God's Sent Green T-shirt,top,t-shirt,other,,casual,summer,t-shirt,top,other,casual,14
+14089,/content/fpi/images/14089.jpg,Flying Machine Men Solid Black Sweaters,top,sweater,black,solid,casual,fall,sweater,top,black,casual,14
+37727,/content/fpi/images/37727.jpg,John Players Men Check Yellow Shirt,top,shirt,other,checked,casual,summer,shirt,top,other,casual,14
+9692,/content/fpi/images/9692.jpg,Classic Polo Men Ikon Navy Blue Polo Tshirts,top,polo,navy,,casual,fall,polo,top,navy,sporty,14
+29675,/content/fpi/images/29675.jpg,Indigo Nation Men Black Shirt,top,shirt,black,,formal,summer,shirt,top,black,casual,14
+15041,/content/fpi/images/15041.jpg,ADIDAS Men Printed Grey Sweatshirts,top,sweatshirt,grey,printed,casual,fall,sweatshirt,top,grey,casual,14
+8598,/content/fpi/images/8598.jpg,Scullers Men's Green Polo T-Shirts,top,polo,other,,casual,fall,polo,top,other,casual,14
+13246,/content/fpi/images/13246.jpg,Palm Tree Kids Boy Washed Blue Jeans,bottom,jeans,blue,,casual,fall,jeans,bottom,blue,casual,14
+22607,/content/fpi/images/22607.jpg,Nike Men Navy Blue Shorts,bottom,shorts,navy,,sporty,fall,shorts,bottom,navy,sporty,14
+26146,/content/fpi/images/26146.jpg,John Miller Men Striped Charcoal Trousers,bottom,trousers,grey,striped,formal,summer,trousers,bottom,grey,formal,14
+26382,/content/fpi/images/26382.jpg,Turtle Men Check Brown Trousers,bottom,trousers,brown,checked,formal,summer,trousers,bottom,grey,formal,14
+43051,/content/fpi/images/43051.jpg,Nike Men White FFF Shorts,bottom,shorts,white,,sporty,summer,shorts,bottom,white,sporty,14
+4281,/content/fpi/images/4281.jpg,Rockport Men's Alduna Black Shoe,shoes,formal shoes,black,,formal,summer,formal shoes,shoes,black,formal,14
+45578,/content/fpi/images/45578.jpg,Arrow Men Brown Sandals,shoes,sandals,brown,,casual,summer,sandals,shoes,brown,casual,14
+44741,/content/fpi/images/44741.jpg,Globalite Men White Terra Shoes,shoes,sneakers,white,,casual,summer,sneakers,shoes,white,sporty,14
+35649,/content/fpi/images/35649.jpg,U.S. Polo Assn. Men Black Sandals,shoes,sandals,black,,casual,summer,sandals,shoes,black,casual,14
+36425,/content/fpi/images/36425.jpg,Spinn Men Bounce Grey Sports Shoes,shoes,sneakers,grey,,sporty,spring,sneakers,shoes,white,sporty,14
+16220,/content/fpi/images/16220.jpg,Puma Men Heroes Black Jackets,outerwear,jacket,black,,sporty,fall,sweatshirt,top,black,casual,14
+13835,/content/fpi/images/13835.jpg,Nike Men Solid Black Jackets,outerwear,jacket,black,solid,sporty,summer,jacket,outerwear,grey,sporty,14
+19662,/content/fpi/images/19662.jpg,United Colors of Benetton Men Printed Blue Sweatshirt,top,sweatshirt,blue,printed,casual,fall,sweatshirt,top,blue,casual,15
+15969,/content/fpi/images/15969.jpg,Turtle Check Men Black Shirt,top,shirt,black,checked,casual,fall,shirt,top,black,formal,15
+19658,/content/fpi/images/19658.jpg,United Colors of Benetton Men Printed Blue T-shirt,top,t-shirt,blue,printed,casual,fall,t-shirt,top,blue,casual,15
+29548,/content/fpi/images/29548.jpg,Classic Polo Men Printed Navy Blue T-shirt,top,polo,navy,printed,casual,summer,t-shirt,top,navy,casual,15
+24339,/content/fpi/images/24339.jpg,ADIDAS Men Blue Printed T-shirt,top,t-shirt,blue,printed,casual,fall,t-shirt,top,blue,casual,15
+20341,/content/fpi/images/20341.jpg,Proline Men Solid Grey Sweatshirt,top,sweatshirt,grey,solid,casual,fall,jacket,outerwear,grey,casual,15
+8047,/content/fpi/images/8047.jpg,Fila Men's Core Pique Polo Green T-shirt,top,polo,other,,sporty,fall,polo,top,other,sporty,15
+17573,/content/fpi/images/17573.jpg,Mark Taylor Men Blue & White Striped Shirt,top,shirt,blue,striped,formal,fall,shirt,top,blue,formal,15
+23453,/content/fpi/images/23453.jpg,Deni Yo Men Black Washed Slim Fit Jeans,bottom,jeans,black,,casual,fall,jeans,bottom,black,casual,15
+8881,/content/fpi/images/8881.jpg,Scullers Men Scul Navy Blue Trousers,bottom,trousers,navy,,casual,summer,trousers,bottom,navy,formal,15
+22604,/content/fpi/images/22604.jpg,Nike Men Black Shorts,bottom,shorts,black,,sporty,summer,shorts,bottom,grey,sporty,15
+24264,/content/fpi/images/24264.jpg,Quiksilver Men Ocean Walk Reversible Green Shorts,bottom,shorts,other,,casual,summer,shorts,bottom,other,sporty,15
+27204,/content/fpi/images/27204.jpg,Doodle Kids Boy Washed Blue Jeans,bottom,jeans,blue,,casual,summer,shorts,bottom,black,casual,15
+33650,/content/fpi/images/33650.jpg,Lotto Men Stride Brown Sandals,shoes,sandals,brown,,casual,summer,sandals,shoes,black,casual,15
+46215,/content/fpi/images/46215.jpg,ADIDAS Men Orange Sports Shoes,shoes,sneakers,other,,sporty,summer,sneakers,shoes,other,sporty,15
+15359,/content/fpi/images/15359.jpg,Red Tape Men Casual Black Casual Shoes,shoes,formal shoes,black,,formal,winter,formal shoes,shoes,grey,formal,15
+35650,/content/fpi/images/35650.jpg,U.S. Polo Assn. Men Black Formal Shoes,shoes,formal shoes,black,,formal,summer,formal shoes,shoes,black,formal,15
+6433,/content/fpi/images/6433.jpg,Lotto Men's Canvas Blue Shoe,shoes,sneakers,blue,,casual,summer,sneakers,shoes,black,casual,15
+22202,/content/fpi/images/22202.jpg,Timberland Men Bonded Fleece Full Zip Blue Jacket,outerwear,jacket,blue,,casual,fall,jacket,outerwear,black,casual,15
+22323,/content/fpi/images/22323.jpg,Wildcraft Men Solid Red Wind Cheater,outerwear,jacket,other,solid,casual,summer,jacket,outerwear,other,sporty,15
+28550,/content/fpi/images/28550.jpg,Nike Men Club Pique Polo Black T-shirt,top,polo,black,,casual,summer,polo,top,white,sporty,16
+24527,/content/fpi/images/24527.jpg,Mother Earth Men Olive Shirt,top,shirt,olive,,casual,fall,shirt,top,olive,casual,16
+23146,/content/fpi/images/23146.jpg,Quechua Men Fleece Brown Sweatshirt,top,sweatshirt,brown,,casual,fall,shirt,top,brown,casual,16
+11409,/content/fpi/images/11409.jpg,United Colors of Benetton Men Light Winter Red Tshirts,top,t-shirt,other,,casual,fall,polo,top,other,casual,16
+14094,/content/fpi/images/14094.jpg,Flying Machine Men Printed Green Polo Tshirts,top,polo,other,printed,casual,fall,polo,top,other,casual,16
+40680,/content/fpi/images/40680.jpg,Lee Men Red Brad T-shirt,top,t-shirt,other,,casual,summer,t-shirt,top,other,casual,16
+41588,/content/fpi/images/41588.jpg,Basics Men Blue Shirt,top,shirt,blue,,casual,summer,shirt,top,blue,casual,16
+19327,/content/fpi/images/19327.jpg,Myntra Men Solid Blue Sweatshirt,top,sweatshirt,navy,solid,casual,fall,sweatshirt,top,navy,casual,16
+27598,/content/fpi/images/27598.jpg,Scullers Men Check Grey Trousers,bottom,trousers,grey,checked,casual,summer,trousers,bottom,grey,casual,16
+7533,/content/fpi/images/7533.jpg,Nike Men's As T90 Black Short,bottom,shorts,black,,sporty,summer,shorts,bottom,black,sporty,16
+11341,/content/fpi/images/11341.jpg,Lee Men Light Blue Chicago Fit Jeans,bottom,jeans,blue,,casual,summer,trousers,bottom,blue,casual,16
+8937,/content/fpi/images/8937.jpg,Scullers Men Scul Brown Trousers,bottom,trousers,brown,,formal,summer,trousers,bottom,black,sporty,16
+50665,/content/fpi/images/50665.jpg,Chromozome Men Navy Blue Soccer Shorts,bottom,shorts,navy,,sporty,winter,shorts,bottom,navy,sporty,16
+39899,/content/fpi/images/39899.jpg,ADIDAS Men Brown Sandals,shoes,sandals,brown,,casual,summer,sandals,shoes,brown,casual,16
+15231,/content/fpi/images/15231.jpg,ADIDAS Originals Men Veska PK Mid White Casual Shoes,shoes,sneakers,white,,casual,fall,sneakers,shoes,white,casual,16
+7877,/content/fpi/images/7877.jpg,Provogue Men's Formal Black Shoe,shoes,formal shoes,black,,formal,summer,formal shoes,shoes,black,formal,16
+23250,/content/fpi/images/23250.jpg,Arrow Men Formal Black Shoes,shoes,formal shoes,black,,formal,fall,formal shoes,shoes,black,formal,16
+22158,/content/fpi/images/22158.jpg,Lee Cooper Men Brown Casual Shoes,shoes,sneakers,brown,,casual,summer,sneakers,shoes,brown,casual,16
+5560,/content/fpi/images/5560.jpg,Reebok Men Sport Revesable Black Green Jacket,outerwear,jacket,other,,sporty,summer,jacket,outerwear,black,casual,16
+3323,/content/fpi/images/3323.jpg,KKR Mens Fangear Tee,outerwear,jacket,blue,,sporty,summer,t-shirt,top,other,sporty,16
+19806,/content/fpi/images/19806.jpg,U.S. Polo Assn. Men Solid Black Tshirt,top,polo,black,solid,casual,winter,polo,top,black,casual,17
+8780,/content/fpi/images/8780.jpg,Indigo Nation Men Club Satin Hot Stepper Purple Shirts,top,shirt,other,,casual,fall,shirt,top,other,formal,17
+13224,/content/fpi/images/13224.jpg,Palm Tree Kids Boys Printed Blue Sweatshirts,top,sweatshirt,blue,printed,casual,fall,sweatshirt,top,blue,casual,17
+4259,/content/fpi/images/4259.jpg,Inkfruit Men's Uni Grey T-shirt,top,t-shirt,grey,,casual,summer,t-shirt,top,grey,casual,17
+19661,/content/fpi/images/19661.jpg,United Colors of Benetton Men Printed Black Sweatshirt,top,sweatshirt,black,printed,casual,fall,sweatshirt,top,black,sporty,17
+23695,/content/fpi/images/23695.jpg,Proline Men Purple Polo T-shirt,top,polo,other,,casual,summer,polo,top,other,casual,17
+11773,/content/fpi/images/11773.jpg,Lee Men Printed Orange Tshirts,top,t-shirt,other,printed,casual,fall,t-shirt,top,blue,casual,17
+37796,/content/fpi/images/37796.jpg,John Players Men Check Blue Elegant Collection Shirt,top,shirt,blue,checked,formal,summer,shirt,top,blue,formal,17
+44315,/content/fpi/images/44315.jpg,Indian Terrain Men Blue Trousers,bottom,trousers,blue,,casual,summer,trousers,bottom,grey,formal,17
+14025,/content/fpi/images/14025.jpg,Nike Men Solid Grey Shorts,bottom,shorts,grey,solid,sporty,fall,shorts,bottom,white,sporty,17
+10597,/content/fpi/images/10597.jpg,Flying Machine Men Skinny Jack Blue Jeans,bottom,jeans,blue,,casual,fall,jeans,bottom,blue,casual,17
+29174,/content/fpi/images/29174.jpg,United Colors of Benetton Men Brown Trousers,bottom,trousers,brown,,casual,summer,trousers,bottom,brown,casual,17
+9164,/content/fpi/images/9164.jpg,Locomotive Men Cam Blue Jeans,bottom,jeans,blue,,casual,fall,jeans,bottom,blue,casual,17
+45613,/content/fpi/images/45613.jpg,Arrow Men Brown Formal Shoes,shoes,formal shoes,brown,,formal,summer,formal shoes,shoes,brown,formal,17
+16984,/content/fpi/images/16984.jpg,Puma Men Miami Black Slipper,shoes,sandals,black,,casual,spring,sandals,shoes,black,casual,17
+5055,/content/fpi/images/5055.jpg,Fila Men's Rakett Black Shoe,shoes,sneakers,black,,casual,summer,sneakers,shoes,black,casual,17
+2642,/content/fpi/images/2642.jpg,Carlton London Men Semi Formal Black Shoe,shoes,formal shoes,black,,formal,fall,formal shoes,shoes,black,formal,17
+38786,/content/fpi/images/38786.jpg,Woodland Men Brown Sandals,shoes,sandals,brown,,casual,winter,sandals,shoes,brown,casual,17
+19339,/content/fpi/images/19339.jpg,United Colors of Benetton Men Solid Black Jacket,outerwear,jacket,black,solid,casual,fall,jacket,outerwear,black,casual,17
+15963,/content/fpi/images/15963.jpg,Turtle Solid Men Black Jacket,outerwear,jacket,grey,solid,casual,fall,jacket,outerwear,grey,casual,17
+10792,/content/fpi/images/10792.jpg,Wrangler Men Authentic Rope Embro Red Shirts,top,shirt,other,,casual,fall,shirt,top,other,casual,18
+33945,/content/fpi/images/33945.jpg,ADIDAS Men White Striped Polo T-shirt,top,polo,white,striped,casual,summer,polo,top,white,casual,18
+23968,/content/fpi/images/23968.jpg,Peter England Men Purple Casual T-shirt,top,t-shirt,other,,casual,fall,t-shirt,top,other,casual,18
+2194,/content/fpi/images/2194.jpg,Adidas Men Stripe Polo Shirt,top,polo,black,striped,sporty,fall,polo,top,navy,sporty,18
+4859,/content/fpi/images/4859.jpg,Nike Men Barcelona Maroon Blue Jersey,top,t-shirt,other,,sporty,summer,t-shirt,top,other,sporty,18
+25540,/content/fpi/images/25540.jpg,Wrangler Men Pontius Striped Blue Shirt,top,shirt,blue,striped,casual,summer,shirt,top,blue,casual,18
+5492,/content/fpi/images/5492.jpg,Mr.Men Men's Cool Indigo T-shirt,top,t-shirt,blue,,casual,summer,t-shirt,top,blue,casual,18
+10826,/content/fpi/images/10826.jpg,Wrangler Men White Polo Tshirts,top,polo,white,,casual,fall,polo,top,white,casual,18
+52529,/content/fpi/images/52529.jpg,Pepe Jeans Men Grey 3/4 Length Pants,bottom,shorts,grey,,casual,summer,shorts,bottom,grey,casual,18
+26148,/content/fpi/images/26148.jpg,John Miller Men Brown Trousers,bottom,trousers,brown,,formal,summer,trousers,bottom,grey,formal,18
+16512,/content/fpi/images/16512.jpg,Locomotive Men Washed Blue Jeans,bottom,jeans,blue,,casual,fall,jeans,bottom,blue,casual,18
+9166,/content/fpi/images/9166.jpg,Locomotive Men Rafe Blue Jeans,bottom,jeans,blue,,casual,fall,jeans,bottom,blue,casual,18
+13779,/content/fpi/images/13779.jpg,Belmonte Men Solid Cream Trousers,bottom,trousers,beige,solid,casual,fall,trousers,bottom,beige,formal,18
+4466,/content/fpi/images/4466.jpg,Puma Men's Vibrant Black White Shoe,shoes,sneakers,black,,sporty,summer,sneakers,shoes,black,sporty,18
+47189,/content/fpi/images/47189.jpg,Franco Leone Men Black Formal Shoes,shoes,formal shoes,black,,formal,summer,formal shoes,shoes,black,formal,18
+33655,/content/fpi/images/33655.jpg,Lotto Men Red Zeus Sandals,shoes,sandals,black,,casual,summer,sandals,shoes,other,casual,18
+56415,/content/fpi/images/56415.jpg,GAS Men Charcoal Jungle Sandals,shoes,sandals,grey,,casual,spring,sandals,shoes,grey,casual,18
+42133,/content/fpi/images/42133.jpg,Nike Men Dunk High Grey Shoes,shoes,sneakers,grey,,casual,summer,sneakers,shoes,white,casual,18
+19245,/content/fpi/images/19245.jpg,Puma Men Tech Graphic Hooded Jacket,outerwear,jacket,blue,printed,casual,fall,sweatshirt,top,navy,sporty,18
+19477,/content/fpi/images/19477.jpg,Quiksilver Men Casual Blue Jacket,outerwear,jacket,blue,,casual,summer,sweatshirt,top,blue,sporty,18
+49941,/content/fpi/images/49941.jpg,Hanes Men Red T-shirt,top,t-shirt,other,,casual,summer,t-shirt,top,other,casual,19
+3486,/content/fpi/images/3486.jpg,ADIDAS Men's Polo Chrome White T-shirt,top,polo,white,,sporty,fall,polo,top,white,sporty,19
+36605,/content/fpi/images/36605.jpg,Provogue Men Island Black Shirt,top,shirt,black,,casual,summer,shirt,top,black,casual,19
+10482,/content/fpi/images/10482.jpg,Flying Machine Men Ydc Blue Shirts,top,shirt,blue,,casual,fall,shirt,top,blue,casual,19
+40040,/content/fpi/images/40040.jpg,ADIDAS Men Dark Grey Polo T-shirt,top,polo,grey,,casual,summer,polo,top,grey,sporty,19
+6758,/content/fpi/images/6758.jpg,Timberland Men's Linear Logo Red T-shirt,top,t-shirt,other,,casual,summer,t-shirt,top,other,sporty,19
+14651,/content/fpi/images/14651.jpg,Probase Men Punk Green Tshirts,top,t-shirt,other,,casual,fall,t-shirt,top,white,casual,19
+19702,/content/fpi/images/19702.jpg,United Colors Of Benetton Men Striped Blue Shirts,top,shirt,blue,striped,casual,fall,shirt,top,blue,casual,19
+14698,/content/fpi/images/14698.jpg,Basics Men Beige Trousers,bottom,trousers,beige,,casual,fall,trousers,bottom,beige,casual,19
+40085,/content/fpi/images/40085.jpg,ADIDAS Men White Chelsea Shorts,bottom,shorts,white,,casual,winter,shorts,bottom,white,sporty,19
+11348,/content/fpi/images/11348.jpg,Lee Men Navy Blue Powell Fit Jeans,bottom,jeans,navy,,casual,summer,jeans,bottom,black,casual,19
+14931,/content/fpi/images/14931.jpg,Status Quo Men Check Navy Blue Shorts,bottom,shorts,navy,checked,casual,fall,shorts,bottom,white,casual,19
+8955,/content/fpi/images/8955.jpg,Indigo Nation Men PV stretch Grey Trousers,bottom,trousers,grey,,formal,fall,trousers,bottom,grey,formal,19
+24709,/content/fpi/images/24709.jpg,Puma Men Gypsy II Olive Sandals,shoes,sandals,olive,,casual,summer,sandals,shoes,olive,casual,19
+10151,/content/fpi/images/10151.jpg,Rockport Men Drsp Slip On Black Formal Shoes,shoes,formal shoes,black,,formal,fall,formal shoes,shoes,black,formal,19
+46328,/content/fpi/images/46328.jpg,Reebok Men Grey Realflex Optimal Sports Shoes,shoes,sneakers,grey,,sporty,summer,sneakers,shoes,grey,sporty,19
+18480,/content/fpi/images/18480.jpg,Puma Men Super Elevate Black Casual Shoes,shoes,sneakers,black,,casual,fall,sneakers,shoes,black,sporty,19
+28319,/content/fpi/images/28319.jpg,RTV_LoadTest,shoes,sandals,brown,,,winter,sneakers,shoes,black,sporty,19
+51331,/content/fpi/images/51331.jpg,Wildcraft Men Black Rain Cheater'13,outerwear,jacket,black,,casual,summer,jacket,outerwear,black,sporty,19
+59129,/content/fpi/images/59129.jpg,Just Natural Men Black Jacket,outerwear,jacket,black,,casual,summer,jacket,outerwear,black,casual,19
+20218,/content/fpi/images/20218.jpg,Wrangler Men Rib Charcoal Sweater,top,sweater,grey,,casual,fall,sweater,top,grey,casual,-1
+7690,/content/fpi/images/7690.jpg,Puma Men's Polo Purple T-shirt,top,polo,other,,sporty,fall,polo,top,other,sporty,-1
+20337,/content/fpi/images/20337.jpg,Nike Men Solid Red Sweatshirt,top,sweatshirt,other,solid,sporty,fall,sweatshirt,top,other,sporty,-1
+34422,/content/fpi/images/34422.jpg,Myntra Men Orange Lost Souls T-shirt,top,t-shirt,other,,casual,summer,t-shirt,top,other,casual,-1
+31620,/content/fpi/images/31620.jpg,Indigo Nation Men Grey Shirt,top,shirt,grey,,formal,summer,shirt,top,grey,formal,-1
+7278,/content/fpi/images/7278.jpg,Rolling Stone Men's North American Brown Melange T-shirt,top,t-shirt,brown,,casual,fall,t-shirt,top,other,casual,-1
+17201,/content/fpi/images/17201.jpg,U.S. Polo Assn. Men Stripes Navy Blue Sweater,top,sweater,navy,striped,casual,winter,polo,top,blue,casual,-1
+10371,/content/fpi/images/10371.jpg,United Colors of Benetton Men Printed Black Sweatshirt,top,sweatshirt,black,printed,casual,fall,sweatshirt,top,black,casual,-1
+48369,/content/fpi/images/48369.jpg,French Connection Men Blue & Black Check Shirt,top,shirt,black,checked,casual,summer,shirt,top,black,casual,-1
+7865,/content/fpi/images/7865.jpg,Proline Men Black Printed Polo T-shirt,top,polo,black,printed,casual,fall,polo,top,black,sporty,-1
+54949,/content/fpi/images/54949.jpg,Do u speak green Men Grey Sweatshirt,top,sweatshirt,grey,,casual,summer,sweatshirt,top,grey,casual,-1
+19960,/content/fpi/images/19960.jpg,United Colors of Benetton Men Solid Green Sweater,top,sweater,other,solid,casual,fall,sweater,top,other,casual,-1
+27574,/content/fpi/images/27574.jpg,Scullers Men Printed Blue T-Shirt,top,t-shirt,blue,printed,casual,summer,t-shirt,top,blue,casual,-1
+2153,/content/fpi/images/2153.jpg,Basics Men Blue & Yellow Polo T-shirt,top,polo,navy,,casual,spring,polo,top,other,casual,-1
+14050,/content/fpi/images/14050.jpg,Flying Machine Men Check Blue Shirts,top,shirt,blue,checked,casual,fall,shirt,top,blue,casual,-1
+14684,/content/fpi/images/14684.jpg,Basics Men Black Striped Polo T-shirt,top,polo,black,striped,casual,fall,polo,top,black,casual,-1
+19475,/content/fpi/images/19475.jpg,Quiksilver Men Navy Blue Nautical Sweatshirt,top,sweatshirt,navy,,casual,summer,sweatshirt,top,blue,casual,-1
+6320,/content/fpi/images/6320.jpg,UCB Men Small Checks Yellow Shirt,top,shirt,grey,checked,casual,summer,shirt,top,other,casual,-1
+17627,/content/fpi/images/17627.jpg,ADIDAS Men Printed Blue Jersey,top,t-shirt,blue,printed,sporty,fall,t-shirt,top,blue,sporty,-1
+22627,/content/fpi/images/22627.jpg,Nike Men White Sweater,top,sweater,white,,sporty,fall,t-shirt,top,white,sporty,-1
+19525,/content/fpi/images/19525.jpg,United Colors of Benetton Men Check Grey Sweater,top,sweater,grey,checked,casual,fall,sweater,top,grey,casual,-1
+39345,/content/fpi/images/39345.jpg,Mr. Men Blue T-shirt,top,t-shirt,blue,,casual,fall,t-shirt,top,blue,casual,-1
+54913,/content/fpi/images/54913.jpg,Do u speak green Men Printed Beige Sweatshirt,top,sweatshirt,beige,printed,casual,summer,sweatshirt,top,other,casual,-1
+7470,/content/fpi/images/7470.jpg,Proline Men Charcoal Grey Polo T-shirt,top,polo,grey,,casual,summer,polo,top,grey,sporty,-1
+39801,/content/fpi/images/39801.jpg,Peter England Men Blue Shirt,top,shirt,blue,,formal,spring,shirt,top,blue,formal,-1
+7020,/content/fpi/images/7020.jpg,Classic Polo Men's Combo Pack of 2 Black And White T-shirt,top,polo,black,,casual,summer,polo,top,black,casual,-1
+11172,/content/fpi/images/11172.jpg,Scullers Men Stripes Red Sweaters,top,sweater,other,striped,casual,fall,sweater,top,other,casual,-1
+21405,/content/fpi/images/21405.jpg,Locomotive Men Printed Grey T-shirt,top,t-shirt,grey,printed,casual,fall,t-shirt,top,white,casual,-1
+8865,/content/fpi/images/8865.jpg,Mark Taylor Men Purple Striped Shirt,top,shirt,other,striped,casual,fall,shirt,top,other,formal,-1
+13102,/content/fpi/images/13102.jpg,ADIDAS Men Sf Striped Hood White Sweatshirts,top,sweatshirt,white,striped,casual,fall,sweatshirt,top,white,sporty,-1
+7442,/content/fpi/images/7442.jpg,Proline Men Purple Polo T-shirt,top,polo,other,,casual,summer,polo,top,other,casual,-1
+26796,/content/fpi/images/26796.jpg,Arrow Men Blue Striped Shirt,top,shirt,blue,striped,formal,summer,shirt,top,blue,formal,-1
+19549,/content/fpi/images/19549.jpg,United Colors of Benetton Men Solid Grey Sweatshirt,top,sweatshirt,grey,solid,casual,fall,sweatshirt,top,grey,casual,-1
+19537,/content/fpi/images/19537.jpg,United Colors of Benetton Men Stripes Blue Sweater,top,sweater,blue,striped,casual,summer,sweater,top,blue,sporty,-1
+7353,/content/fpi/images/7353.jpg,Tantra Men's Moustaches Grey T-shirt,top,t-shirt,grey,,casual,fall,t-shirt,top,grey,casual,-1
+24610,/content/fpi/images/24610.jpg,Spykar Men White Shirt,top,shirt,white,,casual,fall,polo,top,white,casual,-1
+23139,/content/fpi/images/23139.jpg,Quechua Men Fleece Olive Sweatshirt,top,sweatshirt,olive,,casual,fall,sweater,top,grey,casual,-1
+33077,/content/fpi/images/33077.jpg,U.S.Polo Assn. Men White Polo T-shirt,top,polo,white,,casual,summer,polo,top,white,casual,-1
+19821,/content/fpi/images/19821.jpg,U.S. Polo Assn. Men Solid Off White Sweater,top,sweater,white,solid,casual,winter,sweater,top,beige,casual,-1
+36164,/content/fpi/images/36164.jpg,Status Quo Men Grey T-shirt,top,t-shirt,grey,,casual,summer,t-shirt,top,grey,casual,-1
+21123,/content/fpi/images/21123.jpg,s.Oliver Men Check Purple Sweater,top,sweater,other,checked,casual,fall,sweater,top,other,casual,-1
+9971,/content/fpi/images/9971.jpg,Nike Men As Squad Ft C Blue Sweatshirts,top,sweatshirt,blue,,sporty,fall,sweatshirt,top,blue,sporty,-1
+37097,/content/fpi/images/37097.jpg,Wills Lifestyle Men Multi Coloured Polo T-shirt,top,polo,other,,casual,summer,polo,top,other,casual,-1
+18917,/content/fpi/images/18917.jpg,Levis Men Work Western Blue Shirt,top,shirt,blue,,casual,fall,shirt,top,blue,casual,-1
+7069,/content/fpi/images/7069.jpg,Timberland Men's Wild Cats Cycle Grey T-shirt,top,t-shirt,grey,,casual,summer,t-shirt,top,grey,casual,-1
+11078,/content/fpi/images/11078.jpg,Scullers Men Stripes Grey Sweaters,top,sweater,grey,striped,casual,fall,sweater,top,grey,sporty,-1
+14112,/content/fpi/images/14112.jpg,Flying Machine Men Printed Green Sweatshirts,top,sweatshirt,other,printed,casual,fall,sweatshirt,top,other,casual,-1
+57834,/content/fpi/images/57834.jpg,United Colors of Benetton Men Grey Melange T-shirt,top,t-shirt,grey,,casual,summer,polo,top,grey,casual,-1
+9543,/content/fpi/images/9543.jpg,Nike Men Red Polo Tshirts,top,polo,other,,sporty,fall,polo,top,other,sporty,-1
+20028,/content/fpi/images/20028.jpg,United Colors of Benetton Men Solid Grey Shirt,top,shirt,grey,solid,casual,fall,shirt,top,grey,formal,-1
+16691,/content/fpi/images/16691.jpg,Fila Men Blanc Red Sweater,top,sweater,other,,casual,fall,sweater,top,other,casual,-1
+17909,/content/fpi/images/17909.jpg,Nike Men Sptcas Black Sweatshirt,top,sweatshirt,black,,casual,fall,sweatshirt,top,black,casual,-1
+18322,/content/fpi/images/18322.jpg,Wills Lifestyle Men Check Grey Shirt,top,shirt,grey,checked,casual,fall,shirt,top,grey,casual,-1
+5089,/content/fpi/images/5089.jpg,Wrangler Men's Dip Dyed Polo Purple T-shirt,top,polo,other,,casual,summer,polo,top,other,casual,-1
+7521,/content/fpi/images/7521.jpg,Nike Men's As Challen Black T-shirt,top,t-shirt,black,,sporty,summer,t-shirt,top,black,sporty,-1
+13437,/content/fpi/images/13437.jpg,United Colors of Benetton Men Stripes Grey Polo T-shirts,top,polo,grey,striped,casual,summer,polo,top,blue,casual,-1
+1895,/content/fpi/images/1895.jpg,FIFA Men Full Sleeves Hoody Sweatshirt,top,sweatshirt,black,,casual,winter,sweatshirt,top,black,sporty,-1
+6633,/content/fpi/images/6633.jpg,UCB Men Ben Logo Chest Black Shirt,top,shirt,black,,casual,summer,shirt,top,black,casual,-1
+13786,/content/fpi/images/13786.jpg,Proline Grey Sweater with Knitted Stripes,top,sweater,grey,striped,casual,fall,sweater,top,grey,casual,-1
+13469,/content/fpi/images/13469.jpg,United Colors of Benetton Men Printed Pink Tops,top,t-shirt,other,printed,casual,fall,t-shirt,top,other,casual,-1
+16208,/content/fpi/images/16208.jpg,Puma Men Cheveron Wording Black SweatShirt,top,sweatshirt,black,,casual,fall,sweatshirt,top,black,casual,-1
+37733,/content/fpi/images/37733.jpg,John Players Men Check Grey Shirt,top,shirt,grey,checked,casual,summer,shirt,top,blue,casual,-1
+19518,/content/fpi/images/19518.jpg,United Colors of Benetton Men Stripes Blue Sweater,top,sweater,blue,striped,casual,fall,sweatshirt,top,blue,casual,-1
+10447,/content/fpi/images/10447.jpg,Flying Machine Men Yellow Polo Tshirts,top,polo,other,,casual,fall,polo,top,other,casual,-1
+5094,/content/fpi/images/5094.jpg,Wrangler Men's Reverse Print Brown T-shirt,top,t-shirt,brown,printed,casual,summer,t-shirt,top,other,casual,-1
+7815,/content/fpi/images/7815.jpg,Proline Men Black Striped Polo T-shirt,top,polo,black,striped,casual,fall,polo,top,black,casual,-1
+13244,/content/fpi/images/13244.jpg,Palm Tree Kids Boys Solid Black Shorts,bottom,shorts,black,solid,casual,fall,shorts,bottom,black,casual,-1
+51470,/content/fpi/images/51470.jpg,Denizen Men Black Jeans,bottom,jeans,black,,casual,summer,jeans,bottom,black,casual,-1
+15132,/content/fpi/images/15132.jpg,Arrow  Men Solid Black Trousers,bottom,trousers,black,solid,casual,fall,trousers,bottom,black,formal,-1
+33495,/content/fpi/images/33495.jpg,Doodle Kids Boy Striped Blue Shorts,bottom,shorts,blue,striped,casual,summer,shorts,bottom,grey,casual,-1
+21599,/content/fpi/images/21599.jpg,Indigo Nation Men Solid Black Trousers,bottom,trousers,black,solid,formal,summer,trousers,bottom,black,formal,-1
+52548,/content/fpi/images/52548.jpg,Pepe Jeans Men Blue Jeans,bottom,jeans,blue,,casual,summer,jeans,bottom,blue,casual,-1
+11280,/content/fpi/images/11280.jpg,Wrangler Men Black Texas Jeans,bottom,jeans,black,,casual,fall,trousers,bottom,black,casual,-1
+39795,/content/fpi/images/39795.jpg,Peter England Men Black Formal Trousers,bottom,trousers,black,,formal,summer,trousers,bottom,grey,formal,-1
+15613,/content/fpi/images/15613.jpg,Nike Men Runng Black Shorts,bottom,shorts,black,,sporty,fall,shorts,bottom,black,sporty,-1
+16622,/content/fpi/images/16622.jpg,Probase Men Solid Khaki Trouser,bottom,trousers,beige,solid,casual,fall,trousers,bottom,brown,casual,-1
+13298,/content/fpi/images/13298.jpg,Gini and Jony Men Solid White Shorts,bottom,shorts,white,solid,casual,fall,shorts,bottom,white,casual,-1
+11354,/content/fpi/images/11354.jpg,Lee Men Mickey Blue Powell Fit Jeans,bottom,jeans,blue,,casual,spring,jeans,bottom,blue,casual,-1
+27623,/content/fpi/images/27623.jpg,Scullers Men Beige Shorts,bottom,shorts,beige,,casual,summer,shorts,bottom,beige,casual,-1
+11264,/content/fpi/images/11264.jpg,Indigo Nation Men TR Yarn Dyed Grey Trousers,bottom,trousers,grey,,casual,fall,trousers,bottom,grey,casual,-1
+44581,/content/fpi/images/44581.jpg,Lee Rinse Navy Blue Slim Fit Jeans,bottom,jeans,navy,,casual,summer,jeans,bottom,navy,casual,-1
+16515,/content/fpi/images/16515.jpg,Locomotive Men Washed Blue Jeans,bottom,jeans,blue,,casual,fall,jeans,bottom,blue,casual,-1
+16057,/content/fpi/images/16057.jpg,Highlander Men Solid Brown Trouser,bottom,trousers,brown,solid,casual,fall,trousers,bottom,brown,casual,-1
+7879,/content/fpi/images/7879.jpg,Proline Men Grey Comfort Fit Sports Shorts,bottom,shorts,grey,,sporty,fall,shorts,bottom,grey,sporty,-1
+31430,/content/fpi/images/31430.jpg,HIghlander Men Grey Trousers,bottom,trousers,grey,,casual,summer,trousers,bottom,grey,casual,-1
+7029,/content/fpi/images/7029.jpg,s.Oliver Men's Blue Black Stripes White Short,bottom,shorts,white,striped,casual,summer,shorts,bottom,navy,casual,-1
+22786,/content/fpi/images/22786.jpg,Deni Yo Men Washed Blue Jeans,bottom,jeans,blue,,casual,fall,jeans,bottom,blue,casual,-1
+26312,/content/fpi/images/26312.jpg,Proline Navy Shorts,bottom,shorts,navy,,sporty,summer,shorts,bottom,navy,sporty,-1
+9892,/content/fpi/images/9892.jpg,Indian Terrain Men Laffer Off-White Trousers,bottom,trousers,white,,formal,fall,trousers,bottom,white,casual,-1
+9176,/content/fpi/images/9176.jpg,Locomotive Men Barney Grey Jeans,bottom,jeans,grey,,casual,fall,jeans,bottom,grey,casual,-1
+7878,/content/fpi/images/7878.jpg,Proline Men Grey Comfort Fit Sports Shorts,bottom,shorts,grey,,sporty,fall,shorts,bottom,white,sporty,-1
+44289,/content/fpi/images/44289.jpg,Indian Terrain Men Beige Trousers,bottom,trousers,beige,,formal,summer,trousers,bottom,beige,formal,-1
+46908,/content/fpi/images/46908.jpg,Peter England Men White Jeans,bottom,jeans,white,,casual,summer,jeans,bottom,white,casual,-1
+44924,/content/fpi/images/44924.jpg,Jack & Jones Men Blue Jeans,bottom,jeans,blue,,casual,summer,jeans,bottom,blue,casual,-1
+53776,/content/fpi/images/53776.jpg,Puma Men Green Shorts,bottom,shorts,other,,casual,summer,shorts,bottom,other,sporty,-1
+29405,/content/fpi/images/29405.jpg,Genesis Men Charcoal Trousers,bottom,trousers,grey,,formal,summer,trousers,bottom,grey,formal,-1
+13528,/content/fpi/images/13528.jpg,Probase Navy Blue Printed Trousers,bottom,trousers,navy,printed,casual,fall,jeans,bottom,blue,casual,-1
+22797,/content/fpi/images/22797.jpg,Manchester United Men Grey Shorts,bottom,shorts,grey,,casual,fall,shorts,bottom,grey,sporty,-1
+43489,/content/fpi/images/43489.jpg,French Connection Men Black Jeans,bottom,jeans,black,,casual,summer,trousers,bottom,navy,casual,-1
+11344,/content/fpi/images/11344.jpg,Lee Men Blue Chicago Fit Jeans,bottom,jeans,blue,,casual,summer,jeans,bottom,navy,casual,-1
+9342,/content/fpi/images/9342.jpg,Puma Men Pants Navy Blue Shorts,bottom,shorts,navy,,casual,fall,shorts,bottom,blue,casual,-1
+8904,/content/fpi/images/8904.jpg,Indigo Nation Men ID Solid White Trousers,bottom,trousers,white,solid,formal,fall,trousers,bottom,beige,sporty,-1
+14934,/content/fpi/images/14934.jpg,Status Quo Men Check Red Shorts,bottom,shorts,other,checked,casual,fall,shorts,bottom,other,sporty,-1
+15683,/content/fpi/images/15683.jpg,Highlander Men Classic Chinos Khaki Trousers,bottom,trousers,beige,,casual,fall,trousers,bottom,beige,casual,-1
+9169,/content/fpi/images/9169.jpg,Locomotive Men Ian Blue Jeans,bottom,jeans,blue,,casual,fall,jeans,bottom,blue,casual,-1
+42251,/content/fpi/images/42251.jpg,John Players Men Grey Trousers,bottom,trousers,grey,,casual,summer,trousers,bottom,beige,formal,-1
+44580,/content/fpi/images/44580.jpg,Lee Men Black Jet Jeans,bottom,jeans,black,,casual,summer,trousers,bottom,black,casual,-1
+44906,/content/fpi/images/44906.jpg,Puma Men White 3/4 Length Pants,bottom,shorts,white,,casual,summer,trousers,bottom,white,casual,-1
+48387,/content/fpi/images/48387.jpg,French Connection Men Blue Jeans,bottom,jeans,blue,,casual,summer,jeans,bottom,blue,casual,-1
+51381,/content/fpi/images/51381.jpg,Myntra Men Navy Blue Shorts,bottom,shorts,navy,,casual,summer,shorts,bottom,navy,sporty,-1
+16621,/content/fpi/images/16621.jpg,Probase Men Solid Olive Trouser,bottom,trousers,olive,solid,casual,fall,trousers,bottom,grey,casual,-1
+41349,/content/fpi/images/41349.jpg,Wrangler Men Blue Skanders Jeans,bottom,jeans,blue,,casual,spring,jeans,bottom,blue,casual,-1
+12675,/content/fpi/images/12675.jpg,Probase Men Printed Green Trousers,bottom,trousers,other,printed,casual,fall,trousers,bottom,other,casual,-1
+25030,/content/fpi/images/25030.jpg,Nike Men Speed Fly Navy Blue Shorts,bottom,shorts,navy,,sporty,fall,shorts,bottom,navy,sporty,-1
+28143,/content/fpi/images/28143.jpg,Jockey 24 x 7 Men Navy Blue Knit Sport Shorts 9426,bottom,shorts,navy,,casual,fall,shorts,bottom,navy,sporty,-1
+44932,/content/fpi/images/44932.jpg,Jack & Jones Men Blue Jeans,bottom,jeans,blue,,casual,summer,jeans,bottom,blue,casual,-1
+31558,/content/fpi/images/31558.jpg,Mark Taylor Men Striped Navy Blue Trousers,bottom,trousers,navy,striped,formal,summer,trousers,bottom,grey,formal,-1
+46906,/content/fpi/images/46906.jpg,Peter England Men Blue Jeans,bottom,jeans,blue,,casual,summer,jeans,bottom,blue,casual,-1
+22409,/content/fpi/images/22409.jpg,Mark Taylor Men Solid Navy Blue Trouser,bottom,trousers,navy,solid,casual,fall,trousers,bottom,navy,casual,-1
+28611,/content/fpi/images/28611.jpg,Nike Men Fly Black Shorts,bottom,shorts,black,,sporty,summer,shorts,bottom,black,sporty,-1
+16609,/content/fpi/images/16609.jpg,Genesis Men Stripes Grey Trouser,bottom,trousers,grey,striped,formal,fall,trousers,bottom,grey,formal,-1
+28544,/content/fpi/images/28544.jpg,Nike Men Grey Shorts,bottom,shorts,grey,,casual,summer,shorts,bottom,grey,casual,-1
+48066,/content/fpi/images/48066.jpg,French Connection Men Black Jeans,bottom,jeans,black,,casual,summer,jeans,bottom,black,casual,-1
+15680,/content/fpi/images/15680.jpg,Highlander Men Classic Chinos Beige Trousers,bottom,trousers,beige,,casual,fall,trousers,bottom,beige,casual,-1
+2191,/content/fpi/images/2191.jpg,ADIDAS Men Chelsea Lead Short,bottom,shorts,blue,,sporty,fall,shorts,bottom,grey,sporty,-1
+31352,/content/fpi/images/31352.jpg,Locomotive Men Navy Blue Jeans,bottom,jeans,navy,,casual,summer,jeans,bottom,navy,casual,-1
+20913,/content/fpi/images/20913.jpg,Deni Yo Men Washed Blue Jeans,bottom,jeans,blue,,casual,fall,jeans,bottom,blue,casual,-1
+54225,/content/fpi/images/54225.jpg,Highlander Men Khaki Chinos,bottom,trousers,beige,,casual,summer,trousers,bottom,beige,casual,-1
+32419,/content/fpi/images/32419.jpg,ADIDAS Men Grey Shorts,bottom,shorts,grey,,sporty,summer,shorts,bottom,grey,sporty,-1
+16382,/content/fpi/images/16382.jpg,Peter England Men Solid Grey Trouser,bottom,trousers,grey,solid,formal,fall,trousers,bottom,grey,formal,-1
+26251,/content/fpi/images/26251.jpg,Proline Grey Melange Shorts,bottom,shorts,grey,,sporty,summer,shorts,bottom,grey,casual,-1
+42265,/content/fpi/images/42265.jpg,John Players Men Blue Jeans,bottom,jeans,blue,,casual,summer,jeans,bottom,blue,casual,-1
+4184,/content/fpi/images/4184.jpg,Rockport Men D2N Desert Boot Dark Brown Shoe,shoes,boots,brown,,casual,summer,formal shoes,shoes,brown,formal,-1
+37956,/content/fpi/images/37956.jpg,Clarks Men Black Leather Loafers,shoes,loafers,black,,casual,summer,loafers,shoes,black,formal,-1
+10153,/content/fpi/images/10153.jpg,Rockport Men Drsp SLip On Brown Formal Shoes,shoes,formal shoes,brown,,formal,fall,formal shoes,shoes,brown,formal,-1
+4286,/content/fpi/images/4286.jpg,Rockport Men Cashaw Grey Shoe,shoes,sneakers,grey,,casual,summer,sneakers,shoes,grey,casual,-1
+15396,/content/fpi/images/15396.jpg,Fila Men Ronin White Slippers,shoes,sandals,white,,casual,fall,sandals,shoes,white,casual,-1
+10302,/content/fpi/images/10302.jpg,Clarks Men Leather Brown Formal Shoes,shoes,formal shoes,brown,,formal,spring,formal shoes,shoes,brown,formal,-1
+37957,/content/fpi/images/37957.jpg,Clarks Men Brown Leather Loafers,shoes,loafers,brown,,casual,fall,loafers,shoes,brown,formal,-1
+10161,/content/fpi/images/10161.jpg,Puma Men Cabana Racer White Sports Shoes,shoes,sneakers,white,,sporty,fall,sneakers,shoes,white,sporty,-1
+33763,/content/fpi/images/33763.jpg,ADIDAS Neo Men Ez Desert Boot Olive Shoes,shoes,boots,olive,,casual,summer,sneakers,shoes,olive,casual,-1
+22249,/content/fpi/images/22249.jpg,ID Men Blue Casual Sandals,shoes,sandals,blue,,casual,fall,sandals,shoes,blue,casual,-1
+22730,/content/fpi/images/22730.jpg,Nike Men Air Max Conquer ACG Black Sports Boot,shoes,boots,black,,sporty,fall,boots,shoes,black,sporty,-1
+33704,/content/fpi/images/33704.jpg,Cobblerz Men Black Semiformal Shoes,shoes,formal shoes,black,,casual,winter,formal shoes,shoes,black,formal,-1
+43004,/content/fpi/images/43004.jpg,Nike Men Black and Green Sandals,shoes,sandals,black,,casual,fall,sandals,shoes,black,casual,-1
+53731,/content/fpi/images/53731.jpg,Puma Men White & Black Contest Lo Casual Shoes,shoes,sneakers,white,,casual,fall,sneakers,shoes,white,sporty,-1
+35684,/content/fpi/images/35684.jpg,U.S. Polo Assn. Men Casual White Casual Shoes,shoes,sneakers,white,,casual,summer,sneakers,shoes,white,casual,-1
+39281,/content/fpi/images/39281.jpg,Red Chief Men Black Slippers,shoes,sandals,black,,casual,winter,sandals,shoes,black,casual,-1
+10281,/content/fpi/images/10281.jpg,Clarks Men Hang Spring Leather Black Formal Shoes,shoes,formal shoes,black,,formal,fall,formal shoes,shoes,black,formal,-1
+47196,/content/fpi/images/47196.jpg,Franco Leone Men Brown Sandals,shoes,sandals,brown,,casual,summer,sandals,shoes,brown,casual,-1
+13130,/content/fpi/images/13130.jpg,Provogue Men Brown Casual Shoes,shoes,sneakers,brown,,casual,fall,formal shoes,shoes,brown,formal,-1
+7326,/content/fpi/images/7326.jpg,Red Tape Men Dark Brown Formal Shoes,shoes,formal shoes,brown,,formal,winter,formal shoes,shoes,brown,formal,-1
+41833,/content/fpi/images/41833.jpg,Skechers Men Blue Shoes,shoes,sneakers,blue,,casual,fall,sneakers,shoes,navy,casual,-1
+22892,/content/fpi/images/22892.jpg,Woodland Men Brown Casual Sandals,shoes,sandals,brown,,casual,summer,sandals,shoes,brown,casual,-1
+7871,/content/fpi/images/7871.jpg,Provogue Men's Formal Black Shoe,shoes,formal shoes,black,,formal,summer,formal shoes,shoes,black,formal,-1
+29576,/content/fpi/images/29576.jpg,Vans Men Fontana White Shoes,shoes,sneakers,white,,casual,summer,sneakers,shoes,white,sporty,-1
+16151,/content/fpi/images/16151.jpg,Enroute Men Leather Brown Formal Shoes,shoes,formal shoes,brown,,formal,fall,formal shoes,shoes,brown,formal,-1
+24100,/content/fpi/images/24100.jpg,Red Tape Men Brown Casual Sandals,shoes,sandals,brown,,casual,summer,sandals,shoes,brown,casual,-1
+24480,/content/fpi/images/24480.jpg,Red Tape Men Black Formal Shoes,shoes,formal shoes,black,,formal,winter,formal shoes,shoes,black,formal,-1
+22247,/content/fpi/images/22247.jpg,ID Men Grey Casual Sandals,shoes,sandals,grey,,casual,fall,sandals,shoes,brown,casual,-1
+39266,/content/fpi/images/39266.jpg,Red Chief Men Black Casual Shoes,shoes,sneakers,black,,casual,winter,sneakers,shoes,black,formal,-1
+33340,/content/fpi/images/33340.jpg,Homme Men Black Semi Formal Shoes,shoes,formal shoes,black,,formal,summer,formal shoes,shoes,black,formal,-1
+22241,/content/fpi/images/22241.jpg,ID Men Black Casual Shoe,shoes,sneakers,black,,casual,summer,sneakers,shoes,black,casual,-1
+16971,/content/fpi/images/16971.jpg,Puma Men Navy Blue & Orange Comfort Sandals,shoes,sandals,navy,,casual,fall,sandals,shoes,black,casual,-1
+7223,/content/fpi/images/7223.jpg,Rockport Men's Schemerhorn Dark Brown Shoe,shoes,formal shoes,brown,,formal,fall,formal shoes,shoes,brown,formal,-1
+20691,/content/fpi/images/20691.jpg,Buckaroo Men Brown Vecino Shoes,shoes,sneakers,brown,,casual,winter,formal shoes,shoes,brown,formal,-1
+47221,/content/fpi/images/47221.jpg,Franco Leone Men Black Sandals,shoes,sandals,black,,casual,summer,sandals,shoes,black,casual,-1
+43874,/content/fpi/images/43874.jpg,Puma Men White Mid Ducati Shoes,shoes,sneakers,white,,casual,summer,sneakers,shoes,white,sporty,-1
+2370,/content/fpi/images/2370.jpg,Red Tape Men's Semi Black Formal Shoe,shoes,formal shoes,black,,formal,winter,formal shoes,shoes,black,formal,-1
+44530,/content/fpi/images/44530.jpg,Coolers Men Black Sandals,shoes,sandals,black,,casual,summer,sandals,shoes,black,casual,-1
+43357,/content/fpi/images/43357.jpg,Reebok Men Black Ultimate Vibe Sports Shoes,shoes,sneakers,black,,sporty,summer,sneakers,shoes,black,sporty,-1
+39825,/content/fpi/images/39825.jpg,Red Tape Men Brown Sandals,shoes,sandals,brown,,casual,summer,sandals,shoes,brown,casual,-1
+47212,/content/fpi/images/47212.jpg,Franco Leone Men Brown Formal Shoes,shoes,formal shoes,brown,,formal,summer,formal shoes,shoes,brown,formal,-1
+33337,/content/fpi/images/33337.jpg,Homme Men Black Formal Shoes,shoes,formal shoes,black,,formal,summer,formal shoes,shoes,black,formal,-1
+28324,/content/fpi/images/28324.jpg,Red Tape Men Casual Black Sandals,shoes,sandals,black,,casual,winter,sandals,shoes,black,casual,-1
+5687,/content/fpi/images/5687.jpg,Skechers Men's Traffics Brown Shoe,shoes,sneakers,brown,,casual,winter,sneakers,shoes,brown,casual,-1
+7406,/content/fpi/images/7406.jpg,Red Tape Men Black Formal Shoe,shoes,formal shoes,black,,formal,winter,formal shoes,shoes,black,formal,-1
+29570,/content/fpi/images/29570.jpg,Vans Men Classic Slip-On Purple & Black Shoes,shoes,sneakers,other,,casual,summer,sneakers,shoes,other,casual,-1
+10283,/content/fpi/images/10283.jpg,Clarks Men Unstructured Leather Black Sandals,shoes,sandals,black,,casual,fall,sandals,shoes,brown,casual,-1
+23248,/content/fpi/images/23248.jpg,Arrow Men Formal Brown Shoe,shoes,formal shoes,brown,,formal,fall,formal shoes,shoes,brown,formal,-1
+43925,/content/fpi/images/43925.jpg,Puma Men Black Graphic Shoes,shoes,sneakers,black,printed,casual,summer,sneakers,shoes,white,casual,-1
+44511,/content/fpi/images/44511.jpg,Coolers Men Black Sandals,shoes,sandals,black,,casual,summer,sandals,shoes,black,casual,-1
+7234,/content/fpi/images/7234.jpg,Rockport Men's Abraim Cordovan Shoe,shoes,formal shoes,brown,,formal,fall,formal shoes,shoes,brown,formal,-1
+2222,/content/fpi/images/2222.jpg,Puma Men Black Sandal,shoes,sandals,black,,casual,fall,sandals,shoes,black,casual,-1
+6619,/content/fpi/images/6619.jpg,ADIDAS Men's Boris White Shoe,shoes,sneakers,white,,sporty,summer,sneakers,shoes,white,sporty,-1
+23925,/content/fpi/images/23925.jpg,Lotto Men Black Chamonix Sports Shoes,shoes,sneakers,black,,sporty,summer,sneakers,shoes,black,sporty,-1
+11908,/content/fpi/images/11908.jpg,Franco Leone Men Casual Brown Sandals,shoes,sandals,brown,,formal,summer,sandals,shoes,brown,casual,-1
+7243,/content/fpi/images/7243.jpg,Rockport Men's Alfrew Brown Shoe,shoes,formal shoes,brown,,formal,fall,formal shoes,shoes,brown,formal,-1
+25491,/content/fpi/images/25491.jpg,Nike Men Air Embark Grey Sandals,shoes,sandals,grey,,casual,summer,sandals,shoes,grey,casual,-1
+59176,/content/fpi/images/59176.jpg,Gliders Men Olive Shoes,shoes,sneakers,olive,,casual,fall,sneakers,shoes,olive,casual,-1
+47206,/content/fpi/images/47206.jpg,Franco Leone Men Black Shoes,shoes,formal shoes,black,,formal,summer,formal shoes,shoes,black,formal,-1
+12509,/content/fpi/images/12509.jpg,Red Tape Men Casual Brown Casual Shoes,shoes,sneakers,brown,,casual,winter,sneakers,shoes,brown,casual,-1
+50728,/content/fpi/images/50728.jpg,Red Chief Men Black Sandals,shoes,sandals,black,,casual,winter,sandals,shoes,black,casual,-1
+12862,/content/fpi/images/12862.jpg,Lee Cooper Men Formal Black Shoes,shoes,formal shoes,black,,formal,fall,formal shoes,shoes,black,formal,-1
+12476,/content/fpi/images/12476.jpg,Clarks Men Leather Black Sandals,shoes,sandals,black,,casual,fall,sandals,shoes,black,casual,-1
+36462,/content/fpi/images/36462.jpg,Spinn Men White & Navy Track Runner Sports Shoes,shoes,sneakers,white,,sporty,spring,sneakers,shoes,white,sporty,-1
+10285,/content/fpi/images/10285.jpg,Clarks Men Goya Rates Leather Black Formal Shoes,shoes,formal shoes,black,,formal,fall,formal shoes,shoes,black,formal,-1
+11872,/content/fpi/images/11872.jpg,Franco Leone Men Formal Black Formal Shoes,shoes,formal shoes,black,,formal,summer,formal shoes,shoes,black,formal,-1

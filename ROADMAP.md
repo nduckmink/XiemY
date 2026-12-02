@@ -4,7 +4,7 @@ Lộ trình nghiên cứu của XiemY. Mỗi mốc có ô đánh dấu: `[x]` l�
 
 **Trạng thái:** ✅ xong · 🔄 đang làm · ⏳ chưa bắt đầu · ⏸️ tạm hoãn
 
-**Cập nhật lần cuối:** 2026-12-02 (EXP-006: notebook thử tủ đồ nam mẫu)
+**Cập nhật lần cuối:** 2026-12-02 (EXP-006 có kết quả)
 
 ---
 
@@ -132,7 +132,8 @@ Trụ cột: Outfit engine. 🔄 Đang làm (EXP-004 xong, đạt đích; EXP-00
 - [x] Chạy notebook (Google Colab GPU)
 - [x] Ghi kết quả và kết luận vào EXP-004, chọn cách chấm "hợp nhau": `hybrid` + `pair-lr`
 - [x] Chấm điểm bộ đồ = hợp nhau + hợp gu, quy tắc hoàn cảnh chỉ để lọc, chọn từ tủ đồ mẫu ([EXP-005](docs/experiments/EXP-005-outfit-engine-v0.md)): bộ thật vào top 10 gấp 16 lần chọn bừa; w = 1 cho top 10 hợp gu nhóm 17% đầu mà vẫn hợp nhau nhóm 5% đầu
-- [ ] Thử trên tủ đồ nam mẫu từ ảnh sản phẩm thật, có onboarding quẹt thích/không thích ([EXP-006](docs/experiments/EXP-006-wardrobe-demo.md)): code và notebook Colab xong, chờ chạy
+- [x] Thử trên tủ đồ nam mẫu từ ảnh sản phẩm thật, có onboarding quẹt thích/không thích ([EXP-006](docs/experiments/EXP-006-wardrobe-demo.md)): đoán loại đồ 92% trên ảnh mới; 20 lần quẹt đưa top 10 từ hợp gu trung bình lên nhóm 24% đầu; bộ lọc còn lọt 15 đến 26% ở "nóng đi làm" và "tiệc tối"
+- [ ] Sửa bộ lọc (ngưỡng an toàn, thêm quy tắc) và đa dạng hóa top 3
 - [ ] Thử trên ảnh tủ đồ tự chụp của Minh
 
 ## Tạm hoãn
