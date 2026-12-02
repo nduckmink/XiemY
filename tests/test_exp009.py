@@ -42,3 +42,33 @@ def test_exp009_end_to_end(tmp_path):
     for f in ["summary.md", "runs.csv", "by_occasion.csv", "overall.csv", "meta.json",
               *res["files"]]:
         assert (out / f).exists(), f
+
+
+def test_exp009_with_learned_start(tmp_path, monkeypatch):
+    import json
+
+    from xiemy.experiments import exp008
+
+    monkeypatch.setattr(exp008, "MIN_POS_OUTFITS", 1)
+    root, meta = make_polyvore(tmp_path, n_per_split=(30, 12, 18))
+    items = load_items(meta)
+    img_root, ext = find_image_root(root, list(items["set_id"]))
+    items["image_path"] = [str(img_root / s / f"{i}.{ext}") for s, i in
+                           zip(items["set_id"], items["index"])]
+    words = ["office look", "gym day", "fall weekend", "untitled"]
+    titles = {sid: {"title": words[n % len(words)]}
+              for n, sid in enumerate(items["set_id"].unique())}
+    tdir = tmp_path / "titles"
+    tdir.mkdir()
+    (tdir / "polyvore_outfit_titles.json").write_text(json.dumps(titles))
+    heads = fake_heads()
+    e4 = tmp_path / "exp004"
+    exp004.run(items, e4, "fake", encoder_factory=lambda k, d: FakeEncoder(), heads=heads,
+               scorers=("cosine",))
+    res = exp009.run(e4, make_fpi(tmp_path, copies=40), heads, tmp_path / "out",
+                     encoder_factory=lambda k, d: FakeEncoder(), avoid_ids=["1"],
+                     n_wardrobes=2, pool_size=12, n_tune=40, titles_path=tdir)
+    methods = list(res["overall"].index)
+    assert "rules + 0 swipes (learned start)" in methods
+    occs = {o for o, m in res["by_occasion"].index if "learned start" in m}
+    assert occs and occs <= {"hot-office", "gym", "cool-weekend"}

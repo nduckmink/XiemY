@@ -28,7 +28,15 @@ import pandas as pd
 from xiemy.experiments.exp005 import _percentile, load_exp004, train_compat
 from xiemy.experiments.exp006 import SHOW, TOP_K, lookbook_image
 from xiemy.experiments.exp007 import SLOTS, _shared_items, prepare_fpi, tune_threshold
-from xiemy.experiments.exp008 import OCCASIONS, safety_scenario, zero_shot_scores
+from xiemy.experiments.exp008 import (
+    OCCASIONS,
+    _polyvore_rows,
+    find_outfit_titles,
+    load_titles,
+    safety_scenario,
+    train_occasion_models,
+    zero_shot_scores,
+)
 from xiemy.outfit.engine import SCENARIO_BY_KEY, diverse_top, outfit_mean, pair_matrix, rank_outfits
 from xiemy.outfit.feedback import context_vector, item_scores
 
@@ -159,7 +167,9 @@ def lookbook(sub, x, img, pred, probs, wardrobe, pool, scorer, priors, threshold
 def run(exp004_dir, fpi_root, heads: dict, out_dir, encoder_factory,
         model_key: str = "fashion-clip", device: str = "auto", exclude_ids=(), avoid_ids=(),
         n_wardrobes: int = 20, pool_size: int = 200, n_tune: int = 2000, batch_size: int = 32,
-        seed: int = 42) -> dict:
+        seed: int = 42, titles_path=None) -> dict:
+    """titles_path (EXP-011): also start from occasion directions learned from Polyvore outfit
+    titles (EXP-010) instead of the sentence, for the occasions that have a learned model."""
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.perf_counter()
@@ -181,6 +191,23 @@ def run(exp004_dir, fpi_root, heads: dict, out_dir, encoder_factory,
 
     ev = evaluate(sub, x, img, pred, probs, wardrobes, swipe_pool, scorer, priors, threshold,
                   seed)
+    learned_keys = []
+    tpath = find_outfit_titles(titles_path) if titles_path else None
+    if tpath is not None:
+        pv_img = np.load(Path(exp004_dir) / "emb_image.npy")[_polyvore_rows(exp004_dir, heads)]
+        models, _ = train_occasion_models(items, pv_img, load_titles(tpath), seed)
+        learned = priors.copy()
+        for k, o in enumerate(OCCASIONS):
+            if o.key in models:  # the model's direction in photo space is the starting point
+                learned[k] = models[o.key].coef_[0]
+                learned_keys.append(o.key)
+        print(f"Learned starting points for: {learned_keys}", flush=True)
+        ev2 = evaluate(sub, x, img, pred, probs, wardrobes, swipe_pool, scorer, learned,
+                       threshold, seed)
+        ev2 = ev2[ev2["method"] != "rules only"].copy()
+        ev2["method"] = ev2["method"].str.replace("swipes", "swipes (learned start)")
+        ev2 = ev2[ev2["occasion"].isin(learned_keys)]
+        ev = pd.concat([ev, ev2], ignore_index=True)
     metrics = ["n_outfits", "hidden_taste_pct", "shop_sports_share", "shop_formal_share",
                "compat_pct", "shared_items"]
     for c in metrics:
@@ -199,6 +226,7 @@ def run(exp004_dir, fpi_root, heads: dict, out_dir, encoder_factory,
             "noise": NOISE, "hidden_taste": HIDDEN, "n_wardrobes": len(wardrobes),
             "swipe_pool_items": len(swipe_pool), "occasions": len(OCCASIONS),
             "zero_shot_shape": zs_check, "lookbooks": files, "seed": seed,
+            "titles": str(tpath), "learned_start": learned_keys,
             "seconds": round(time.perf_counter() - t0, 1)}
     (out / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False, default=str))
     (out / "summary.md").write_text("\n".join([

@@ -35,6 +35,8 @@ def main() -> None:
     ap.add_argument("--exclude", default=HEAD_TRAINING)
     ap.add_argument("--avoid", default=EXP006_ITEMS)
     ap.add_argument("--out", default="outputs/exp009")
+    ap.add_argument("--titles", default=None,
+                    help="polyvore_outfit_titles.json or its folder: also try learned starts")
     ap.add_argument("--wardrobes", type=int, default=20)
     ap.add_argument("--device", default="auto")
     ap.add_argument("--seed", type=int, default=42)
@@ -43,7 +45,7 @@ def main() -> None:
     res = run(args.exp004_dir, args.fpi_dir, heads, args.out,
               encoder_factory=lambda k, d: load_encoder(k, d), device=args.device,
               exclude_ids=head_training_ids(args.exclude), avoid_ids=exp006_wardrobe_ids(args.avoid),
-              n_wardrobes=args.wardrobes, seed=args.seed)
+              n_wardrobes=args.wardrobes, seed=args.seed, titles_path=args.titles)
     for name in ("overall", "by_occasion"):
         print(f"\n{name}\n{res[name].to_string()}")
     print(f"Saved to {args.out}")

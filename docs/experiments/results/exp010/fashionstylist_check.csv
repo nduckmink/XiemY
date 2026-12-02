@@ -1,0 +1,4 @@
+stylist_label,occasion,outfits,others,zero_shot_auc,learned_auc
+Business,hot-office,0,300,,
+Social,formal-dinner,58,242,0.643,
+Sports,gym,10,290,0.613,0.828
