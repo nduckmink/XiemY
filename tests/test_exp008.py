@@ -49,7 +49,7 @@ def test_exp008_end_to_end(tmp_path, monkeypatch):
                      encoder_factory=lambda k, d: FakeEncoder(), titles_path=tfile.parent,
                      avoid_ids=["1"], n_wardrobes=2, pool_size=12, n_tune=40, n_random_users=1)
     assert "learned" in res["methods"]
-    assert "lookbook_needs.png" in res["files"] and "none" in res["needs"].index
+    assert "lookbook_needs.png" in res["files"]  # fake heads may leave no outfit to compare
     for f in ["summary.md", "runs.csv", "by_occasion.csv", "missing.csv", "polyvore_auc.csv",
               "needs.csv", "meta.json", *res["files"]]:
         assert (out / f).exists(), f
@@ -57,3 +57,26 @@ def test_exp008_end_to_end(tmp_path, monkeypatch):
                       encoder_factory=lambda k, d: FakeEncoder(), titles_path=None,
                       n_wardrobes=2, pool_size=12, n_tune=40, n_random_users=1)
     assert res2["methods"] == ["rules (EXP-007)", "zero-shot"]
+
+
+def test_evaluate_needs_runs_on_a_tiny_wardrobe():
+    import pandas as pd
+
+    from xiemy.experiments.exp004 import PairScorer
+
+    rng = np.random.default_rng(0)
+    groups = ["top", "top", "bottom", "bottom", "shoes", "shoes", "outerwear"]
+    cats = ["shirt", "t-shirt", "trousers", "shorts", "formal shoes", "sneakers", "jacket"]
+    sub = pd.DataFrame({"group": groups, "category": cats, "pattern": ["solid"] * 7,
+                        "style": ["formal", "sporty", "formal", "casual", "formal", "sporty",
+                                  "casual"],
+                        "color": ["white", "other", "navy", "beige", "black", "white", "olive"]})
+    pred = sub[["group", "category", "style", "color"]].copy()
+    x = rng.normal(size=(7, 8)).astype(np.float32)
+    cards = np.array([[0, 2, 4, -1], [1, 3, 5, -1]] * 6)
+    occ = rng.random((7, len(exp008.OCCASIONS)))
+    need = rng.random((7, len(exp008.NEEDS)))
+    nv = exp008.evaluate_needs(sub, x, pred, [np.arange(7)], cards, PairScorer("cosine"), occ,
+                               need)
+    assert set(nv["need"]) == {"none", *[n.key for n in exp008.NEEDS]}
+    assert (nv.loc[nv["need"] == "none", "top3_changed"] == 0).all()

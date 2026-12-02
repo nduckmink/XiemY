@@ -506,8 +506,8 @@ def run(exp004_dir, fpi_root, heads: dict, out_dir, encoder_factory, titles_path
     if len(nv):
         by_need["expected"] = ["(baseline)" if k == "none" else
                                next(n.expect for n in NEEDS if n.key == k) for k in by_need.index]
-        nv.to_csv(out / "needs_runs.csv", index=False)
-        by_need.to_csv(out / "needs.csv")
+    nv.to_csv(out / "needs_runs.csv", index=False)
+    by_need.to_csv(out / "needs.csv")
     files.append(need_lookbook(sub, x, pred, wardrobes[0], cards, scorer, main_scores, zs_need,
                                out, seed))
 
