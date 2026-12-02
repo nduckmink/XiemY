@@ -49,29 +49,38 @@ def load_swipes(path: str | Path) -> list[Swipe]:
             if line.strip()]
 
 
+PRIOR_SWIPES = 5  # the occasion sentence counts as much as 5 swipes (fixed before EXP-009b)
+
+
 def context_vector(prior: np.ndarray, liked: np.ndarray, disliked: np.ndarray,
-                   prior_weight: float = 1.0) -> np.ndarray:
+                   n_swipes: int | None = None, prior_swipes: float = PRIOR_SWIPES) -> np.ndarray:
     """Occasion direction from the sentence prior plus liked / disliked item embeddings.
 
-    liked / disliked: (n, d) item embeddings (each item of each swiped outfit)."""
-    v = prior_weight * _unit(np.asarray(prior, float))
-    if len(liked):
-        v = v + _unit(np.mean([_unit(x) for x in liked], axis=0))
-    if len(disliked):
-        v = v - _unit(np.mean([_unit(x) for x in disliked], axis=0))
-    return _unit(v)
+    liked / disliked: (n, d) item embeddings (each item of each swiped outfit).
+    The swipe part is the direction from disliked to liked items, so the large component all
+    photos share cancels out (EXP-009: unit(mean liked) - unit(mean disliked) was too small to
+    move the prior). Its weight grows with the number of swipes: n / (n + prior_swipes).
+    """
+    p = _unit(np.asarray(prior, float))
+    if not len(liked) and not len(disliked):
+        return p
+    mean = lambda a: np.mean([_unit(x) for x in a], axis=0) if len(a) else 0.0
+    d = _unit(np.asarray(mean(liked) - mean(disliked), float))
+    n = (len(liked) + len(disliked)) / 3 if n_swipes is None else n_swipes  # ~3 items / outfit
+    a = n / (n + prior_swipes)
+    return _unit((1 - a) * p + a * d)
 
 
 def vectors_from_swipes(swipes: list[Swipe], emb_by_id: dict[str, np.ndarray],
                         priors: dict[str, np.ndarray], user: str | None = None,
-                        prior_weight: float = 1.0, by: str = "context") -> dict[str, np.ndarray]:
+                        prior_swipes: float = PRIOR_SWIPES, by: str = "context") -> dict[str, np.ndarray]:
     """One vector per occasion (by="context") or per need (by="need")."""
     out = {}
     for key, prior in priors.items():
         sel = [s for s in swipes if getattr(s, by) == key and (user is None or s.user == user)]
         like = [emb_by_id[i] for s in sel if s.liked for i in s.items if i in emb_by_id]
         dis = [emb_by_id[i] for s in sel if not s.liked for i in s.items if i in emb_by_id]
-        out[key] = context_vector(prior, np.array(like), np.array(dis), prior_weight)
+        out[key] = context_vector(prior, np.array(like), np.array(dis), len(sel), prior_swipes)
     return out
 
 

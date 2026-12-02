@@ -98,7 +98,7 @@ def evaluate(sub, x, img, pred, probs, wardrobes, pool, scorer, priors, threshol
                 if n == 0 and user > 0:
                     continue
                 lk, dk = simulate_swipes(cards, u, n, rng) if n else (np.zeros(0, int),) * 2
-                v = context_vector(priors[k], img[lk], img[dk])
+                v = context_vector(priors[k], img[lk], img[dk], n)
                 settings.append((f"rules + {n} swipes", item_scores(img, v), True))
                 if n == max(SWIPES):
                     settings.append((f"no rules + {n} swipes", item_scores(img, v), False))
@@ -143,7 +143,8 @@ def lookbook(sub, x, img, pred, probs, wardrobe, pool, scorer, priors, threshold
         cards = make_cards(sub, pool, o, rng)
         lk, dk = simulate_swipes(cards, u, max(SWIPES), rng)
         for label, v in (("0 lượt quẹt", context_vector(priors[k], img[:0], img[:0])),
-                         (f"{max(SWIPES)} lượt quẹt", context_vector(priors[k], img[lk], img[dk]))):
+                         (f"{max(SWIPES)} lượt quẹt", context_vector(priors[k], img[lk], img[dk],
+                                                                 max(SWIPES)))):
             r = rank_outfits(x[wardrobe], g, a, scorer, scenario=SCENARIO_BY_KEY[o.key], pm=pm,
                              probs=p, threshold=threshold, occasion=item_scores(img[wardrobe], v))
             div = diverse_top(r, SHOW)
