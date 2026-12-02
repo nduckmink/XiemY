@@ -178,12 +178,19 @@ def _z(v: np.ndarray) -> np.ndarray:
 def rank_outfits(x: np.ndarray, groups: np.ndarray, attrs: pd.DataFrame, scorer,
                  taste: np.ndarray | None = None, scenario: Scenario | None = None,
                  taste_weight: float = 1.0, pm: np.ndarray | None = None,
-                 probs: dict | None = None, threshold: float | None = None) -> pd.DataFrame:
-    """Candidate outfits from a wardrobe, best first, with their compat / taste / total."""
+                 probs: dict | None = None, threshold: float | None = None,
+                 occasion: np.ndarray | None = None, occasion_weight: float = 1.0,
+                 need: np.ndarray | None = None, need_weight: float = 1.0) -> pd.DataFrame:
+    """Candidate outfits from a wardrobe, best first, with their compat / taste / total.
+
+    occasion: optional per-item "fits this occasion" score (model output); the outfit's
+    occasion score is the mean over its items and is added like taste.
+    need: same for what the user wants to achieve ("look younger", "be comfortable").
+    """
     scenario = scenario or SCENARIO_BY_KEY["any"]
     allowed = scenario.item_allowed(attrs, probs, threshold)
     outfits = generate_outfits(groups, allowed, scenario.outerwear)
-    cols = ["top", "bottom", "shoes", "outerwear", "compat", "taste", "score"]
+    cols = ["top", "bottom", "shoes", "outerwear", "compat", "taste", "occasion", "score"]
     if len(outfits) == 0:
         return pd.DataFrame(columns=cols)
     pm = pair_matrix(scorer, x, groups) if pm is None else pm
@@ -193,7 +200,14 @@ def rank_outfits(x: np.ndarray, groups: np.ndarray, attrs: pd.DataFrame, scorer,
     if taste is not None:
         tv = outfit_mean(outfits, x @ taste)
         score = score + taste_weight * _z(tv)
-    df = pd.DataFrame(outfits, columns=cols[:4]).assign(compat=compat, taste=tv, score=score)
+    ov = np.zeros(len(outfits))
+    if occasion is not None:
+        ov = outfit_mean(outfits, np.asarray(occasion, float))
+        score = score + occasion_weight * _z(ov)
+    if need is not None:
+        score = score + need_weight * _z(outfit_mean(outfits, np.asarray(need, float)))
+    df = pd.DataFrame(outfits, columns=cols[:4]).assign(compat=compat, taste=tv, occasion=ov,
+                                                        score=score)
     return df.sort_values("score", ascending=False).reset_index(drop=True)
 
 
