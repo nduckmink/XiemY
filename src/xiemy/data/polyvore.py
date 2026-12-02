@@ -37,13 +37,17 @@ _GROUP_RULES = [  # checked in order on the lower-case category name without "Me
     ("full", r"dress|gown|jumpsuit|romper|suits$"),
 ]
 _WOMEN = re.compile(
-    r"dress|skirt|pumps|blouse|legging|earring|necklace|bracelet|clutch|handbag|shoulder bag|tote|"
-    r"lip|eye|mascara|makeup|nail|bra|bikini|tunic|camisole|booties|over-the-knee|hosiery|tights|"
-    r"hair acc|jumpsuit|romper|flats$|wedding|maternity|intimates|panties", re.IGNORECASE)
+    r"dress|skirt|pumps|heels?\b|heeled|blouse|legging|earring|necklace|bracelet|clutch|handbag|"
+    r"shoulder bag|tote|lip|eye|mascara|makeup|nail|bra\b|bras\b|sports bra|bikini|swimsuit|tunic|"
+    r"camisole|bootie|over-the-knee|hosiery|tights|hair acc|jumpsuit|romper|flats$|wedding|"
+    r"maternity|intimates|panties|bodie|bodysuit|kimono|platform|coverup", re.IGNORECASE)
+_MEN_NAME = re.compile(r"\bmen'?s\b|\bmens\b|\bfor men\b|\bmale\b", re.IGNORECASE)
+_WOMEN_NAME = re.compile(r"women|ladies|\bheels?\b|\bpumps?\b", re.IGNORECASE)
 
 
 def category_group(name: str) -> str | None:
     s = name.replace("Men's ", "").lower().strip()
+    s = s.removeprefix("male ")
     for group, pattern in _GROUP_RULES:
         if re.search(pattern, s):
             if group == "full" and "shoe" in s:
@@ -52,8 +56,44 @@ def category_group(name: str) -> str | None:
     return None
 
 
+def is_mens_item(category: str, name: str = "") -> bool:
+    """Men's Polyvore category ("Men's Shirts", or "male jeans" in relabelled copies),
+    or a product name that says men's and not women's."""
+    c = (category or "").strip()
+    if c.startswith("Men's") or c.lower().startswith("male "):
+        return True
+    n = name if isinstance(name, str) else ""
+    return bool(_MEN_NAME.search(n)) and not _WOMEN_NAME.search(n)
+
+
+def is_womens_item(category: str, name: str = "") -> bool:
+    c = (category or "").strip()
+    if c.startswith("Men's") or c.lower().startswith("male "):
+        return False
+    n = name if isinstance(name, str) else ""
+    return bool(_WOMEN.search(c)) or bool(_WOMEN_NAME.search(n))
+
+
 def is_womenswear_category(name: str) -> bool:
-    return not name.startswith("Men's") and bool(_WOMEN.search(name))
+    return is_womens_item(name)
+
+
+def outfit_flags(pairs) -> dict:
+    """pairs = [(category, name), ...] for every item of one outfit."""
+    pairs = list(pairs)
+    has_mens = any(is_mens_item(c, n) for c, n in pairs)
+    has_womens = any(is_womens_item(c, n) for c, n in pairs)
+    return {"has_mens": has_mens, "has_womens": has_womens, "menswear": has_mens or not has_womens}
+
+
+def relabel_menswear(items: pd.DataFrame) -> pd.DataFrame:
+    """Recompute outfit flags from the kept items (for results saved by an older version)."""
+    flags = {sid: outfit_flags(zip(g["category"].fillna(""), g["name"].fillna("")))
+             for sid, g in items.groupby("set_id")}
+    out = items.copy()
+    for col in ("has_mens", "has_womens", "menswear"):
+        out[col] = out["set_id"].map(lambda s, col=col: flags[s][col])
+    return out
 
 
 # ---------------------------------------------------------------------------------------------
@@ -140,8 +180,7 @@ def load_items(meta_dir: str | Path, splits=("train", "valid", "test"),
         for o in outfits:
             sid = str(o["set_id"])
             names = [cats.get(int(it["categoryid"]), "") for it in o["items"]]
-            has_mens = any(n.startswith("Men's") for n in names)
-            has_womens = any(is_womenswear_category(n) for n in names)
+            flags = outfit_flags(zip(names, [str(it.get("name") or "") for it in o["items"]]))
             kept = []
             for it, cname in zip(o["items"], names):
                 g = category_group(cname)
@@ -151,8 +190,7 @@ def load_items(meta_dir: str | Path, splits=("train", "valid", "test"),
                                  "category": cname, "name": str(it.get("name") or "").strip()})
             if len(kept) >= min_items and len({k["group"] for k in kept}) >= min_groups:
                 for k in kept:
-                    k.update(has_mens=has_mens, has_womens=has_womens,
-                             menswear=has_mens or not has_womens)
+                    k.update(flags)
                 rows += kept
     return pd.DataFrame(rows)
 
@@ -239,8 +277,7 @@ def load_outfits_items(meta_dir: str | Path, version: str = "nondisjoint",
                 cname, semantic = cats.get(str(m.get("category_id", "")), ("", ""))
                 semantic = m.get("semantic_category") or semantic
                 info.append((it, m, cname, semantic))
-            has_mens = any(c.startswith("Men's") for _, _, c, _ in info)
-            has_womens = any(is_womenswear_category(c) for _, _, c, _ in info)
+            flags = outfit_flags((c or sem, str(m.get("title") or "")) for _, m, c, sem in info)
             kept = []
             for it, m, cname, semantic in info:
                 g = category_group(cname) if cname else None
@@ -253,8 +290,7 @@ def load_outfits_items(meta_dir: str | Path, version: str = "nondisjoint",
                                  "image_key": str(it["item_id"])})
             if len(kept) >= min_items and len({k["group"] for k in kept}) >= min_groups:
                 for k in kept:
-                    k.update(has_mens=has_mens, has_womens=has_womens,
-                             menswear=has_mens or not has_womens)
+                    k.update(flags)
                 rows += kept
     return pd.DataFrame(rows)
 

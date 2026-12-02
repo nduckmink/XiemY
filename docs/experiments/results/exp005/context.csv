@@ -1,0 +1,6 @@
+scenario,model_alone_breaks_rule_top10,n_outfits_after_filter,compat_kept,share_wardrobes_with_no_outfit
+cool-weekend,0.808,1185.04,0.913,0.04
+formal-dinner,0.95,44.28,0.743,0.21
+gym,0.691,260.55,0.91,0.01
+hot-office,0.915,55.03,0.768,0.03
+rain,0.824,1730.73,0.91,0.05

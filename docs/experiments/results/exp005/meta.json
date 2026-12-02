@@ -1,0 +1,27 @@
+{
+ "exp004_dir": "EXP-004 Colab run (emb_image.npy, emb_text.npy, items.csv; not in git)",
+ "n_items": 20462,
+ "n_wardrobes": 100,
+ "outfits_per_wardrobe": 10,
+ "n_personas": 25,
+ "taste_wardrobes": 30,
+ "seed": 42,
+ "seconds": 9.7,
+ "predicted_attributes_top": {
+  "category": {
+   "t-shirt": 2707,
+   "sneakers": 2676,
+   "jeans": 2139,
+   "shorts": 2079,
+   "trousers": 2021,
+   "jacket": 1968,
+   "sandals": 1819,
+   "sweatshirt": 1247
+  },
+  "style": {
+   "casual": 10209,
+   "sporty": 6897,
+   "formal": 3356
+  }
+ }
+}

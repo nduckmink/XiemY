@@ -1,0 +1,33 @@
+{
+ "model": "fashion-clip",
+ "seed": 42,
+ "embed_sec": 119.4,
+ "text_variant": true,
+ "n_train_outfits": 3000,
+ "n_train_items": 10199,
+ "n_test_outfits": 3000,
+ "n_test_items": 10263,
+ "n_test_menswear_outfits": 727,
+ "n_train_pairs": 25412,
+ "n_test_pairs": 25874,
+ "n_fitb": 3000,
+ "n_outfit_tests": 6000,
+ "fit_eval_sec": {
+  "image/cosine": 1.1,
+  "image/pair-lr": 2.5,
+  "image/pair-mlp": 7.2,
+  "attr/cosine": 0.3,
+  "attr/pair-lr": 1.0,
+  "attr/pair-mlp": 2.5,
+  "hybrid/cosine": 0.4,
+  "hybrid/pair-lr": 2.7,
+  "hybrid/pair-mlp": 7.8,
+  "hybrid+text/cosine": 0.5,
+  "hybrid+text/pair-lr": 4.6,
+  "hybrid+text/pair-mlp": 13.2
+ },
+ "images_per_sec": 198.8,
+ "text_sec": 16.4,
+ "run_on": "Google Colab GPU, 2026-12-01; dataset: Kaggle copy of Polyvore Outfits (relabelled categories)",
+ "rescored": "2026-12-01: menswear flags recomputed (fixed gender detection) and all scores re-run from the same Colab embeddings"
+}

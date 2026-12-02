@@ -33,4 +33,15 @@ Lưu ý: EXP-001 dùng taxonomy cũ (còn smart-casual, chinos); EXP-002 dùng t
 | | `items.csv` | Các món đã dùng: mã, bộ đồ, phần train/valid/test, loại, tên, cờ kiểu đồ nam |
 | | `meta.json` | Số bộ, số món, thời gian chạy |
 
-File `emb_image.npy`, `emb_text.npy` không đưa lên git.
+File `emb_image.npy`, `emb_text.npy` không đưa lên git. Điểm trong `exp004/` đã được chấm lại sau khi sửa cách nhận diện bộ kiểu đồ nam (xem `meta.json`).
+
+## EXP-005 (Outfit engine v0, tủ đồ mẫu)
+
+| Thư mục | File | Nội dung |
+|---|---|---|
+| `exp005/` | `summary.md` | Bảng tổng hợp |
+| | `compat.csv`, `compat_runs.csv` | Phần A: bộ thật trong top 10, vị trí của bộ thật, theo cách chấm (trung bình / từng tủ đồ) |
+| | `taste.csv`, `taste_runs.csv` | Phần B: hợp gu và hợp nhau của top 10 theo trọng số w (trung bình / từng người dùng × tủ đồ) |
+| | `context.csv`, `context_runs.csv` | Phần C: tỉ lệ model một mình sai quy tắc, số bộ còn lại sau lọc, theo tình huống |
+| | `lookbook.md` | Ví dụ 3 bộ gợi ý cho 2 người dùng × 6 tình huống, kèm tên sản phẩm |
+| | `meta.json` | Số tủ đồ, số người dùng, thời gian chạy |
