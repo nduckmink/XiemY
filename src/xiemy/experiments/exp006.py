@@ -277,7 +277,7 @@ def wardrobe_image(paths, labels, path: Path, title: str, tw: int = 90, th: int 
 
 
 def lookbook_image(blocks, path: Path, title: str, tw: int = 72, th: int = 96):
-    """blocks: list of (situation label, [outfit = list of image paths, ...])."""
+    """blocks: list of (situation label, [outfit = list of image paths, ...][, note if empty])."""
     from PIL import Image, ImageDraw
 
     f, ft = _font(13), _font(16)
@@ -287,11 +287,15 @@ def lookbook_image(blocks, path: Path, title: str, tw: int = 72, th: int = 96):
     img = Image.new("RGB", (width, height), "white")
     d = ImageDraw.Draw(img)
     d.text((10, 10), title, fill="black", font=ft)
-    for r, (label, outfits) in enumerate(blocks):
+    for r, block in enumerate(blocks):
+        label, outfits = block[0], block[1]
+        note = block[2] if len(block) > 2 else ""
         y0 = 40 + r * (th + 34)
         d.text((10, y0), label, fill="#1a4d8f", font=f)
         if not outfits:
             d.text((10, y0 + 30), "(tủ đồ không còn bộ nào hợp quy tắc)", fill="#999", font=f)
+            if note:
+                d.text((10, y0 + 50), note, fill="#b5581c", font=f)
         for k, paths in enumerate(outfits):
             x0 = 10 + k * outfit_w
             d.text((x0, y0 + 16), f"#{k + 1}", fill="#666", font=_font(10))

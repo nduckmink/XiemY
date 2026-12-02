@@ -1,0 +1,32 @@
+{
+ "exp004_dir": "/content/drive/MyDrive/XiemY/exp004",
+ "fpi_root": "/content/fpi",
+ "model": "fashion-clip",
+ "catalog_items": 10301,
+ "n_wardrobes": 20,
+ "catalog_groups": {
+  "top": 6292,
+  "shoes": 3719,
+  "bottom": 249,
+  "outerwear": 41
+ },
+ "wardrobe_groups": {
+  "top": 8,
+  "bottom": 5,
+  "shoes": 5,
+  "outerwear": 2
+ },
+ "mean_wardrobe_size": 20.0,
+ "onboarding_cards": 20,
+ "likes": 5,
+ "n_personas": 15,
+ "excluded_head_training_items": 4799,
+ "lookbooks": [
+  "wardrobe.png",
+  "lookbook_thanh-lich.png",
+  "lookbook_nang-dong.png",
+  "lookbook_toi-gian.png"
+ ],
+ "seed": 42,
+ "seconds": 36.5
+}
