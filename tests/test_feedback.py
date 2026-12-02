@@ -28,3 +28,18 @@ def test_vector_moves_towards_likes():
     vs = vectors_from_swipes([Swipe("u", "gym", ["a"], True), Swipe("u", "gym", ["b"], False)],
                              emb, {"gym": prior, "rain": prior})
     assert vs["gym"] @ sporty > vs["rain"] @ sporty
+
+
+def test_swipes_win_over_a_shared_component():
+    # Every photo shares a big common direction (like CLIP); the swipe signal must still move
+    # the vector once there are many swipes.
+    common = np.array([1.0, 0.0, 0.0, 0.0])
+    sporty = common + 0.3 * np.array([0, 1.0, 0, 0])
+    formal = common + 0.3 * np.array([0, 0, 1.0, 0])
+    prior = np.array([0.0, 0.0, 0.0, 1.0])
+    liked, disliked = np.stack([sporty] * 30), np.stack([formal] * 30)
+    few = context_vector(prior, liked[:3], disliked[:3], n_swipes=2)
+    many = context_vector(prior, liked, disliked, n_swipes=20)
+    gap = lambda v: float(item_scores(np.stack([sporty, formal]), v) @ [1, -1])
+    assert gap(many) > gap(few) > 0
+    assert many @ prior < few @ prior

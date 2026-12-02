@@ -1,6 +1,6 @@
 # EXP-009: Lớp lọc + model, máy học "hợp dịp" từ lượt quẹt
 
-- **Ngày:** 2026-12-02 (chờ Minh chạy trên Colab)
+- **Ngày:** 2026-12-02 (Minh đã chạy trên Colab, khoảng 60 giây; 16 tủ đồ)
 - **Trụ cột:** Outfit engine (mốc 6).
 - **Vì sao:** EXP-008 cho thấy chấm "hợp dịp" bằng một câu mô tả (zero-shot) kém hơn bảng quy tắc EXP-007. Minh chọn (2026-12-02) "Kết hợp + thu dữ liệu": giữ lớp lọc EXP-007 làm lớp an toàn, model xếp hạng phần còn lại, và học "hợp dịp" từ lượt quẹt thích / không thích của người dùng theo từng dịp. Lượt quẹt được lưu lại làm dữ liệu cho một model chung sau này.
 - **Code:** `src/xiemy/outfit/feedback.py` (lưu lượt quẹt, học vector dịp), `src/xiemy/experiments/exp009.py`, `scripts/run_exp009_swipe_learning.py`, notebook `notebooks/09-exp009-swipe-learning-colab.ipynb`.
@@ -46,6 +46,30 @@ Người giả lập xem n bộ đồ ngẫu nhiên (lấy từ kho riêng, khô
 - Nếu 10 lượt đã đạt gần hết mức tăng của 20 lượt: onboarding mỗi dịp chỉ cần khoảng 10 lượt.
 - Nếu học không hơn "chỉ lọc": giữ EXP-007 và chuyển sang tìm dữ liệu có nhãn dịp.
 
-## Kết quả
+## Kết quả (lần 1)
 
-Chờ Minh chạy notebook 09.
+Chi tiết: `docs/experiments/results/exp009/`.
+
+| Cách | Điểm gu ẩn (0,5 = trung bình) | Đi tập: tỷ lệ Sports | Tiệc tối: tỷ lệ Formal | Hợp nhau |
+|---|---|---|---|---|
+| Chỉ lọc (EXP-007) | 0,48 | 26% | 57% | 0,83 |
+| Lọc + 0 lượt quẹt | 0,52 | 30% | 58% | 0,76 |
+| Lọc + 5 lượt | 0,54 | 33% | 57% | 0,75 |
+| Lọc + 10 lượt | 0,53 | 32% | 58% | 0,76 |
+| Lọc + 20 lượt | 0,55 | 33% | 58% | 0,76 |
+| Không lọc + 20 lượt | (không so được) | 24%, lọt 12% Formal | 55% | 0,90 |
+
+So với dự đoán ghi trước:
+
+- Lọc + 20 lượt hơn "chỉ lọc" 0,066 (mốc 0,05): **đạt, nhưng phần lớn là nhờ câu mô tả** (0 lượt đã +0,04). Quẹt thêm chỉ nhích +0,02, và không tăng đều (10 lượt thấp hơn 5 lượt).
+- Đi tập Sports 33% ≥ 28%, tiệc tối Formal 58% ≥ 50%: **đạt**.
+- Không lọc thì đi tập lọt 12% đồ Formal: **giữ lớp lọc**, đúng như dự đoán.
+- Lookbook: 3 bộ đầu gần như không đổi sau 20 lượt quẹt.
+- Thêm điểm hợp dịp làm "hợp nhau" giảm từ 0,83 xuống 0,76.
+- "Điểm gu ẩn" của cách không lọc tính trên tập bộ khác (gấp 5 lần, gồm cả bộ sai dịp) nên không so trực tiếp được.
+
+**Vì sao quẹt gần như không có tác dụng (lỗi thiết kế, không phải do dữ liệu):** mọi ảnh trong FashionCLIP có chung một hướng lớn (độ giống trung bình với tâm là 0,73). Công thức cũ lấy "hướng trung bình các món thích" trừ "hướng trung bình các món không thích", hai hướng này gần trùng nhau nên hiệu chỉ dài 0,17 đến 0,33, so với câu mô tả dài 1. Lượt quẹt bị câu mô tả lấn át.
+
+**Sửa (EXP-009b), chốt trước khi chạy lại:** phần quẹt = hướng từ món không thích sang món thích (phần chung triệt tiêu, chuẩn hóa về độ dài 1). Trọng số tăng theo số lượt: n / (n + 5), tức câu mô tả có giá trị bằng 5 lượt quẹt. Không chỉnh gì khác. Cùng dự đoán và quy tắc quyết định như trên.
+
+Phụ: ở đi tập và tiệc tối, sau lớp lọc mỗi tủ chỉ còn 11 đến 14 bộ, nên dù học tốt cũng ít chỗ để xếp lại. Đó là tín hiệu "tủ thiếu đồ cho dịp này" (cơ hội gợi ý mua).

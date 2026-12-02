@@ -1,0 +1,64 @@
+{
+ "threshold_exp007": 0.5,
+ "swipes": [
+  0,
+  5,
+  10,
+  20
+ ],
+ "simulated_users": 5,
+ "noise": 0.5,
+ "hidden_taste": {
+  "hot-office": {
+   "style": {
+    "formal": 1.0,
+    "sporty": -1.5
+   },
+   "season": {
+    "summer": 0.5
+   }
+  },
+  "cool-weekend": {
+   "style": {
+    "casual": 1.0,
+    "formal": -0.5
+   },
+   "season": {
+    "fall": 1.0,
+    "winter": 1.0,
+    "summer": -1.0
+   }
+  },
+  "rain": {
+   "season": {
+    "fall": 0.5,
+    "winter": 0.5,
+    "summer": -0.5
+   }
+  },
+  "formal-dinner": {
+   "style": {
+    "formal": 2.0,
+    "sporty": -2.0
+   }
+  },
+  "gym": {
+   "style": {
+    "sporty": 2.0,
+    "formal": -2.0
+   }
+  }
+ },
+ "n_wardrobes": 16,
+ "swipe_pool_items": 1210,
+ "occasions": 5,
+ "zero_shot_shape": [
+  1,
+  5
+ ],
+ "lookbooks": [
+  "lookbook_swipes.png"
+ ],
+ "seed": 42,
+ "seconds": 61.8
+}
