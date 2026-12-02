@@ -269,19 +269,10 @@ def make_lookbooks(cat, x, pred, probs, wardrobe, cards, scorer, threshold, out:
     return files
 
 
-def run(exp004_dir, fpi_root, heads: dict, out_dir, encoder_factory,
-        model_key: str = "fashion-clip", device: str = "auto", exclude_ids=(), avoid_ids=(),
-        n_wardrobes: int = 20, pool_size: int = 200, n_tune: int = 2000,
-        n_random_users: int = 10, batch_size: int = 32, seed: int = 42,
-        polyvore_wardrobes: int = 100) -> dict:
-    out = Path(out_dir)
-    out.mkdir(parents=True, exist_ok=True)
-    t0 = time.perf_counter()
-
-    print("== Compatibility model from EXP-004 (Polyvore)", flush=True)
-    items, xp, _ = load_exp004(exp004_dir, heads)
-    scorer = train_compat(items, xp, seed)
-
+def prepare_fpi(fpi_root, heads, out: Path, encoder, exclude_ids=(), avoid_ids=(),
+                n_wardrobes: int = 20, pool_size: int = 200, n_tune: int = 2000,
+                batch_size: int = 32, seed: int = 42) -> dict:
+    """Catalog, new wardrobes, onboarding pool and tuning set, embedded and labelled."""
     print("== Men's catalog, without the EXP-006 wardrobes", flush=True)
     cat = load_catalog(fpi_root, {*map(str, exclude_ids), *map(str, avoid_ids)})
     print(f"  {len(cat)} items: {cat['group'].value_counts().to_dict()}", flush=True)
@@ -296,17 +287,46 @@ def run(exp004_dir, fpi_root, heads: dict, out_dir, encoder_factory,
     print(f"  tuning set: {len(tune)} items", flush=True)
 
     rows = np.concatenate([*wardrobes, pool, tune])
-    keep, img = embed_catalog(cat, rows, encoder_factory(model_key, device), out, batch_size)
+    keep, img = embed_catalog(cat, rows, encoder, out, batch_size)
     sub_rows = rows[keep]
     remap = {int(r): k for k, r in enumerate(sub_rows)}
-    sub = cat.iloc[sub_rows].reset_index(drop=True)
-    wardrobes = [np.array([remap[int(i)] for i in w if int(i) in remap]) for w in wardrobes]
-    pool = np.array([remap[int(i)] for i in pool if int(i) in remap])
-    tune = np.array([remap[int(i)] for i in tune if int(i) in remap])
-    x = build_variants(img, None, heads)["hybrid"]
     pred = predict_attributes(img, heads)
     pred["group"] = pred["category"].map(engine_group)
-    probs = attribute_probs(img, heads)
+    return {
+        "cat": cat, "sub": cat.iloc[sub_rows].reset_index(drop=True), "img": img,
+        "wardrobes": [np.array([remap[int(i)] for i in w if int(i) in remap]) for w in wardrobes],
+        "pool": np.array([remap[int(i)] for i in pool if int(i) in remap]),
+        "tune": np.array([remap[int(i)] for i in tune if int(i) in remap]),
+        "x": build_variants(img, None, heads)["hybrid"], "pred": pred,
+        "probs": attribute_probs(img, heads),
+    }
+
+
+def onboarding_cards(sub: pd.DataFrame, pool: np.ndarray, seed: int = 42) -> np.ndarray:
+    rng = np.random.default_rng(seed)
+    pg = sub["group"].values
+    pools = [pool[pg[pool] == grp] for grp in ("top", "bottom", "shoes")]
+    return np.array([[rng.choice(p) for p in pools] + [-1] for _ in range(N_CARDS)])
+
+
+def run(exp004_dir, fpi_root, heads: dict, out_dir, encoder_factory,
+        model_key: str = "fashion-clip", device: str = "auto", exclude_ids=(), avoid_ids=(),
+        n_wardrobes: int = 20, pool_size: int = 200, n_tune: int = 2000,
+        n_random_users: int = 10, batch_size: int = 32, seed: int = 42,
+        polyvore_wardrobes: int = 100) -> dict:
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    t0 = time.perf_counter()
+
+    print("== Compatibility model from EXP-004 (Polyvore)", flush=True)
+    items, xp, _ = load_exp004(exp004_dir, heads)
+    scorer = train_compat(items, xp, seed)
+
+    encoder = encoder_factory(model_key, device)
+    d = prepare_fpi(fpi_root, heads, out, encoder, exclude_ids, avoid_ids, n_wardrobes,
+                    pool_size, n_tune, batch_size, seed)
+    sub, wardrobes, pool, tune = d["sub"], d["wardrobes"], d["pool"], d["tune"]
+    x, pred, probs = d["x"], d["pred"], d["probs"]
 
     print("== 1. Choose the threshold on the tuning set only", flush=True)
     tp = {k: v.iloc[tune].reset_index(drop=True) for k, v in probs.items()}
@@ -318,10 +338,7 @@ def run(exp004_dir, fpi_root, heads: dict, out_dir, encoder_factory,
     w_idx = np.concatenate(wardrobes)
     agree = attribute_agreement(sub.iloc[w_idx].reset_index(drop=True),
                                 pred.iloc[w_idx].reset_index(drop=True))
-    rng = np.random.default_rng(seed)
-    pg = sub["group"].values
-    pools = [pool[pg[pool] == grp] for grp in ("top", "bottom", "shoes")]
-    cards = np.array([[rng.choice(p) for p in pools] + [-1] for _ in range(N_CARDS)])
+    cards = onboarding_cards(sub, pool, seed)
     personas = PERSONAS + random_personas(sub, n_random_users, seed)
     ev = evaluate(sub, x, pred, probs, wardrobes, cards, scorer, personas, threshold, seed)
     for c in ("taste_pct", "compat_pct", f"leak_top{SHOW}", "shared_items_plain",
@@ -353,7 +370,7 @@ def run(exp004_dir, fpi_root, heads: dict, out_dir, encoder_factory,
     meta = {"threshold": threshold, "max_miss": MAX_MISS, "thresholds_tried": THRESHOLDS,
             "tuning_items": len(tune), "n_wardrobes": len(wardrobes),
             "wardrobe_groups": sub.iloc[wardrobes[0]]["group"].value_counts().to_dict(),
-            "catalog_groups": cat["group"].value_counts().to_dict(),
+            "catalog_groups": d["cat"]["group"].value_counts().to_dict(),
             "avoided_exp006_items": len(set(map(str, avoid_ids))),
             "polyvore_wardrobes": polyvore_wardrobes,
             "polyvore_eligible_outfits": len(eligible_outfits(items)),

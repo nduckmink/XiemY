@@ -292,6 +292,9 @@ def lookbook_image(blocks, path: Path, title: str, tw: int = 72, th: int = 96):
         note = block[2] if len(block) > 2 else ""
         y0 = 40 + r * (th + 34)
         d.text((10, y0), label, fill="#1a4d8f", font=f)
+        if note and outfits:
+            x_note = 20 + int(d.textlength(label, font=f))
+            d.text((x_note, y0), note, fill="#b5581c", font=f)
         if not outfits:
             d.text((10, y0 + 30), "(tủ đồ không còn bộ nào hợp quy tắc)", fill="#999", font=f)
             if note:

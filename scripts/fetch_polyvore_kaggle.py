@@ -67,10 +67,39 @@ def kaggle(*args: str) -> str:
     return r.stdout
 
 
+TITLE_FILES = ("polyvore_outfit_titles.json", "polyvore_outfits/polyvore_outfit_titles.json",
+               "polyvore-outfits/polyvore_outfit_titles.json")
+
+
+def fetch_titles(refs: list[str], out: Path) -> Path | None:
+    """Download only the outfit titles file (a few MB) instead of the whole dataset."""
+    import zipfile
+
+    out.mkdir(parents=True, exist_ok=True)
+    for ref in refs:
+        for name in TITLE_FILES:
+            r = subprocess.run(["kaggle", "datasets", "download", ref, "-f", name, "-p", str(out),
+                                "--force"], capture_output=True, text=True, check=False)
+            if r.returncode != 0:
+                continue
+            for z in out.glob("*.zip"):
+                with zipfile.ZipFile(z) as f:
+                    f.extractall(out)
+                z.unlink()
+            hits = sorted(out.rglob("*outfit_titles*.json"))
+            if hits:
+                print(f"Outfit titles: {hits[0]} (from {ref})")
+                return hits[0]
+    print("No outfit titles file found in", ", ".join(refs))
+    return None
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="data/raw/polyvore")
     ap.add_argument("--refs", nargs="*", help="Kaggle dataset refs (owner/slug); default: search")
+    ap.add_argument("--titles-only", action="store_true",
+                    help="only download polyvore_outfit_titles.json (for EXP-008)")
     args = ap.parse_args()
 
     refs = args.refs
@@ -81,6 +110,9 @@ def main() -> None:
     if not refs:
         sys.exit("No Polyvore image dataset found on Kaggle; pass --refs owner/slug")
     out = Path(args.out)
+    if args.titles_only:
+        fetch_titles(refs, out)
+        return
     for ref in refs:
         dest = out / ref.replace("/", "__")
         if dest.exists() and any(dest.iterdir()):
