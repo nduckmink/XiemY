@@ -133,8 +133,10 @@ Trụ cột: Outfit engine. 🔄 Đang làm (EXP-004 xong, đạt đích; EXP-00
 - [x] Ghi kết quả và kết luận vào EXP-004, chọn cách chấm "hợp nhau": `hybrid` + `pair-lr`
 - [x] Chấm điểm bộ đồ = hợp nhau + hợp gu, quy tắc hoàn cảnh chỉ để lọc, chọn từ tủ đồ mẫu ([EXP-005](docs/experiments/EXP-005-outfit-engine-v0.md)): bộ thật vào top 10 gấp 16 lần chọn bừa; w = 1 cho top 10 hợp gu nhóm 17% đầu mà vẫn hợp nhau nhóm 5% đầu
 - [x] Thử trên tủ đồ nam mẫu từ ảnh sản phẩm thật, có onboarding quẹt thích/không thích ([EXP-006](docs/experiments/EXP-006-wardrobe-demo.md)): đoán loại đồ 92% trên ảnh mới; 20 lần quẹt đưa top 10 từ hợp gu trung bình lên nhóm 24% đầu; bộ lọc còn lọt 15 đến 26% ở "nóng đi làm" và "tiệc tối"
-- [ ] Sửa bộ lọc (ngưỡng an toàn, bảng dress code v1), đa dạng hóa top 3, gợi ý món còn thiếu ([EXP-007](docs/experiments/EXP-007-safer-filters.md)): code xong, chạy làm mốc so sánh trong EXP-008
-- [ ] Model chấm "hợp dịp" thay bảng quy tắc, chỉ giữ quy tắc áo khoác theo thời tiết ([EXP-008](docs/experiments/EXP-008-occasion-model.md)): code và notebook xong, chờ chạy
+- [x] Sửa bộ lọc (ngưỡng an toàn, bảng dress code v1), đa dạng hóa top 3, gợi ý món còn thiếu ([EXP-007](docs/experiments/EXP-007-safer-filters.md)): chạy trong EXP-008, lọt quy tắc "nóng đi làm" 15% → 3,5%, "tiệc tối" 26% → 13%
+- [x] Model chấm "hợp dịp" + "nhu cầu" thay bảng quy tắc ([EXP-008](docs/experiments/EXP-008-occasion-model.md)): zero-shot kém quy tắc EXP-007 ở cả 3 dịp đo được; nhu cầu "ra dáng sếp", "lịch lãm" đi đúng hướng, "trẻ trung", "thoải mái", "đơn giản" chưa; bản Kaggle không có tên bộ để học
+- [ ] Lớp lọc EXP-007 + model xếp hạng, học "hợp dịp" từ lượt quẹt theo dịp và lưu lượt quẹt làm dữ liệu ([EXP-009](docs/experiments/EXP-009-swipe-learning.md)): chờ chạy
+- [ ] Chọn hướng tiếp cho "hợp dịp": kết hợp lọc + điểm model, hoặc tìm dữ liệu có nhãn dịp để học
 - [ ] Thử trên ảnh tủ đồ tự chụp của Minh
 
 ## Tạm hoãn

@@ -232,6 +232,17 @@ def percentile_vs(ref: np.ndarray, values: np.ndarray) -> np.ndarray:
     return out
 
 
+def percentile_by_group(ref_scores, ref_groups, scores, groups) -> np.ndarray:
+    """Percentile of each item among reference items of the SAME group (shoes vs shoes):
+    photos of shoes never look like "an outfit for X" as much as photos of shirts do."""
+    out = np.zeros_like(scores, dtype=float)
+    for g in np.unique(groups):
+        m, rm = groups == g, ref_groups == g
+        if rm.any():
+            out[m] = percentile_vs(ref_scores[rm], scores[m])
+    return out
+
+
 def best_categories(ref_pct: np.ndarray, ref_pred: pd.DataFrame, k_occ: int, group: str,
                     top: int = 2) -> list[str]:
     """Categories of a group that score best for an occasion in the reference catalog."""
@@ -480,8 +491,9 @@ def run(exp004_dir, fpi_root, heads: dict, out_dir, encoder_factory, titles_path
             ev[c] = np.nan
     by = ev.groupby(["occasion", "method"], sort=False)[metrics].mean().round(3)
 
-    ref_pct = percentile_vs(main_scores[tune], main_scores[tune])
-    pct = percentile_vs(main_scores[tune], main_scores)
+    g_pred = pred["group"].values
+    ref_pct = percentile_by_group(main_scores[tune], g_pred[tune], main_scores[tune], g_pred[tune])
+    pct = percentile_by_group(main_scores[tune], g_pred[tune], main_scores, g_pred)
     ref_pred = pred.iloc[tune].reset_index(drop=True)
     miss_rows = []
     for k, o in enumerate(OCCASIONS):

@@ -1,0 +1,33 @@
+{
+ "threshold_exp007": 0.5,
+ "fit_pct": 0.7,
+ "titles": "None",
+ "learned_occasions": [],
+ "main_method": "zero-shot",
+ "prompts": {
+  "hot-office": "a photo of a men's outfit for the office on a hot summer day",
+  "cool-weekend": "a photo of a casual men's outfit for a cool autumn weekend",
+  "rain": "a photo of a men's outfit for a rainy day",
+  "formal-dinner": "a photo of a formal men's outfit for an elegant evening dinner party",
+  "gym": "a photo of a men's sportswear outfit for the gym"
+ },
+ "need_prompts": {
+  "boss": "a photo of a sharp, authoritative men's outfit of a boss",
+  "youthful": "a photo of a youthful, trendy men's outfit",
+  "comfortable": "a photo of a relaxed, comfortable men's outfit",
+  "impressive": "a photo of an elegant, impressive men's outfit",
+  "simple": "a photo of a simple, understated men's outfit"
+ },
+ "n_wardrobes": 16,
+ "tuning_items": 1012,
+ "n_personas": 15,
+ "lookbooks": [
+  "wardrobe.png",
+  "lookbook_thanh-lich.png",
+  "lookbook_nang-dong.png",
+  "lookbook_toi-gian.png",
+  "lookbook_needs.png"
+ ],
+ "seed": 42,
+ "seconds": 81.4
+}
