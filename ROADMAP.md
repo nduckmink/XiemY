@@ -119,7 +119,7 @@ Trụ cột: Context engine. ⏳ Chưa bắt đầu
 
 ## Mốc 6: Outfit engine
 
-Trụ cột: Outfit engine. 🔄 Đang làm (bước 1: EXP-004 xong, đạt đích)
+Trụ cột: Outfit engine. 🔄 Đang làm (EXP-004 xong, đạt đích; EXP-005 bộ máy v0 xong)
 
 **Kết quả bước 1:** trên 727 bộ kiểu đồ nam, giấu một món và cho 4 lựa chọn cùng loại thì chọn đúng 57% (đoán bừa 25%); hợp đôi AUC 0,70; cả bộ AUC 0,83. Chọn dấu vân tay `hybrid` + hồi quy logistic theo cặp (`pair-lr`). Nhãn màu và tên sản phẩm chưa giúp rõ. Chi tiết: [EXP-004](docs/experiments/EXP-004-outfit-compat.md).
 
@@ -131,7 +131,8 @@ Trụ cột: Outfit engine. 🔄 Đang làm (bước 1: EXP-004 xong, đạt đ�
 - [x] Code và notebook Kaggle cho EXP-004
 - [x] Chạy notebook (Google Colab GPU)
 - [x] Ghi kết quả và kết luận vào EXP-004, chọn cách chấm "hợp nhau": `hybrid` + `pair-lr`
-- [ ] Chấm điểm bộ đồ = hợp nhau + hợp gu + hợp hoàn cảnh, lọc và chọn từ tủ đồ
+- [x] Chấm điểm bộ đồ = hợp nhau + hợp gu, quy tắc hoàn cảnh chỉ để lọc, chọn từ tủ đồ mẫu ([EXP-005](docs/experiments/EXP-005-outfit-engine-v0.md)): bộ thật vào top 10 gấp 16 lần chọn bừa; w = 1 cho top 10 hợp gu nhóm 17% đầu mà vẫn hợp nhau nhóm 5% đầu
+- [ ] Thử trên tủ đồ nam thật (ảnh Fashion Product Images hoặc tủ đồ của Minh)
 
 ## Tạm hoãn
 

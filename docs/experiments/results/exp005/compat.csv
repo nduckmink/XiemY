@@ -1,0 +1,4 @@
+scorer,real_in_top10,chance_in_top10,real_percentile,n_outfits,n_real
+cosine,0.89,0.105,0.666,1117.58,11.94
+pair-lr,1.65,0.105,0.787,1117.58,11.94
+random,0.12,0.105,0.496,1117.58,11.94
