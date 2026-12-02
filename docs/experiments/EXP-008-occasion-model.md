@@ -1,6 +1,6 @@
 # EXP-008: Model chấm "hợp dịp" thay cho bảng quy tắc
 
-- **Ngày:** 2026-12-02 (chưa chạy, chờ Minh chạy trên Colab)
+- **Ngày:** 2026-12-02 (đã chạy trên Colab, khoảng 80 giây)
 - **Trụ cột:** Outfit engine (mốc 6).
 - **Vì sao:** Minh thấy bảng quy tắc của EXP-007 phải viết tay cho từng dịp, nên không mở rộng được. Minh duyệt (2026-12-02): để model chấm "hợp dịp", chỉ giữ vài quy tắc an toàn hiển nhiên, và so với EXP-007.
 - **Code:** `src/xiemy/experiments/exp008.py`, `scripts/run_exp008_occasion_model.py`, notebook `notebooks/08-exp008-occasion-model-colab.ipynb`. Engine: `rank_outfits(..., occasion=...)`.
@@ -47,4 +47,35 @@ Công thức nhà đầu tư đề xuất: **Đối tượng × Bối cảnh × 
 
 ## Kết quả
 
-(Chờ chạy.)
+16 tủ đồ mới. Bản Kaggle **không có** file tên bộ đồ Polyvore, nên chỉ chạy được zero-shot. Ngưỡng EXP-007 chọn trên nhóm riêng: 0,5. Số liệu đầy đủ: [results/exp008/summary.md](results/exp008/summary.md).
+
+**Hợp dịp: zero-shot so với quy tắc EXP-007** (3 bộ đầu, đo bằng nhãn shop mà không cách nào thấy trước)
+
+| Dịp | Đồ Sports, quy tắc → zero-shot | Đồ Formal, quy tắc → zero-shot | Số bộ còn lại, quy tắc → zero-shot |
+|---|---|---|---|
+| Nóng, đi làm (ít Sports là tốt) | 1% → 5% | 32% → 27% | 42 → 209 |
+| Tiệc tối (ít Sports, nhiều Formal là tốt) | 0% → 3% | 50% → 39% | 14 → 538 |
+| Đi tập (nhiều Sports là tốt) | 28% → 17% | 0% → 16% | 11 → 209 |
+
+- **Zero-shot chưa đủ tốt.** Ở cả ba dịp đo được, zero-shot kém hơn quy tắc. Lookbook cũng thấy rõ: đi tập vẫn ra áo polo + jeans + giày tây.
+- Điểm hợp dịp chỉ chiếm 1/3 tổng điểm. Hợp nhau và hợp gu (gu thanh lịch) kéo về blazer + sơ mi + chinos ở gần như mọi dịp.
+- **EXP-007 (lọc theo mức nghi ngờ + bảng v1) đã tốt hơn rõ so với EXP-006:** lọt quy tắc ở "nóng đi làm" từ 15% xuống 3,5%, ở "tiệc tối" từ 26% xuống 13%. Đổi lại, nhiều tủ còn rất ít lựa chọn (tiệc tối trung bình 14 bộ, đi tập 11 bộ).
+- **Phần "tủ thiếu gì" bị lỗi:** lần nào cũng báo thiếu giày. Nguyên nhân: điểm của món được so với cả danh mục, mà ảnh giày luôn ít giống câu "bộ đồ cho dịp X" hơn ảnh áo quần. Phải so trong cùng nhóm (giày so với giày). Lỗi ở cách tính, không phải ở ý tưởng.
+
+**Nhu cầu** (5 người dùng có tên, 16 tủ, 5 dịp)
+
+| Nhu cầu | Dự đoán | Kết quả | 3 bộ đầu đổi |
+|---|---|---|---|
+| Ra dáng sếp | nhiều Formal hơn | **đúng**: Formal 25% → 36% | 65% |
+| Gây ấn tượng, lịch lãm | nhiều Formal hơn | **đúng**: 25% → 36% | 65% |
+| Trẻ trung | ít Formal hơn | không đổi (25% → 27%) | 69% |
+| Thoải mái | ít Formal, nhiều Casual hơn | không đổi | 66% |
+| Đơn giản, kín đáo | nhiều màu trung tính hơn | không đổi (68% → 67%); Formal lại tăng | 62% |
+
+Thêm nhu cầu thì 3 bộ đầu đổi khoảng 2/3, nhưng chỉ 2/5 nhu cầu đi đúng hướng. Hợp gu giảm từ 0,69 xuống 0,59 đến 0,66. Trên ảnh `lookbook_needs.png`, các nhu cầu nhìn khá giống nhau, vì tủ chỉ có 1 blazer và vài sơ mi nên ít chỗ để khác.
+
+## Kết luận
+
+1. Cho model chấm hợp dịp và nhu cầu thì mở rộng được (thêm một câu là xong), nhưng **zero-shot chưa đủ chính xác** để thay quy tắc. Phân biệt "trang trọng" và "thể thao" thì được; "trẻ trung", "thoải mái", "đơn giản" thì chưa.
+2. Muốn model chấm tốt thì cần **dữ liệu có nhãn dịp/nhu cầu** để học. Bản Polyvore trên Kaggle không có tên bộ đồ.
+3. Trước mắt, cách thực tế là dùng lớp lọc EXP-007 làm lớp an toàn, còn điểm model để xếp hạng trong phần còn lại. Đồng thời thu dữ liệu có nhãn dịp ngay trong demo, bằng cách cho người dùng quẹt thích/không thích theo từng dịp.
