@@ -19,6 +19,7 @@ import numpy as np
 import pandas as pd
 
 from xiemy.experiments.exp004 import apply_heads
+from xiemy.taxonomy import CATEGORIES
 
 OUTFIT_GROUPS = ("top", "bottom", "shoes")  # always one of each; outerwear depends on context
 ATTRS = ("category", "color", "pattern", "style")
@@ -38,6 +39,13 @@ def predict_attributes(img_emb: np.ndarray, heads: dict) -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
+def attribute_probs(img_emb: np.ndarray, heads: dict, attrs=("category", "style")) -> dict:
+    """Full probability table per head: {attr: DataFrame(items x classes)}."""
+    x = img_emb / np.clip(np.linalg.norm(img_emb, axis=1, keepdims=True), 1e-12, None)
+    return {a: pd.DataFrame(apply_heads(x, heads, attrs=(a,)), columns=heads[a]["classes"])
+            for a in attrs if a in heads}
+
+
 @dataclass(frozen=True)
 class Scenario:
     """A context (weather + occasion) expressed only as filters."""
@@ -48,14 +56,55 @@ class Scenario:
     exclude_style: frozenset = field(default_factory=frozenset)
     outerwear: str = "optional"  # "required", "forbidden" or "optional"
 
-    def item_allowed(self, attrs: pd.DataFrame) -> np.ndarray:
+    def item_allowed(self, attrs: pd.DataFrame, probs: dict | None = None,
+                     threshold: float | None = None) -> np.ndarray:
+        """Items that may be worn in this situation.
+
+        Without probs: drop an item when its most likely label is banned.
+        With probs and a threshold: drop it when the banned labels together have probability
+        >= threshold (safer: an item that is 40% "sporty" is not trusted at a formal dinner).
+        """
+        if probs is not None and threshold is not None:
+            ok = np.ones(len(attrs), bool)
+            for attr, banned in (("category", self.exclude_category),
+                                 ("style", self.exclude_style)):
+                if attr in probs and banned:
+                    cols = [c for c in probs[attr].columns if c in banned]
+                    ok &= probs[attr][cols].sum(axis=1).values < threshold
+            return ok
         ok = ~attrs["category"].isin(self.exclude_category).values
         if "style" in attrs:
             ok &= ~attrs["style"].isin(self.exclude_style).values
         return ok
 
+    def wanted(self, group: str) -> list[str]:
+        """Categories of a group that suit this situation (what to buy if the group is missing)."""
+        tax = "footwear" if group == "shoes" else group
+        return [c for c in CATEGORIES.get(tax, []) if c not in self.exclude_category]
 
+
+# Dress-code table (v1, 2026-12-02). Written from general menswear dress codes, not from the
+# EXP-006 lookbooks. Rules only remove items; the models rank whatever is left.
 SCENARIOS = [
+    Scenario("any", "Không ràng buộc"),
+    Scenario("hot-office", "Nóng trên 30°C, đi làm",
+             frozenset({"t-shirt", "sweatshirt", "sweater", "shorts", "sandals", "boots"}),
+             frozenset({"sporty"}), outerwear="forbidden"),
+    Scenario("cool-weekend", "Trời mát 15 đến 20°C, đi chơi cuối tuần",
+             frozenset({"shorts", "sandals"}), frozenset(), outerwear="required"),
+    Scenario("rain", "Trời mưa",
+             frozenset({"formal shoes", "loafers", "sandals", "blazer"}), frozenset(),
+             outerwear="required"),
+    Scenario("formal-dinner", "Tiệc tối trang trọng",
+             frozenset({"t-shirt", "polo", "sweatshirt", "shorts", "jeans", "sneakers", "sandals",
+                        "jacket"}),
+             frozenset({"sporty"})),
+    Scenario("gym", "Đi tập thể thao",
+             frozenset({"shirt", "sweater", "blazer", "coat", "trousers", "jeans", "formal shoes",
+                        "loafers", "boots", "sandals"}),
+             frozenset({"formal"}), outerwear="forbidden"),
+]
+SCENARIOS_V0 = [  # rules used in EXP-005 and EXP-006, kept for comparison
     Scenario("any", "Không ràng buộc"),
     Scenario("hot-office", "Nóng trên 30°C, đi làm",
              frozenset({"shorts", "sandals", "sweater", "sweatshirt", "boots"}),
@@ -128,10 +177,11 @@ def _z(v: np.ndarray) -> np.ndarray:
 
 def rank_outfits(x: np.ndarray, groups: np.ndarray, attrs: pd.DataFrame, scorer,
                  taste: np.ndarray | None = None, scenario: Scenario | None = None,
-                 taste_weight: float = 1.0, pm: np.ndarray | None = None) -> pd.DataFrame:
+                 taste_weight: float = 1.0, pm: np.ndarray | None = None,
+                 probs: dict | None = None, threshold: float | None = None) -> pd.DataFrame:
     """Candidate outfits from a wardrobe, best first, with their compat / taste / total."""
     scenario = scenario or SCENARIO_BY_KEY["any"]
-    allowed = scenario.item_allowed(attrs)
+    allowed = scenario.item_allowed(attrs, probs, threshold)
     outfits = generate_outfits(groups, allowed, scenario.outerwear)
     cols = ["top", "bottom", "shoes", "outerwear", "compat", "taste", "score"]
     if len(outfits) == 0:
@@ -150,3 +200,31 @@ def rank_outfits(x: np.ndarray, groups: np.ndarray, attrs: pd.DataFrame, scorer,
 def taste_vector(x_like: np.ndarray, x_dislike: np.ndarray) -> np.ndarray:
     """EXP-003 "centroid": mean of liked items minus mean of disliked items."""
     return x_like.mean(axis=0) - (x_dislike.mean(axis=0) if len(x_dislike) else 0)
+
+
+def diverse_top(ranked: pd.DataFrame, k: int = 3, min_diff: int = 2) -> pd.DataFrame:
+    """Best k outfits such that any two differ in at least min_diff slots."""
+    slots = ["top", "bottom", "shoes", "outerwear"]
+    picked: list[np.ndarray] = []
+    rows = []
+    for i, o in enumerate(ranked[slots].values):
+        if all((o != p).sum() >= min_diff for p in picked):
+            picked.append(o)
+            rows.append(i)
+            if len(rows) == k:
+                break
+    return ranked.iloc[rows].reset_index(drop=True)
+
+
+def missing_groups(groups: np.ndarray, allowed: np.ndarray, scenario: Scenario) -> list[str]:
+    """Groups the situation needs but the wardrobe has nothing suitable for."""
+    need = list(OUTFIT_GROUPS) + (["outerwear"] if scenario.outerwear == "required" else [])
+    return [g for g in need if not ((groups == g) & allowed).any()]
+
+
+def shopping_hint(missing: list[str], scenario: Scenario) -> str:
+    """Plain-language note on what to buy, e.g. 'outerwear: coat'."""
+    names = {"top": "áo", "bottom": "quần", "shoes": "giày", "outerwear": "áo khoác"}
+    parts = [f"{names.get(g, g)} ({', '.join(scenario.wanted(g))})" for g in missing]
+    extra = " không phải đồ thể thao" if "sporty" in scenario.exclude_style else ""
+    return ("Thiếu " + "; ".join(parts) + extra) if parts else ""
