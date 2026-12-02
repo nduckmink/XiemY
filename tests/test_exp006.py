@@ -58,6 +58,15 @@ def test_engine_group_and_wardrobes(tmp_path):
     assert (w["group"] == "top").sum() == 3 and w[w["group"] == "top"]["category"].nunique() == 2
 
 
+def test_plan_caps_wardrobes_and_shrinks_outerwear():
+    counts = {"top": 1000, "bottom": 250, "shoes": 1000, "outerwear": 41}
+    n, plan, per_pool = exp006.plan_wardrobes(counts, 20, 200)
+    assert per_pool == 66 and n == 20 and plan["outerwear"] == 2 and plan["bottom"] == 5
+    n, plan, _ = exp006.plan_wardrobes({"top": 500, "bottom": 116, "shoes": 500}, 20, 200)
+    assert n == 10 and plan["outerwear"] == 0
+    assert exp006.plan_wardrobes({"top": 500, "bottom": 26, "shoes": 500}, 20, 200)[0] == 0
+
+
 def test_breaks_rule_uses_shop_labels(tmp_path):
     cat = exp006.load_catalog(make_fpi(tmp_path))
     by = {c: int(cat.index[cat["category"] == c][0]) for c in cat["category"].unique()}

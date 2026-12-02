@@ -80,24 +80,50 @@ def _spread_pick(df: pd.DataFrame, n: int, rng) -> list[int]:
     return picked
 
 
+CARD_GROUPS = ("top", "bottom", "shoes")  # onboarding outfits have no outerwear
+
+
+def plan_wardrobes(counts: dict, n_wardrobes: int, pool_size: int, slots: dict = SLOTS):
+    """How many wardrobes the catalog supports, and items per group in each.
+
+    The onboarding pool is set aside first (pool_size // 3 tops, bottoms and shoes). The number
+    of wardrobes is capped so every wardrobe gets its full top/bottom/shoes slots; outerwear is
+    scarce in the catalog, so a wardrobe gets fewer jackets (even none) rather than fewer clothes.
+    """
+    per_pool = max(1, pool_size // len(CARD_GROUPS))
+    n = n_wardrobes
+    for g in CARD_GROUPS:
+        n = min(n, (counts.get(g, 0) - per_pool) // slots[g])
+    n = max(n, 0)
+    plan = dict(slots)
+    if "outerwear" in slots and n:
+        plan["outerwear"] = min(slots["outerwear"], counts.get("outerwear", 0) // n)
+    return n, plan, per_pool
+
+
 def sample_wardrobes(cat: pd.DataFrame, n_wardrobes: int, pool_size: int, seed: int = 42,
                      slots: dict = SLOTS) -> tuple[list[np.ndarray], np.ndarray]:
     """Disjoint wardrobes (catalog row indices), plus a separate onboarding pool."""
     rng = np.random.default_rng(seed)
+    counts = cat["group"].value_counts().to_dict()
+    n, plan, per_pool = plan_wardrobes(counts, n_wardrobes, pool_size, slots)
+    if n == 0:
+        raise ValueError(f"Catalog too small for one wardrobe plus the onboarding pool: {counts}")
+    if n < n_wardrobes or plan != slots:
+        print(f"  Catalog supports {n} wardrobes of {plan} (asked {n_wardrobes} of {slots})",
+              flush=True)
     free = cat.copy()
+    pool = []
+    for group in CARD_GROUPS:
+        pool += _spread_pick(free[free["group"] == group], per_pool, rng)
+    free = free.drop(index=pool)
     wardrobes = []
-    for _ in range(n_wardrobes):
+    for _ in range(n):
         idx = []
-        for group, k in slots.items():
+        for group, k in plan.items():
             idx += _spread_pick(free[free["group"] == group], k, rng)
-        if not idx:
-            break
         free = free.drop(index=idx)
         wardrobes.append(np.array(idx))
-    pool = []
-    per_group = max(1, pool_size // len(slots))
-    for group in slots:
-        pool += _spread_pick(free[free["group"] == group], per_group, rng)
     return wardrobes, np.array(pool)
 
 
@@ -380,7 +406,9 @@ def run(exp004_dir: str | Path, fpi_root: str | Path, heads: dict, out_dir: str 
     by_kind.to_csv(out / "taste.csv")
     meta = {"exp004_dir": str(exp004_dir), "fpi_root": str(fpi_root), "model": model_key,
             "catalog_items": len(cat), "n_wardrobes": len(wardrobes),
-            "wardrobe_sizes": [len(w) for w in wardrobes][:5], "slots": SLOTS,
+            "catalog_groups": cat["group"].value_counts().to_dict(),
+            "wardrobe_groups": sub.iloc[wardrobes[0]]["group"].value_counts().to_dict(),
+            "mean_wardrobe_size": round(float(np.mean([len(w) for w in wardrobes])), 1),
             "onboarding_cards": N_CARDS, "likes": N_LIKE, "n_personas": len(personas),
             "excluded_head_training_items": len(set(map(str, exclude_ids))),
             "lookbooks": files, "seed": seed, "seconds": round(time.perf_counter() - t0, 1)}
@@ -392,7 +420,7 @@ def run(exp004_dir: str | Path, fpi_root: str | Path, heads: dict, out_dir: str 
 def summary_markdown(meta, agree, by_scenario, by_kind) -> str:
     return "\n".join([
         "# EXP-006 results: Outfit engine v0 on sample men's wardrobes (real product photos)", "",
-        (f"{meta['n_wardrobes']} wardrobes of about {sum(SLOTS.values())} men's items from Fashion "
+        (f"{meta['n_wardrobes']} wardrobes of about {meta['mean_wardrobe_size']:g} men's items from Fashion "
          "Product Images, never seen as outfits. Compatibility model: pair-lr trained on Polyvore "
          "(EXP-004). The engine sees only the photos."), "",
         "## A. Predicted labels vs shop labels (new photos)", "", agree.to_markdown(), "",
