@@ -452,11 +452,15 @@ def run(exp004_dir, fpi_root, heads: dict, out_dir, encoder_factory, titles_path
     print("== Learned occasion models from Polyvore outfit titles", flush=True)
     tpath = find_outfit_titles(titles_path)
     models, title_info, pv_auc = {}, pd.DataFrame(), pd.DataFrame()
+    coverage = None
     if tpath is None:
         print("  No outfit titles found: zero-shot only", flush=True)
     else:
         titles = load_titles(tpath)
-        print(f"  {len(titles)} titles from {tpath}", flush=True)
+        sets = items["set_id"].astype(str).unique()
+        coverage = float(np.mean([s in titles for s in sets])) if len(sets) else 0.0
+        print(f"  {len(titles)} titles from {tpath}; {coverage:.0%} of EXP-004 outfits have one",
+              flush=True)
         models, title_info = train_occasion_models(items, pv_img, titles, seed)
         print(title_info.to_string(), flush=True)
         pv_auc = polyvore_auc(items, pv_img, titles, models, text_emb)
@@ -531,6 +535,7 @@ def run(exp004_dir, fpi_root, heads: dict, out_dir, encoder_factory, titles_path
         pv_auc.to_csv(out / "polyvore_auc.csv")
         title_info.to_csv(out / "titles.csv")
     meta = {"threshold_exp007": threshold, "fit_pct": FIT_PCT, "titles": str(tpath),
+            "title_coverage": coverage,
             "learned_occasions": sorted(models), "main_method": main_name,
             "prompts": {o.key: o.prompt for o in OCCASIONS},
             "need_prompts": {n.key: n.prompt for n in NEEDS},
@@ -541,7 +546,7 @@ def run(exp004_dir, fpi_root, heads: dict, out_dir, encoder_factory, titles_path
     (out / "summary.md").write_text(summary_markdown(meta, by, miss_sum, pv_auc, title_info,
                                                      by_need))
     return {"by_occasion": by, "missing": miss_sum, "polyvore_auc": pv_auc, "files": files,
-            "needs": by_need,
+            "needs": by_need, "models": models, "text_emb": text_emb,
             "methods": list(methods)}
 
 

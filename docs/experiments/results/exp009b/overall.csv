@@ -1,0 +1,7 @@
+method,n_outfits,hidden_taste_pct,shop_sports_share,shop_formal_share,compat_pct,shared_items
+rules only,66.812,0.48,0.075,0.3,0.833,1.892
+rules + 0 swipes,66.812,0.523,0.082,0.297,0.764,1.941
+rules + 5 swipes,66.812,0.531,0.101,0.261,0.724,1.943
+rules + 10 swipes,66.812,0.516,0.097,0.292,0.73,1.944
+rules + 20 swipes,66.812,0.553,0.082,0.29,0.736,1.944
+no rules + 20 swipes,322.5,0.705,0.069,0.281,0.876,1.914
