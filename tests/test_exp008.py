@@ -17,6 +17,14 @@ def test_title_labels_and_percentiles():
     assert exp008.percentile_vs(ref, np.array([[2.5]]))[0, 0] == 0.75
 
 
+def test_percentile_is_within_group():
+    ref = np.array([[0.9], [0.8], [0.1], [0.2]])
+    rg = np.array(["top", "top", "shoes", "shoes"])
+    pct = exp008.percentile_by_group(ref, rg, np.array([[0.25], [0.85]]),
+                                     np.array(["shoes", "top"]))
+    assert pct[0, 0] == 1.0 and pct[1, 0] == 0.5
+
+
 def test_missing_and_hint():
     o = exp008.OCCASION_BY_KEY["rain"]
     k = exp008.OCCASIONS.index(o)
