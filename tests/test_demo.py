@@ -71,3 +71,12 @@ def test_load_photo_pads_to_square(tmp_path):
     im = st.load_photo(p, size=100)
     assert im.size[0] == im.size[1]
     assert st.outfit_strip([p, p]).size[0] > st.outfit_strip([p]).size[0]
+
+
+def test_background_removal_path(tmp_path, monkeypatch):
+    stylist, _, _ = _setup(tmp_path)
+    monkeypatch.setattr(st, "remove_background", lambda im: im.convert("RGB").crop((5, 5, 25, 45)))
+    t = stylist.add_photos(_photos(tmp_path, 3), remove_bg=True)
+    assert all(p.endswith("_nobg.png") for p in stylist.wardrobe.paths)
+    assert "category_original" in stylist.wardrobe.attrs
+    assert len(t) == 3

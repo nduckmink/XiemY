@@ -41,6 +41,25 @@ GROUP_VI = {"top": "áo", "bottom": "quần", "shoes": "giày", "outerwear": "á
 SLOTS = ("outerwear", "top", "bottom", "shoes")
 
 
+_BG_SESSION = None
+
+
+def remove_background(im: Image.Image) -> Image.Image:
+    """Cut the item out (rembg, small u2netp model, ~5 MB, runs on CPU) and put it on white."""
+    global _BG_SESSION
+    from rembg import new_session, remove
+
+    if _BG_SESSION is None:
+        _BG_SESSION = new_session("u2netp")
+    cut = remove(im.convert("RGB"), session=_BG_SESSION).convert("RGBA")
+    box = cut.getchannel("A").point(lambda a: 255 if a > 20 else 0).getbbox()
+    if box:  # crop to the item so it fills the frame like a shop photo
+        cut = cut.crop(box)
+    white = Image.new("RGB", cut.size, "white")
+    white.paste(cut, mask=cut.getchannel("A"))
+    return white
+
+
 def load_photo(path, size: int = 448) -> Image.Image:
     """Phone photo -> RGB, upright (EXIF), padded to a white square like a shop photo."""
     im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
@@ -60,7 +79,11 @@ class Wardrobe:
     def table(self) -> pd.DataFrame:
         if self.attrs is None:
             return pd.DataFrame(columns=["file", "group", "category", "color", "style"])
-        t = self.attrs[["group", "category", "color", "style"]].copy()
+        cols = ["group", "category", "color", "style"]
+        if "category_original" in self.attrs and (self.attrs["category_original"]
+                                                  != self.attrs["category"]).any():
+            cols.append("category_original")
+        t = self.attrs[cols].copy()
         t.insert(0, "file", [Path(p).name for p in self.paths])
         return t
 
@@ -84,8 +107,19 @@ class Stylist:
         self.need_emb = np.asarray(encoder.encode_texts([n.prompt for n in NEEDS]), np.float32)
 
     # -- wardrobe -------------------------------------------------------------------------------
-    def add_photos(self, paths: list[str], batch: int = 16) -> pd.DataFrame:
-        """Embed and label new photos; copies are kept in data_dir/photos (uploads are temporary)."""
+    def _embed(self, paths: list[str], batch: int = 16) -> np.ndarray:
+        embs = [np.asarray(self.encoder.encode_images([load_photo(p) for p in paths[i:i + batch]]),
+                           np.float32) for i in range(0, len(paths), batch)]
+        return np.concatenate(embs) if embs else np.zeros((0, 1), np.float32)
+
+    def add_photos(self, paths: list[str], batch: int = 16,
+                   remove_bg: bool = False) -> pd.DataFrame:
+        """Embed and label new photos; copies are kept in data_dir/photos (uploads are temporary).
+
+        remove_bg: cut the item out of the background first (the cut-out is what the engine
+        uses). The prediction on the original photo is kept in `category_original`, so the two
+        can be compared on real photos.
+        """
         import shutil
 
         photo_dir = self.data_dir / "photos"
@@ -97,14 +131,20 @@ class Stylist:
                 dest, n = photo_dir / f"{p.stem}_{n}{p.suffix}", n + 1
             shutil.copy(p, dest)
             kept.append(str(dest))
+        original = kept
         paths = kept
-        embs = []
-        for i in range(0, len(paths), batch):
-            embs.append(np.asarray(self.encoder.encode_images(
-                [load_photo(p) for p in paths[i:i + batch]]), np.float32))
-        img = np.concatenate(embs) if embs else np.zeros((0, 1), np.float32)
+        if remove_bg:
+            paths = []
+            for p in map(Path, kept):
+                cut = p.with_name(p.stem + "_nobg.png")
+                remove_background(ImageOps.exif_transpose(Image.open(p))).save(cut)
+                paths.append(str(cut))
+        img = self._embed(paths, batch)
         attrs = predict_attributes(img, self.heads)
         attrs["group"] = attrs["category"].map(engine_group)
+        attrs["category_original"] = (predict_attributes(self._embed(original, batch),
+                                                         self.heads)["category"].values
+                                      if remove_bg else attrs["category"].values)
         probs = attribute_probs(img, self.heads)
         w = self.wardrobe
         if w.img is None:

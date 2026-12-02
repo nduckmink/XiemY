@@ -18,18 +18,19 @@ OCC_LABEL = {o.label: o.key for o in OCCASIONS}
 NEED_LABEL = {"(không chọn)": "", **{n.label: n.key for n in NEEDS}}
 VI_GROUP = {v: k for k, v in GROUP_VI.items()}
 
-HELP = """**Cách chụp ảnh:** mỗi ảnh một món, trải phẳng hoặc treo móc, nền trơn sáng, chụp thẳng,
-đủ sáng. Cần ít nhất vài áo, vài quần và 1 đến 2 đôi giày; áo khoác nếu có."""
+HELP = """**Cách chụp ảnh:** mỗi ảnh một món, trải phẳng hoặc treo móc, chụp thẳng, đủ sáng. Nền
+không cần trơn: máy sẽ tách nền. Cần ít nhất vài áo, vài quần và 1 đến 2 đôi giày; áo khoác nếu
+có."""
 
 
 def build_app(stylist: Stylist, cards: list[list[str]], card_emb: list[np.ndarray]):
     import gradio as gr
 
-    def read_photos(files):
+    def read_photos(files, remove_bg):
         if not files:
             return gr.update(), gr.update(), "Chưa chọn ảnh nào."
         paths = [f if isinstance(f, str) else f.name for f in files]
-        stylist.add_photos(paths)
+        stylist.add_photos(paths, remove_bg=bool(remove_bg))
         return _wardrobe_views()
 
     def _wardrobe_views():
@@ -39,6 +40,10 @@ def build_app(stylist: Stylist, cards: list[list[str]], card_emb: list[np.ndarra
         t = t.assign(group=t["group"].map(lambda g: GROUP_VI.get(g, g)))
         counts = t["group"].value_counts().to_dict()
         msg = f"Tủ đồ có {len(t)} món: " + ", ".join(f"{v} {k}" for k, v in counts.items())
+        if "category_original" in t:
+            diff = int((t["category_original"] != t["category"]).sum())
+            msg += (f". Tách nền đổi kết quả nhận loại ở {diff} món (cột category_original là "
+                    "kết quả trên ảnh gốc).")
         return gallery, t, msg
 
     def save_groups(table):
@@ -89,6 +94,8 @@ def build_app(stylist: Stylist, cards: list[list[str]], card_emb: list[np.ndarra
         with gr.Tab("1. Tủ đồ"):
             gr.Markdown(HELP)
             files = gr.File(file_count="multiple", file_types=["image"], label="Ảnh từng món")
+            nobg = gr.Checkbox(value=True, label="Tách nền trước khi nhận diện (bỏ chọn để so "
+                               "với ảnh gốc)")
             read = gr.Button("Đọc ảnh", variant="primary")
             msg = gr.Markdown()
             gallery = gr.Gallery(label="Máy nhận ra", columns=4, height="auto")
@@ -96,7 +103,7 @@ def build_app(stylist: Stylist, cards: list[list[str]], card_emb: list[np.ndarra
                         "rồi bấm Lưu.")
             table = gr.Dataframe(interactive=True, wrap=True)
             save = gr.Button("Lưu sửa")
-            read.click(read_photos, files, [gallery, table, msg])
+            read.click(read_photos, [files, nobg], [gallery, table, msg])
             save.click(save_groups, table, [gallery, table, msg])
             app.load(_wardrobe_views, None, [gallery, table, msg])
         with gr.Tab("2. Gu của anh"):

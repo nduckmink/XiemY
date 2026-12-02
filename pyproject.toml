@@ -27,7 +27,7 @@ ml = [
     "scikit-learn",
 ]
 dev = ["pytest", "ruff", "jupyter"]
-demo = ["gradio"]
+demo = ["gradio", "rembg[cpu]"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
