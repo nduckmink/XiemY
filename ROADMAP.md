@@ -137,7 +137,7 @@ Trụ cột: Outfit engine. 🔄 Đang làm (EXP-004 xong, đạt đích; EXP-00
 - [x] Model chấm "hợp dịp" + "nhu cầu" thay bảng quy tắc ([EXP-008](docs/experiments/EXP-008-occasion-model.md)): zero-shot kém quy tắc EXP-007 ở cả 3 dịp đo được; nhu cầu "ra dáng sếp", "lịch lãm" đi đúng hướng, "trẻ trung", "thoải mái", "đơn giản" chưa; bản Kaggle không có tên bộ để học
 - [ ] Lớp lọc EXP-007 + model xếp hạng, học "hợp dịp" từ lượt quẹt theo dịp ([EXP-009](docs/experiments/EXP-009-swipe-learning.md)): lớp lọc cần giữ; câu mô tả giúp +0,04, quẹt 20 lượt thêm +0,03 (yếu, nhiễu); chốt thiết kế, cần thử với người thật
 - [x] Học "hợp dịp" từ dữ liệu có nhãn dịp: tên bộ Polyvore + kiểm tra độc lập trên FashionStylist ([EXP-010](docs/experiments/EXP-010-occasion-data.md)): học từ tên bộ hơn câu mô tả (đi làm AUC 0,53 → 0,80), chưa thay được lớp lọc; tiệc tối, mưa thiếu dữ liệu
-- [ ] Điểm khởi đầu học từ tên bộ + lớp lọc + lượt quẹt ([EXP-011](docs/experiments/EXP-011-learned-start.md)): chờ chạy
+- [x] Điểm khởi đầu học từ tên bộ + lớp lọc + lượt quẹt ([EXP-011](docs/experiments/EXP-011-learned-start.md)): đi làm 0 lượt 0,56 → 0,61, các dịp khác bằng nhau; chốt thiết kế, hết phần mô phỏng
 - [ ] Chọn hướng tiếp cho "hợp dịp": kết hợp lọc + điểm model, hoặc tìm dữ liệu có nhãn dịp để học
 - [ ] Thử trên ảnh tủ đồ tự chụp của Minh
 
