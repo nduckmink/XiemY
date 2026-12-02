@@ -1,0 +1,16 @@
+occasion,method,n_outfits,shop_sports_share,shop_formal_share,breaks_table_v1,taste_pct,compat_pct,shared_items
+hot-office,rules (EXP-007),41.688,0.006,0.315,0.035,0.59,0.721,1.953
+hot-office,zero-shot,209.375,0.053,0.27,0.492,0.618,0.843,1.914
+hot-office,learned,209.375,0.043,0.401,0.294,0.562,0.871,1.912
+cool-weekend,rules (EXP-007),148.875,0.081,0.187,0.03,0.671,0.81,1.946
+cool-weekend,zero-shot,328.125,0.057,0.18,0.246,0.649,0.895,1.916
+cool-weekend,learned,328.125,0.118,0.152,0.298,0.656,0.836,1.908
+rain,rules (EXP-007),118.75,0.162,0.078,0.041,0.641,0.818,1.921
+rain,zero-shot,328.125,0.088,0.223,0.643,0.639,0.872,1.93
+rain,learned,328.125,0.088,0.223,0.643,0.639,0.872,1.93
+formal-dinner,rules (EXP-007),13.625,0.0,0.502,0.13,0.496,0.591,1.983
+formal-dinner,zero-shot,537.5,0.026,0.392,0.761,0.596,0.909,1.917
+formal-dinner,learned,537.5,0.026,0.392,0.761,0.596,0.909,1.917
+gym,rules (EXP-007),11.125,0.283,0.0,0.021,0.496,0.621,1.947
+gym,zero-shot,209.375,0.173,0.164,0.76,0.624,0.794,1.911
+gym,learned,209.375,0.151,0.143,0.799,0.629,0.762,1.89

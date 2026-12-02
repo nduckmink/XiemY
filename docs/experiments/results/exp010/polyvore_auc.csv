@@ -1,0 +1,6 @@
+occasion,heldout_pos,heldout_titled,auc_zero_shot,auc_learned
+hot-office,94,3000,0.529,0.796
+cool-weekend,102,3000,0.587,0.611
+rain,8,3000,0.893,
+formal-dinner,23,3000,0.738,
+gym,52,3000,0.877,0.91

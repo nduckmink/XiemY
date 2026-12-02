@@ -1,0 +1,81 @@
+occasion,wardrobe,missing,hint
+hot-office,0,bottom,Gợi ý mua: quần (trousers)
+hot-office,1,,
+hot-office,2,"top,shoes","Gợi ý mua: áo (shirt, polo); giày (formal shoes, loafers)"
+hot-office,3,"top,bottom","Gợi ý mua: áo (shirt, polo); quần (trousers)"
+hot-office,4,bottom,Gợi ý mua: quần (trousers)
+hot-office,5,bottom,Gợi ý mua: quần (trousers)
+hot-office,6,bottom,Gợi ý mua: quần (trousers)
+hot-office,7,bottom,Gợi ý mua: quần (trousers)
+hot-office,8,bottom,Gợi ý mua: quần (trousers)
+hot-office,9,bottom,Gợi ý mua: quần (trousers)
+hot-office,10,,
+hot-office,11,shoes,"Gợi ý mua: giày (formal shoes, loafers)"
+hot-office,12,,
+hot-office,13,top,"Gợi ý mua: áo (shirt, polo)"
+hot-office,14,,
+hot-office,15,bottom,Gợi ý mua: quần (trousers)
+cool-weekend,0,outerwear,Gợi ý mua: áo khoác (jacket)
+cool-weekend,1,,
+cool-weekend,2,outerwear,Gợi ý mua: áo khoác (jacket)
+cool-weekend,3,outerwear,Gợi ý mua: áo khoác (jacket)
+cool-weekend,4,"top,shoes","Gợi ý mua: áo (sweatshirt, shirt); giày (loafers, sneakers)"
+cool-weekend,5,outerwear,Gợi ý mua: áo khoác (jacket)
+cool-weekend,6,,
+cool-weekend,7,outerwear,Gợi ý mua: áo khoác (jacket)
+cool-weekend,8,outerwear,Gợi ý mua: áo khoác (jacket)
+cool-weekend,9,"bottom,outerwear",Gợi ý mua: quần (trousers); áo khoác (jacket)
+cool-weekend,10,,
+cool-weekend,11,outerwear,Gợi ý mua: áo khoác (jacket)
+cool-weekend,12,"shoes,outerwear","Gợi ý mua: giày (loafers, sneakers); áo khoác (jacket)"
+cool-weekend,13,,
+cool-weekend,14,"shoes,outerwear","Gợi ý mua: giày (loafers, sneakers); áo khoác (jacket)"
+cool-weekend,15,"shoes,outerwear","Gợi ý mua: giày (loafers, sneakers); áo khoác (jacket)"
+rain,0,,
+rain,1,,
+rain,2,,
+rain,3,shoes,"Gợi ý mua: giày (loafers, formal shoes)"
+rain,4,,
+rain,5,bottom,Gợi ý mua: quần (trousers)
+rain,6,"bottom,shoes","Gợi ý mua: quần (trousers); giày (loafers, formal shoes)"
+rain,7,,
+rain,8,,
+rain,9,,
+rain,10,,
+rain,11,outerwear,Gợi ý mua: áo khoác (jacket)
+rain,12,outerwear,Gợi ý mua: áo khoác (jacket)
+rain,13,,
+rain,14,outerwear,Gợi ý mua: áo khoác (jacket)
+rain,15,,
+formal-dinner,0,bottom,Gợi ý mua: quần (trousers)
+formal-dinner,1,,
+formal-dinner,2,shoes,"Gợi ý mua: giày (formal shoes, loafers)"
+formal-dinner,3,bottom,Gợi ý mua: quần (trousers)
+formal-dinner,4,,
+formal-dinner,5,bottom,Gợi ý mua: quần (trousers)
+formal-dinner,6,bottom,Gợi ý mua: quần (trousers)
+formal-dinner,7,bottom,Gợi ý mua: quần (trousers)
+formal-dinner,8,,
+formal-dinner,9,,
+formal-dinner,10,,
+formal-dinner,11,shoes,"Gợi ý mua: giày (formal shoes, loafers)"
+formal-dinner,12,,
+formal-dinner,13,shoes,"Gợi ý mua: giày (formal shoes, loafers)"
+formal-dinner,14,,
+formal-dinner,15,,
+gym,0,,
+gym,1,,
+gym,2,,
+gym,3,shoes,"Gợi ý mua: giày (sneakers, sandals)"
+gym,4,shoes,"Gợi ý mua: giày (sneakers, sandals)"
+gym,5,,
+gym,6,,
+gym,7,shoes,"Gợi ý mua: giày (sneakers, sandals)"
+gym,8,,
+gym,9,,
+gym,10,shoes,"Gợi ý mua: giày (sneakers, sandals)"
+gym,11,,
+gym,12,,
+gym,13,,
+gym,14,shoes,"Gợi ý mua: giày (sneakers, sandals)"
+gym,15,,

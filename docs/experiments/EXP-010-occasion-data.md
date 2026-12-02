@@ -1,6 +1,6 @@
 # EXP-010: Học "hợp dịp" từ dữ liệu có nhãn dịp
 
-- **Ngày:** 2026-12-02 (chờ Minh chạy trên Colab)
+- **Ngày:** 2026-12-02 (Minh đã chạy trên Colab, khoảng 65 giây; 16 tủ đồ)
 - **Trụ cột:** Outfit engine (mốc 6).
 - **Vì sao:** sau EXP-009b, Minh chọn (2026-12-02) "Tìm dữ liệu có nhãn dịp" thay vì chỉnh tiếp trên người dùng giả lập.
 - **Code:** `src/xiemy/experiments/exp010.py` (dùng lại phần học của EXP-008), `scripts/run_exp010_occasion_data.py`, notebook `notebooks/10-exp010-occasion-data-colab.ipynb`. `scripts/fetch_polyvore_kaggle.py --titles-only` giờ tải file tên bộ từ Hugging Face trước, rồi mới thử Kaggle.
@@ -34,4 +34,45 @@
 
 ## Kết quả
 
-Chờ Minh chạy notebook 10.
+Chi tiết: `docs/experiments/results/exp010/`.
+
+**Tên bộ:** 100% bộ của EXP-004 tìm được tên (mã khớp). Số bộ huấn luyện có từ khóa: đi làm 92, cuối tuần 121, đi tập 60, mưa 18, tiệc tối 17. Mưa và tiệc tối dưới mốc 30 nên không có model, vẫn dùng zero-shot.
+
+**Polyvore, bộ để riêng (AUC, 0,5 = đoán bừa):**
+
+| Dịp | Zero-shot | Học từ tên bộ |
+|---|---|---|
+| Đi làm | 0,53 | **0,80** |
+| Cuối tuần | 0,59 | 0,61 |
+| Đi tập | 0,88 | **0,91** |
+
+**FashionStylist, đồ nam do stylist ghi dịp (AUC):**
+
+| Nhãn stylist | Số bộ | Zero-shot | Học |
+|---|---|---|---|
+| Sports → đi tập | 10 | 0,61 | **0,83** |
+| Social → tiệc tối | 58 | 0,64 | (không có model) |
+| Business → đi làm | 0 | | |
+
+Phần đồ nam của FashionStylist không có bộ nào ghi Business (chỉ có Home, Travel, Social, School, Sports), nên không kiểm tra được dịp đi làm. Ghi chú "Business khi ghép" trong phần dự đoán là sai.
+
+**Trên 20 tủ đồ mới (nhãn shop, 3 bộ đầu, không có lớp lọc trừ quy tắc thời tiết):**
+
+| Dịp | Quy tắc EXP-007 | Zero-shot | Học |
+|---|---|---|---|
+| Đi làm: tỷ lệ Formal | 32% | 27% | **40%** |
+| Đi làm: tỷ lệ Sports | 0,6% | 5% | 4% |
+| Đi tập: tỷ lệ Sports | **28%** | 17% | 15% |
+| Tiệc tối: tỷ lệ Formal | **50%** | 39% | 39% (zero-shot) |
+
+So với dự đoán ghi trước:
+
+- Mã bộ khớp (100% ≥ 50%): **đạt**.
+- Học hơn zero-shot trên Polyvore ở cả 3 dịp có model: **đạt** (rõ nhất ở đi làm).
+- Học đạt mức quy tắc trên tủ đồ: **không đạt** ở đi tập (15% so với 28%). Tiệc tối không có model.
+- FashionStylist ≥ 0,6: **đạt** ở Sports (0,83, nhưng chỉ 10 bộ); Business không kiểm tra được.
+- Theo quy tắc quyết định: model học hơn zero-shot ở những chỗ đo được, nên **dùng model học làm điểm khởi đầu** cho đi làm, cuối tuần, đi tập, và vẫn giữ lớp lọc. Mưa và tiệc tối giữ câu mô tả.
+
+Nhận xét: model học từ tên bộ hiểu "đi làm" tốt hơn hẳn câu mô tả (đi làm: Formal 40%, cao nhất trong ba cách). Nhưng một mình nó chưa thay được lớp lọc: đi tập vẫn lẫn đồ Formal, có lẽ vì "gym" trên Polyvore chủ yếu là đồ tập nữ. Ít dữ liệu cho tiệc tối và mưa là chỗ trống cần lượt quẹt thật bù vào.
+
+Tiếp theo: EXP-011, chạy lại thiết kế EXP-009b (lớp lọc + lượt quẹt) với điểm khởi đầu là model học, so trên cùng tủ đồ.
