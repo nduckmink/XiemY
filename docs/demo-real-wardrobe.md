@@ -15,9 +15,13 @@
 
 Ảnh, tủ đồ (`wardrobe.csv`, `wardrobe_emb.npy`) và lượt quẹt (`swipes.jsonl`) được lưu trong `My Drive/XiemY/demo`.
 
+## Tách nền (thêm 2026-12-02, Minh đề xuất)
+
+Đầu phân loại học trên ảnh shop nền trắng, nên ảnh chụp ở nhà dễ bị nhận sai. Trước khi nhận diện, máy có thể cắt món đồ ra khỏi nền bằng rembg (model u2netp, khoảng 5 MB, chạy CPU), cắt sát món đồ rồi đặt lên nền trắng. Bước này bật mặc định và có ô để tắt. Khi bật, máy vẫn nhận diện thêm trên ảnh gốc và ghi vào cột `category_original`, để so hai cách trên cùng ảnh thật.
+
 ## Minh xem gì (ghi trước khi dùng)
 
-- Máy nhận đúng nhóm đồ (áo, quần, giày, áo khoác) bao nhiêu phần trăm số món, trước khi sửa.
+- Máy nhận đúng nhóm đồ (áo, quần, giày, áo khoác) bao nhiêu phần trăm số món, trước khi sửa; có tách nền và không tách nền (cột `category_original`).
 - Với mỗi dịp, trong 3 bộ đầu: bao nhiêu bộ anh thấy mặc được cho dịp đó.
 - Gợi ý "còn thiếu" có đúng với tủ đồ không.
 - Sau vài lượt 👍 / 👎 ở một dịp, gợi ý có đổi theo hướng anh muốn không.
@@ -26,6 +30,6 @@
 
 ## Giới hạn đã biết
 
-- Đầu phân loại học trên ảnh shop (nền trắng), nên ảnh chụp ở nhà có thể bị nhận sai loại hoặc màu; vì vậy có bước sửa tay.
+- Đầu phân loại học trên ảnh shop (nền trắng), nên ảnh chụp ở nhà có thể bị nhận sai loại hoặc màu; vì vậy có bước tách nền và bước sửa tay. Tách nền có thể cắt hụt khi món đồ cùng màu với nền.
 - Mô hình hợp nhau học từ Polyvore, phần lớn là đồ nữ.
 - Tiệc tối và trời mưa chưa có model học, vẫn dùng câu mô tả.
